@@ -3,79 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="行政學圖解學習網站：11 類學習地圖、37 個圖解單元、學者圖鑑、典範比較、縮寫記憶牆、閃卡、錯題複習與資源查證中心。">
 <link rel="icon" href="data:,">
 <title>行政學學習網站</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#edf0fb;--bg2:#e2e8fb;--surface:#ffffff;--surface2:#eef1fd;--surface3:#fff7e8;--text:#17203a;--dim:#55617e;--border:#d4dbf2;--accent:#4f46e5;--accent2:#0891b2;--on-accent:#fff;--clay:#d97706;--lake:#0369a1;--plum:#7c3aed;--good:#15803d;--goodbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--warnbg:#fef3c7;--warn:#92400e;--radius:20px;--shadow:0 10px 30px rgba(49,56,140,.13);--shadow-sm:0 4px 14px rgba(49,56,140,.10)}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0f22;--bg2:#111936;--surface:#151d38;--surface2:#1c2749;--surface3:#2a2415;--text:#eef1ff;--dim:#a9b4d6;--border:#2c3a66;--accent:#818cf8;--accent2:#22d3ee;--on-accent:#101736;--clay:#fbbf24;--lake:#7dd3fc;--plum:#c4b5fd;--good:#86efac;--goodbg:#14351f;--bad:#fca5a5;--badbg:#431c1c;--warnbg:#3d2f10;--warn:#fcd34d;--shadow:0 10px 30px rgba(0,0,0,.45);--shadow-sm:0 4px 14px rgba(0,0,0,.35)}}
+:root{color-scheme:light;--bg:#f4f6f9;--bg2:#e9edf3;--surface:#ffffff;--surface2:#eef1f6;--surface3:#e7ecf3;--text:#26313f;--dim:#5a6a80;--border:#d9dfe9;--accent:#4b5e8f;--accent2:#8498bb;--on-accent:#fff;--clay:#66799c;--lake:#42587e;--plum:#5a6b96;--good:#47685a;--goodbg:#e4ede8;--bad:#92525a;--badbg:#f4e7e8;--warnbg:#e9edf4;--warn:#44577d;--radius:16px;--shadow:0 8px 24px rgba(38,49,63,.07);--shadow-sm:0 2px 10px rgba(38,49,63,.05)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(180deg,var(--bg2),var(--bg) 340px);color:var(--text);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3{line-height:1.3;letter-spacing:.01em}
-h1{font-weight:900}h2{font-weight:900}
+h1{font-weight:900}h2{font-weight:700}
 .serif{font-family:"Noto Serif TC","Songti TC",serif}
 button,input,select{font:inherit}button{cursor:pointer;min-height:44px}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 a{color:var(--lake);overflow-wrap:anywhere;font-weight:700}
 .wrap{max-width:1120px;margin:0 auto;padding:14px 16px 64px}
-header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);box-shadow:0 6px 24px rgba(30,40,110,.10)}
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);box-shadow:0 4px 18px rgba(38,49,63,.05)}
 .topin{max-width:1120px;margin:auto;padding:8px 14px 10px}
 .topbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;min-height:52px}
-.topbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 16px;font-weight:900;font-size:15px;box-shadow:var(--shadow-sm);white-space:nowrap}
+.topbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;box-shadow:var(--shadow-sm);white-space:nowrap}
 .topbtn:hover{border-color:var(--accent);color:var(--accent)}
 .topbtn:disabled{opacity:.38;cursor:default;box-shadow:none}
 .topbtn:disabled:hover{border-color:var(--border);color:var(--text)}
-.topbtn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
-@media(prefers-color-scheme:dark){.topbtn.primary{color:#0b1026}}
+.topbtn.primary{background:var(--accent);color:#fff;border-color:transparent}
 .topbtn.icononly{padding:9px 13px}
-.toptitle{text-align:center;font-weight:900;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toptitle{text-align:center;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toptitle small{display:block;font-size:11px;color:var(--dim);font-weight:700;letter-spacing:.14em}
 .topright{display:flex;gap:8px}
 .searchrow{display:flex;gap:8px;margin-top:8px}
 .searchrow[hidden]{display:none}
-.searchrow input{flex:1;min-width:0;padding:12px 18px;border:2px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);min-height:50px;font-size:16px}
+.searchrow input{flex:1;min-width:0;padding:12px 18px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);min-height:50px;font-size:16px}
 .searchrow input:focus{border-color:var(--accent);outline:none}
-.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
 .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
-@media(prefers-color-scheme:dark){.btn.primary{color:#0b1026}}
+.btn.primary{background:var(--accent);color:#fff;border-color:transparent}
 .btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 nav.main{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-nav.main button{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:800;min-height:42px}
+nav.main button{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:700;min-height:42px}
 nav.main button:hover{border-color:var(--accent)}
-nav.main button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
-@media(prefers-color-scheme:dark){nav.main button.on{color:#0b1026}}
+nav.main button.on{background:var(--accent);color:#fff;border-color:transparent}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 14px;font-size:14px}
-.crumbs button{border:none;background:var(--surface);color:var(--accent);border-radius:999px;padding:7px 13px;font-weight:800;min-height:38px;box-shadow:var(--shadow-sm)}
+.crumbs button{border:none;background:var(--surface);color:var(--accent);border-radius:999px;padding:7px 13px;font-weight:700;min-height:38px;box-shadow:var(--shadow-sm)}
 .crumbs button:hover{text-decoration:underline}
-.crumbs .sep{color:var(--dim);font-weight:900}
-.crumbs .cur{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:7px 13px;font-weight:900;min-height:38px;display:inline-flex;align-items:center}
-.hero{position:relative;overflow:hidden;border-radius:28px;padding:34px 30px 28px;margin:8px 0 18px;color:#fff;background:linear-gradient(125deg,#1e1b4b 0%,#4f46e5 45%,#0891b2 100%);box-shadow:0 18px 44px rgba(63,55,180,.38)}
-.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 68%)}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 10px;position:relative;z-index:1}
-.hero p{color:#e0e7ff;max-width:760px;margin:0;position:relative;z-index:1}
+.crumbs .sep{color:var(--dim);font-weight:700}
+.crumbs .cur{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:7px 13px;font-weight:700;min-height:38px;display:inline-flex;align-items:center}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:34px 30px 28px;margin:8px 0 18px;color:var(--text);background:#e9edf4;border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(75,94,143,.12),transparent 68%)}
+.hero h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,44px);letter-spacing:.02em;margin:0 0 10px;position:relative;z-index:1}
+.hero p{color:var(--dim);max-width:760px;margin:0;position:relative;z-index:1}
 .hero .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
-.hero .quick button{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:11px 20px;font-weight:900;min-height:48px}
-.hero .quick button:hover{background:rgba(255,255,255,.3)}
+.hero .quick button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:11px 20px;font-weight:700;min-height:48px}
+.hero .quick button:first-child{background:var(--accent);color:#fff;border-color:transparent}
+.hero .quick button:hover{border-color:var(--accent);color:var(--accent)}
+.hero .quick button:first-child:hover{color:#fff;background:#43557f}
 .actions{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin:0 0 8px}
-.action{text-align:left;border:none;border-radius:24px;padding:22px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;width:100%}
-.action:hover{transform:translateY(-2px)}
-.action .k{font-size:13px;font-weight:900;letter-spacing:.16em;opacity:.92}
+.action{text-align:left;border:1px solid var(--border);border-radius:18px;padding:22px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm);position:relative;overflow:hidden;width:100%}
+.action:hover{transform:translateY(-1px);border-color:var(--accent2)}
+.action .k{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--accent)}
 .action b{font-size:clamp(20px,3.4vw,27px);display:block;line-height:1.35;margin:6px 0}
-.action p{margin:0;opacity:.94;font-size:14px}
-.action .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font-weight:900}
-.action.cont{background:linear-gradient(130deg,#6d28d9,#db2777)}
-.action.today{background:linear-gradient(130deg,#b45309,#f59e0b)}
-.action.wrongc{background:linear-gradient(130deg,#0f766e,#06b6d4)}
+.action p{margin:0;color:var(--dim);font-size:14px}
+.action .go{display:inline-block;margin-top:14px;background:var(--surface2);border:1px solid var(--border);color:var(--accent);border-radius:999px;padding:8px 16px;font-weight:700}
+.action.cont{background:var(--accent);color:#fff;border-color:transparent}
+.action.cont .k{color:#d3dcee}.action.cont p{color:#dbe2ef}.action.cont .go{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff}
+.action.today{background:#eef1f7}
+.action.wrongc{background:var(--surface)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
-.stat b{font-size:28px;display:block;line-height:1.15;color:var(--accent)}.stat span{color:var(--dim);font-size:13px;font-weight:700}
+.stat b{font-weight:900;font-size:28px;display:block;line-height:1.15;color:var(--accent)}.stat span{color:var(--dim);font-size:13px;font-weight:700}
 .bar{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .35s}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .35s}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin:16px 0;box-shadow:var(--shadow-sm)}
 .card h2{margin:0 0 10px;font-size:22px}.muted{color:var(--dim)}.small{font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
@@ -84,42 +83,42 @@ nav.main button.on{background:linear-gradient(135deg,var(--accent),var(--accent2
 .maphead h2{margin:0;font-size:clamp(24px,4vw,32px)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--dim);font-size:13px;font-weight:700;margin:8px 0 14px}
 .legend .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
-.path{position:relative;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:20px 18px 18px;color:var(--text);width:100%;box-shadow:var(--shadow-sm);overflow:hidden}
-.path::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
-.path:hover{border-color:var(--c);transform:translateY(-3px);box-shadow:var(--shadow)}
+.path{position:relative;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px 18px 18px;color:var(--text);width:100%;box-shadow:var(--shadow-sm);overflow:hidden}
+.path::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.path:hover{border-color:var(--accent2);transform:translateY(-1px);box-shadow:var(--shadow)}
 .path .prow{display:flex;gap:14px;align-items:flex-start}.path .prow>span:nth-child(2){flex:1;min-width:0}
-.path .ic{flex:none;width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;background:color-mix(in srgb,var(--c) 16%,var(--surface));border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.path .num{font-size:12px;color:var(--c);letter-spacing:.14em;font-weight:900}
+.path .ic{flex:none;width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;background:color-mix(in srgb,var(--c) 10%,var(--surface));border:1px solid var(--border)}
+.path .num{font-size:12px;color:var(--c);letter-spacing:.14em;font-weight:700}
 .path b{font-size:20px;display:block;line-height:1.35}
 .path p{color:var(--dim);font-size:14px;margin:6px 0 0}
 .path .pfoot{display:flex;align-items:center;gap:12px;margin-top:14px}
 .path .pfoot .bar{flex:1}.path .pfoot .bar i{background:var(--c)}
-.path .enter{font-weight:900;color:var(--c);white-space:nowrap}
+.path .enter{font-weight:700;color:var(--c);white-space:nowrap}
 .ring{flex:none;position:relative;width:64px;height:64px}
 .ring svg{transform:rotate(-90deg)}
-.ring .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+.ring .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
 .ring.big{width:132px;height:132px}.ring.big .rv{font-size:26px;flex-direction:column;line-height:1.1}
-.ring.big .rv small{font-size:12px;color:var(--dim);font-weight:800}
-.unit{position:relative;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:18px;color:var(--text);width:100%;box-shadow:var(--shadow-sm)}
-.unit:hover{border-color:var(--c,var(--accent));transform:translateY(-2px);box-shadow:var(--shadow)}
+.ring.big .rv small{font-size:12px;color:var(--dim);font-weight:700}
+.unit{position:relative;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;color:var(--text);width:100%;box-shadow:var(--shadow-sm)}
+.unit:hover{border-color:var(--accent2);transform:translateY(-1px);box-shadow:var(--shadow)}
 .unit b{font-size:18px}.unit p{color:var(--dim);font-size:14px;margin:6px 0}
-.unit .arrow{position:absolute;right:16px;bottom:12px;font-weight:900;color:var(--c,var(--accent));font-size:20px}
+.unit .arrow{position:absolute;right:16px;bottom:12px;font-weight:700;color:var(--c,var(--accent));font-size:20px}
 .tag{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px 11px;font-size:12px;margin:2px 4px 2px 0;font-weight:700}
 .tag.hot{background:var(--warnbg);color:var(--warn);border-color:transparent}
 .tag.good{background:var(--goodbg);color:var(--good);border-color:transparent}
 .stars{color:var(--clay);letter-spacing:2px;font-size:14px;white-space:nowrap}
 .spectrum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.spectrum div{border-radius:16px;padding:16px 12px;text-align:center;color:#fff}
-.spectrum div:nth-child(1){background:linear-gradient(135deg,#334155,#64748b)}
-.spectrum div:nth-child(2){background:linear-gradient(135deg,#be123c,#f43f5e)}
-.spectrum div:nth-child(3){background:linear-gradient(135deg,#b45309,#f59e0b)}
-.spectrum div:nth-child(4){background:linear-gradient(135deg,#0f766e,#06b6d4)}
-.spectrum b{display:block;font-size:19px}.spectrum span{font-size:13px;opacity:.92}
+.spectrum div{border-radius:14px;padding:16px 12px;text-align:center;color:#fff;border:1px solid var(--border)}
+.spectrum div:nth-child(1){background:#dbe3ef;color:var(--text)}
+.spectrum div:nth-child(2){background:#b9c8de;color:var(--text)}
+.spectrum div:nth-child(3){background:#5d7199}
+.spectrum div:nth-child(4){background:#43557f}
+.spectrum b{display:block;font-size:19px}.spectrum span{font-size:13px;opacity:.88}
 .diagram{margin:12px 0}
 .nodes{display:grid;gap:10px}.nodes.c2{grid-template-columns:1fr 1fr}.nodes.c4{grid-template-columns:1fr 1fr}
 .node{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:14px;position:relative}
 .node b{display:block}.node span{color:var(--dim);font-size:14px}
-.flow .node:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);color:var(--accent);font-weight:900;z-index:1;font-size:18px}
+.flow .node:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);color:var(--accent);font-weight:700;z-index:1;font-size:18px}
 .flow{gap:22px}
 .spectrumbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .spectrumbar .node{text-align:center}
@@ -127,62 +126,61 @@ ul.tight{margin:8px 0;padding-left:20px}ul.tight li{margin:6px 0}
 .callout{border-radius:16px;padding:16px;margin:14px 0;background:var(--surface3);border:1px solid var(--border);font-size:16px}
 .callout.warn{background:var(--warnbg)}.callout.good{background:var(--goodbg)}
 .compare{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
-.compare .vs{align-self:center;font-weight:900;color:var(--bad);font-size:22px}
+.compare .vs{align-self:center;font-weight:700;color:var(--bad);font-size:22px}
 .quiz{border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px 0;background:var(--surface2)}
 .opts{display:grid;gap:10px;margin-top:12px}
-.opt{text-align:left;border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:13px 16px;width:100%;font-weight:700;min-height:52px}
+.opt{text-align:left;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:13px 16px;width:100%;font-weight:700;min-height:52px}
 .opt:hover{border-color:var(--accent)}
-.opt.right{background:var(--goodbg);border-color:var(--good);font-weight:900}
+.opt.right{background:var(--goodbg);border-color:var(--good);font-weight:700}
 .opt.wrong{background:var(--badbg);border-color:var(--bad)}
 .exp{margin-top:12px;border-radius:14px;padding:12px 16px;background:var(--surface3);border:1px solid var(--border)}
 .timeline{position:relative;margin-left:10px;padding-left:28px;border-left:3px solid var(--border);display:grid;gap:14px}
 .tnode{position:relative;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:16px}
-.tnode::before{content:"";position:absolute;left:-39px;top:22px;width:15px;height:15px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:3px solid var(--surface)}
-.tnode .yr{font-weight:900;color:var(--lake)}
+.tnode::before{content:"";position:absolute;left:-39px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--accent);border:3px solid var(--surface)}
+.tnode .yr{font-weight:700;color:var(--lake)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border:1px solid var(--border);padding:9px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 th{background:var(--surface2)}
 .tblwrap{margin:10px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 17px;font-weight:800;min-height:46px}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 17px;font-weight:700;min-height:46px}
 .chip:hover{border-color:var(--accent)}
-.chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
-@media(prefers-color-scheme:dark){.chip.on{color:#0b1026}}
+.chip.on{background:var(--accent);color:#fff;border-color:transparent}
 .chip:disabled{opacity:.45;cursor:default}
-.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;width:100%;background:linear-gradient(140deg,#312e81,#6d28d9 55%,#0891b2);border:none;border-radius:28px;padding:32px;color:#fff;box-shadow:0 16px 40px rgba(80,60,200,.35);font-size:17px}
+.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;width:100%;background:#3d4e72;border:none;border-radius:20px;padding:32px;color:#fff;box-shadow:0 10px 28px rgba(38,49,63,.16);font-size:17px}
 .flash .tag{background:rgba(255,255,255,.2);color:#fff;border-color:transparent}
-.flash .front{font-size:clamp(24px,5vw,34px);font-weight:900}
+.flash .front{font-size:clamp(24px,5vw,34px);font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.row>*{flex:1;min-width:140px}
-.acro{font-size:25px;font-weight:900;letter-spacing:.06em;color:var(--accent)}
+.acro{font-size:25px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
 .letters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .letter{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:6px 10px;text-align:center}
 .letter b{display:block;color:var(--accent)}
-.quote{font-size:17px;font-weight:800}
+.quote{font-size:17px;font-weight:700}
 footer{color:var(--dim);font-size:13px;margin-top:36px;border-top:1px solid var(--border);padding-top:16px}
-.pagehead{border-radius:26px;padding:26px;margin:4px 0 18px;color:#fff;background:linear-gradient(125deg,var(--c,#4f46e5),color-mix(in srgb,var(--c,#4f46e5) 55%,#0891b2));box-shadow:var(--shadow)}
+.pagehead{border-radius:20px;padding:26px;margin:4px 0 18px;color:var(--text);background:color-mix(in srgb,var(--c,#4b5e8f) 10%,var(--surface));border:1px solid var(--border);box-shadow:var(--shadow-sm)}
 .pagehead h1{margin:4px 0 8px;font-size:clamp(26px,5vw,38px)}
-.pagehead p{margin:0;color:rgba(255,255,255,.92)}
+.pagehead p{margin:0;color:var(--dim)}
 .pagehead .ic{font-size:38px;line-height:1}
-.pagehead .bar{background:rgba(255,255,255,.3);border-color:transparent;margin-top:16px}
-.pagehead .bar i{background:#fff}
-.pagehead .tag{background:rgba(255,255,255,.94);color:#17203a;border-color:transparent}
-.pagehead .tag.hot{background:#fef3c7;color:#92400e}
-.pagehead .tag.good{background:#dcfce7;color:#15803d}
+.pagehead .bar{background:rgba(255,255,255,.65);margin-top:16px}
+.pagehead .bar i{background:var(--c,var(--accent))}
+.pagehead .tag{background:var(--surface);color:var(--text)}
+.pagehead .tag.hot{background:#e3e9f4;color:#3d4e72}
+.pagehead .tag.good{background:var(--goodbg);color:var(--good)}
 .unitfoot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 6px}
 .unitfoot .btn{min-height:58px;font-size:16px;border-radius:18px}
 .unitfoot .wide{grid-column:1/-1}
 .prow2{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
-.catrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px;color:var(--text);margin:10px 0;box-shadow:var(--shadow-sm)}
-.catrow:hover{border-color:var(--c)}
-.catrow .ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.catrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 16px;color:var(--text);margin:10px 0;box-shadow:var(--shadow-sm)}
+.catrow:hover{border-color:var(--accent2)}
+.catrow .ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;background:color-mix(in srgb,var(--c) 10%,var(--surface))}
 .catrow .mid{flex:1;min-width:0}.catrow .bar{margin-top:7px}.catrow .bar i{background:var(--c)}
 .bottomnav{display:none}
 @media(max-width:820px){.actions{grid-template-columns:1fr}.action b{font-size:23px}}
 @media(max-width:760px){
  nav.main{display:none}
  body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--border);box-shadow:0 -8px 28px rgba(30,40,110,.16);padding:6px 4px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
- .bottomnav button{border:none;background:transparent;color:var(--dim);border-radius:14px;padding:7px 2px 6px;font-size:12px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;position:relative}
+ .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--border);box-shadow:0 -6px 20px rgba(38,49,63,.07);padding:6px 4px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+ .bottomnav button{border:none;background:transparent;color:var(--dim);border-radius:14px;padding:7px 2px 6px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;position:relative}
  .bottomnav button svg{width:23px;height:23px}
  .bottomnav button.on{color:var(--accent);background:var(--surface2)}
  .bottomnav .badge{position:absolute;top:3px;right:calc(50% - 22px);background:var(--bad);color:#fff;border-radius:999px;font-size:11px;padding:0 7px;line-height:18px}
@@ -193,28 +191,28 @@ footer{color:var(--dim);font-size:13px;margin-top:36px;border-top:1px solid var(
 @media(max-width:640px){.nodes.c2,.nodes.c4{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.compare .vs{text-align:center}.spectrumbar{grid-auto-flow:row}table{font-size:12.5px}th,td{padding:7px 7px}.unitfoot{grid-template-columns:1fr}.grid,.grid2{grid-template-columns:1fr}.topright .homelabel{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:hover,.path:hover,.unit:hover,.action:hover{transform:none}}
 
-.cornell{display:grid;grid-template-columns:1fr 1.7fr;gap:0;border:2px solid var(--border);border-radius:18px;overflow:hidden;margin:12px 0}
-.cornell .cue{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface2));padding:16px;border-right:2px dashed var(--border)}
+.cornell{display:grid;grid-template-columns:1fr 1.7fr;gap:0;border:1px solid var(--border);border-radius:18px;overflow:hidden;margin:12px 0}
+.cornell .cue{background:var(--surface2);padding:16px;border-right:1px solid var(--border)}
 .cornell .notes{padding:16px;background:var(--surface)}
-.cornell .summary{grid-column:1/-1;background:var(--surface3);border-top:2px dashed var(--border);padding:16px}
+.cornell .summary{grid-column:1/-1;background:var(--surface3);border-top:1px solid var(--border);padding:16px}
 .cornell h4{margin:0 0 10px;font-size:13px;letter-spacing:.14em;color:var(--accent)}
-.cornell .cue li{margin:10px 0;font-weight:800}
+.cornell .cue li{margin:10px 0;font-weight:700}
 .cornell.covered .notes,.cornell.covered .summary{filter:blur(7px);user-select:none;pointer-events:none}
 .pyramid{display:grid;gap:8px;justify-items:center;margin:14px 0}
 .pyramid .lvl{color:#fff;border-radius:14px;padding:13px 18px;text-align:center;box-shadow:var(--shadow-sm)}
-.pyramid .l1{width:min(520px,100%);background:linear-gradient(135deg,#4f46e5,#7c3aed);font-weight:900;font-size:17px}
-.pyramid .l2{width:min(700px,100%);background:linear-gradient(135deg,#0369a1,#0891b2)}
-.pyramid .l3{width:100%;background:linear-gradient(135deg,#0f766e,#059669)}
-.pyramid .lvl small{display:block;font-size:12px;letter-spacing:.16em;opacity:.9;font-weight:900}
+.pyramid .l1{width:min(520px,100%);background:#3d4e72;font-weight:700;font-size:17px}
+.pyramid .l2{width:min(700px,100%);background:#5d7199}
+.pyramid .l3{width:100%;background:#c9d5e7;color:var(--text);border:1px solid var(--border)}
+.pyramid .lvl small{display:block;font-size:12px;letter-spacing:.16em;opacity:.9;font-weight:700}
 .mece{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-.mece div{border:2px solid var(--border);border-top:7px solid var(--mc,#4f46e5);border-radius:16px;padding:13px;background:var(--surface)}
+.mece div{border:1px solid var(--border);border-top:3px solid var(--mc,#4b5e8f);border-radius:16px;padding:13px;background:var(--surface)}
 .mece b{display:block}.mece span{color:var(--dim);font-size:13px}
-.sowhat{background:linear-gradient(125deg,#7c2d12,#b45309);color:#fff;border-radius:16px;padding:16px;margin:12px 0}
-.sowhat b{letter-spacing:.1em}
-@media(max-width:640px){.cornell{grid-template-columns:1fr}.cornell .cue{border-right:none;border-bottom:2px dashed var(--border)}}
+.sowhat{background:#e9edf4;color:var(--text);border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0}
+.sowhat b{letter-spacing:.1em;color:var(--accent)}
+@media(max-width:640px){.cornell{grid-template-columns:1fr}.cornell .cue{border-right:none;border-bottom:1px solid var(--border)}}
 
-details.deep{background:var(--surface);border:2px solid var(--border);border-radius:22px;margin:16px 0;overflow:hidden;box-shadow:var(--shadow-sm)}
-details.deep>summary{cursor:pointer;padding:18px 20px;font-weight:900;font-size:18px;list-style:none;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface2))}
+details.deep{background:var(--surface);border:1px solid var(--border);border-radius:18px;margin:16px 0;overflow:hidden;box-shadow:var(--shadow-sm)}
+details.deep>summary{cursor:pointer;padding:18px 20px;font-weight:700;font-size:18px;list-style:none;background:var(--surface2)}
 details.deep>summary::-webkit-details-marker{display:none}
 details.deep>summary::after{content:"＋ 展開";float:right;color:var(--accent);font-size:14px}
 details.deep[open]>summary::after{content:"－ 收合"}
@@ -222,25 +220,24 @@ details.deep .dbody{padding:6px 20px 20px}
 details.deep h3{margin:22px 0 6px;color:var(--accent)}
 details.deep p{margin:8px 0}
 .tocvol{margin:14px 0}
-.tocvol>summary{cursor:pointer;font-weight:900;font-size:18px;padding:14px 18px;background:var(--surface);border:2px solid var(--border);border-left:10px solid var(--c);border-radius:16px;list-style:none}
+.tocvol>summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c);border-radius:16px;list-style:none}
 .tocvol>summary::-webkit-details-marker{display:none}
 .tocrow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 10px 8px 16px;margin:8px 0 8px 18px}
-.tocrow .t{flex:1;min-width:0;text-align:left;border:none;background:transparent;color:var(--text);font-weight:800;padding:8px 0;min-height:44px}
+.tocrow .t{flex:1;min-width:0;text-align:left;border:none;background:transparent;color:var(--text);font-weight:700;padding:8px 0;min-height:44px}
 .tocrow .t small{display:block;color:var(--dim);font-weight:600}
-.bmk{flex:none;border:2px solid var(--border);background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:900;color:var(--dim)}
+.bmk{flex:none;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--dim)}
 .bmk.on{background:var(--warnbg);color:var(--warn);border-color:var(--clay)}
-table.cmp th{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
-@media(prefers-color-scheme:dark){table.cmp th{color:#0b1026}}
-table.cmp td:first-child{font-weight:900;background:var(--surface2);white-space:nowrap}
+table.cmp th{background:var(--accent);color:#fff}
+table.cmp td:first-child{font-weight:700;background:var(--surface2);white-space:nowrap}
 table.cmp tr.trap td{background:var(--warnbg)}
-table.cmp tr.judge td{background:var(--goodbg);font-weight:800}
+table.cmp tr.judge td{background:var(--goodbg);font-weight:700}
 @media(max-width:640px){
  table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}
  table.cmp thead{display:none}
- table.cmp tr{border:2px solid var(--border);border-radius:16px;margin:12px 0;overflow:hidden;background:var(--surface)}
+ table.cmp tr{border:1px solid var(--border);border-radius:16px;margin:12px 0;overflow:hidden;background:var(--surface)}
  table.cmp td{border:none;border-bottom:1px solid var(--border)}
  table.cmp td:last-child{border-bottom:none}
- table.cmp td::before{content:attr(data-th);display:block;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--accent);margin-bottom:2px}
+ table.cmp td::before{content:attr(data-th);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent);margin-bottom:2px}
  table.cmp td:first-child{white-space:normal}
 }
 </style>
@@ -266,14 +263,14 @@ table.cmp tr.judge td{background:var(--goodbg);font-weight:800}
 <nav class="bottomnav" id="bottomNav" aria-label="手機底部導覽"></nav>
 <script>
 const CHAPTERS = [
-  { id: 1, title: "行政學基本概念", sub: "先懂政府為什麼存在、理論怎麼演變", stars: 5, color: "#3f5d4c", mind: ["意涵範圍", "基礎學說", "行政國", "革新再造", "公共治理"], scholars: [["Wilson", "政治行政二分"], ["Weber", "官僚制"], ["Waldo", "新公共行政"], ["Osborne", "政府再造"], ["Denhardt", "新公共服務"]], hot: "基礎學說、新公共行政、黑堡宣言、新公共管理、民營化、治理轉型——申論與測驗雙高頻", essay: "破題定義→學說演變→批判前說→臺灣改革案例→價值平衡結論" },
-  { id: 2, title: "行政組織理論", sub: "組織怎麼設計、為什麼會生病、如何改變", stars: 4, color: "#4a7d8c", mind: ["組織結構", "我國組織", "組織文化", "非正式組織", "組織網絡", "組織發展"], scholars: [["Fayol", "管理原則"], ["Gulick", "POSDCORB"], ["Mayo", "人群關係"], ["Merton", "官僚病象"], ["Greiner", "組織生命週期"]], hot: "結構設計、文化、非正式組織、組織發展、病象；情境題常給機關案例判讀", essay: "破題概念→設計原則→病象診斷→臺灣機關案例→改善方案" },
-  { id: 3, title: "人事與財務", sub: "人怎麼進來、錢怎麼編審用查", stars: 5, color: "#8c6a3f", mind: ["公務人員制度", "預算財務"], scholars: [["功績制", "merit"], ["職位分類", "事的分類"], ["品位分類", "人的分類"], ["零基預算", "從零審查"], ["績效預算", "產出導向"]], hot: "考選任用考績保障退休、預算程序與制度比較；法規題與流程排序題常考", essay: "破題制度目的→流程圖論述→優缺點→臺灣現行制度→改革方向" },
-  { id: 4, title: "政策分析與決策理論", sub: "問題如何變政策、決策如何不理性", stars: 4, color: "#6b5b8c", mind: ["公共政策", "民意與決策"], scholars: [["Simon", "有限理性"], ["Lindblom", "漸進主義"], ["Easton", "政治系統"], ["Kingdon", "政策窗"], ["Sabatier", "倡議聯盟"]], hot: "政策循環、工具、執行評估、決策模型比較；給政策案例問屬於哪階段", essay: "破題政策問題→循環階段→利害關係人→評估指標→回饋修正" },
-  { id: 5, title: "行政環境", sub: "政府不是孤島：社會、地方、國際都在影響它", stars: 4, color: "#5d7a3a", mind: ["公共關係", "府際關係", "憲政社經系統", "跨部門治理", "行政文化", "國際社會"], scholars: [["Riggs", "生態/稜柱社會"], ["Rhodes", "政策網絡"], ["Salamon", "第三部門/工具"], ["Easton", "輸入輸出回饋"]], hot: "府際關係、非營利組織、公私協力、行政文化；跨域綜合題愛考", essay: "破題環境因素→互動關係→臺灣跨域案例→協力機制→課責設計" },
-  { id: 6, title: "行政運作與管理技術", sub: "領導人、激勵人、溝通、救火與拚績效", stars: 5, color: "#a85d3f", mind: ["領導", "激勵", "溝通", "危機", "衝突", "策略", "資訊知識", "績效", "機關管理"], scholars: [["Maslow", "需求層次"], ["Herzberg", "雙因子"], ["McGregor", "X/Y理論"], ["Kaplan", "平衡計分卡"], ["Bennis", "領導"]], hot: "領導、激勵、溝通、危機管理最高頻；學者—理論配對是基本分", essay: "破題管理問題→理論對照→情境判讀→臺灣機關做法→績效檢核" },
-  { id: 7, title: "行政倫理", sub: "權力越大，越要回答「憑什麼、對誰負責」", stars: 4, color: "#7a4a5d", mind: ["行政責任", "倫理理論規範", "行政中立"], scholars: [["Gilbert", "確保機制2×2"], ["Cooper", "行政倫理"], ["Frederickson", "社會公平"], ["Waldo", "民主行政"]], hot: "責任類型、倫理確保、行政中立法規；情境倫理困境題近年增多", essay: "破題價值衝突→責任類型→法規規範→情境抉擇→制度防弊" },
-  { id: 8, title: "跨章專題", sub: "數位、AI、開放政府——新題目從這裡出", stars: 4, color: "#3f6b6b", mind: ["數位/AI治理", "民營化/法人", "開放政府", "公民參與"], scholars: [["Hood", "新公共管理"], ["Salamon", "治理工具"], ["Denhardt", "公民參與"]], hot: "時事應用題：AI、資料治理、開放政府、公私協力；答題要兼顧效率與權利保障", essay: "破題新興議題→機會風險→治理原則→臺灣計畫案例→人為覆核與課責" },
+  { id: 1, title: "行政學基本概念", sub: "先懂政府為什麼存在、理論怎麼演變", stars: 5, color: "#3d4e72", mind: ["意涵範圍", "基礎學說", "行政國", "革新再造", "公共治理"], scholars: [["Wilson", "政治行政二分"], ["Weber", "官僚制"], ["Waldo", "新公共行政"], ["Osborne", "政府再造"], ["Denhardt", "新公共服務"]], hot: "基礎學說、新公共行政、黑堡宣言、新公共管理、民營化、治理轉型——申論與測驗雙高頻", essay: "破題定義→學說演變→批判前說→臺灣改革案例→價值平衡結論" },
+  { id: 2, title: "行政組織理論", sub: "組織怎麼設計、為什麼會生病、如何改變", stars: 4, color: "#526696", mind: ["組織結構", "我國組織", "組織文化", "非正式組織", "組織網絡", "組織發展"], scholars: [["Fayol", "管理原則"], ["Gulick", "POSDCORB"], ["Mayo", "人群關係"], ["Merton", "官僚病象"], ["Greiner", "組織生命週期"]], hot: "結構設計、文化、非正式組織、組織發展、病象；情境題常給機關案例判讀", essay: "破題概念→設計原則→病象診斷→臺灣機關案例→改善方案" },
+  { id: 3, title: "人事與財務", sub: "人怎麼進來、錢怎麼編審用查", stars: 5, color: "#5d71a0", mind: ["公務人員制度", "預算財務"], scholars: [["功績制", "merit"], ["職位分類", "事的分類"], ["品位分類", "人的分類"], ["零基預算", "從零審查"], ["績效預算", "產出導向"]], hot: "考選任用考績保障退休、預算程序與制度比較；法規題與流程排序題常考", essay: "破題制度目的→流程圖論述→優缺點→臺灣現行制度→改革方向" },
+  { id: 4, title: "政策分析與決策理論", sub: "問題如何變政策、決策如何不理性", stars: 4, color: "#475b85", mind: ["公共政策", "民意與決策"], scholars: [["Simon", "有限理性"], ["Lindblom", "漸進主義"], ["Easton", "政治系統"], ["Kingdon", "政策窗"], ["Sabatier", "倡議聯盟"]], hot: "政策循環、工具、執行評估、決策模型比較；給政策案例問屬於哪階段", essay: "破題政策問題→循環階段→利害關係人→評估指標→回饋修正" },
+  { id: 5, title: "行政環境", sub: "政府不是孤島：社會、地方、國際都在影響它", stars: 4, color: "#526696", mind: ["公共關係", "府際關係", "憲政社經系統", "跨部門治理", "行政文化", "國際社會"], scholars: [["Riggs", "生態/稜柱社會"], ["Rhodes", "政策網絡"], ["Salamon", "第三部門/工具"], ["Easton", "輸入輸出回饋"]], hot: "府際關係、非營利組織、公私協力、行政文化；跨域綜合題愛考", essay: "破題環境因素→互動關係→臺灣跨域案例→協力機制→課責設計" },
+  { id: 6, title: "行政運作與管理技術", sub: "領導人、激勵人、溝通、救火與拚績效", stars: 5, color: "#475b85", mind: ["領導", "激勵", "溝通", "危機", "衝突", "策略", "資訊知識", "績效", "機關管理"], scholars: [["Maslow", "需求層次"], ["Herzberg", "雙因子"], ["McGregor", "X/Y理論"], ["Kaplan", "平衡計分卡"], ["Bennis", "領導"]], hot: "領導、激勵、溝通、危機管理最高頻；學者—理論配對是基本分", essay: "破題管理問題→理論對照→情境判讀→臺灣機關做法→績效檢核" },
+  { id: 7, title: "行政倫理", sub: "權力越大，越要回答「憑什麼、對誰負責」", stars: 4, color: "#3d4e72", mind: ["行政責任", "倫理理論規範", "行政中立"], scholars: [["Gilbert", "確保機制2×2"], ["Cooper", "行政倫理"], ["Frederickson", "社會公平"], ["Waldo", "民主行政"]], hot: "責任類型、倫理確保、行政中立法規；情境倫理困境題近年增多", essay: "破題價值衝突→責任類型→法規規範→情境抉擇→制度防弊" },
+  { id: 8, title: "跨章專題", sub: "數位、AI、開放政府——新題目從這裡出", stars: 4, color: "#5d71a0", mind: ["數位/AI治理", "民營化/法人", "開放政府", "公民參與"], scholars: [["Hood", "新公共管理"], ["Salamon", "治理工具"], ["Denhardt", "公民參與"]], hot: "時事應用題：AI、資料治理、開放政府、公私協力；答題要兼顧效率與權利保障", essay: "破題新興議題→機會風險→治理原則→臺灣計畫案例→人為覆核與課責" },
 ];
 
 const Q = (q, opts, ans, exp) => ({ q, opts, ans, exp });
@@ -823,17 +820,17 @@ const ESSAY_TRAINING = [
 ];
 
 const LEARNING_PATHS = [
-  { id: 1, title: "行政是什麼", icon: "🧭", desc: "公共性、公共利益、公私差異、研究途徑", units: ["1-1", "1-3", "5-3"], color: "#3f5d4c" },
-  { id: 2, title: "理論演進與人物", icon: "📜", desc: "歷史時間軸、學派、典範、名言、學者圖鑑", units: ["1-2"], color: "#6b5b8c" },
-  { id: 3, title: "組織怎麼設計", icon: "🏗️", desc: "結構、文化、非正式組織、網絡、發展、病象", units: ["2-1", "2-3", "2-4", "2-5", "2-6", "6-6"], color: "#4a7d8c" },
-  { id: 4, title: "人怎麼管理", icon: "👥", desc: "文官制度、領導、激勵、溝通、衝突、績效", units: ["3-1", "6-1", "6-2", "6-3", "6-5", "6-8"], color: "#a85d3f" },
-  { id: 5, title: "錢怎麼用", icon: "💰", desc: "預算、財務、審計、採購、參與式預算", units: ["3-2"], color: "#8c6a3f" },
-  { id: 6, title: "政策怎麼做", icon: "🎯", desc: "議程、規劃、合法化、執行、評估、民意決策", units: ["4-1", "4-2"], color: "#5d7a3a" },
-  { id: 7, title: "政府與社會", icon: "🤝", desc: "府際、跨域、第三部門、公私協力、公關、參與", units: ["5-1", "5-2", "5-4", "5-5", "6-4", "8-4"], color: "#3f6b6b" },
-  { id: 8, title: "倫理與課責", icon: "⚖️", desc: "行政責任、廉政、行政中立、裁量、監督", units: ["7-1", "7-2", "7-3"], color: "#7a4a5d" },
-  { id: 9, title: "臺灣行政體系", icon: "🇹🇼", desc: "中央地方、組織改造、行政法人、法規地圖", units: ["2-2", "6-9", "8-2"], color: "#8c4a3f" },
-  { id: 10, title: "現代治理", icon: "🌐", desc: "再造、治理、數位政府、開放政府、AI、國際", units: ["1-4", "1-5", "5-6", "6-7", "8-1", "8-3"], color: "#3f5d8c" },
-  { id: 11, title: "考試實戰", icon: "🏆", desc: "考古熱點、申論模板、陷阱、閃卡、查證中心", units: [], color: "#c47a4a" },
+  { id: 1, title: "行政是什麼", icon: "🧭", desc: "公共性、公共利益、公私差異、研究途徑", units: ["1-1", "1-3", "5-3"], color: "#3d4e72" },
+  { id: 2, title: "理論演進與人物", icon: "📜", desc: "歷史時間軸、學派、典範、名言、學者圖鑑", units: ["1-2"], color: "#475b85" },
+  { id: 3, title: "組織怎麼設計", icon: "🏗️", desc: "結構、文化、非正式組織、網絡、發展、病象", units: ["2-1", "2-3", "2-4", "2-5", "2-6", "6-6"], color: "#526696" },
+  { id: 4, title: "人怎麼管理", icon: "👥", desc: "文官制度、領導、激勵、溝通、衝突、績效", units: ["3-1", "6-1", "6-2", "6-3", "6-5", "6-8"], color: "#475b85" },
+  { id: 5, title: "錢怎麼用", icon: "💰", desc: "預算、財務、審計、採購、參與式預算", units: ["3-2"], color: "#5d71a0" },
+  { id: 6, title: "政策怎麼做", icon: "🎯", desc: "議程、規劃、合法化、執行、評估、民意決策", units: ["4-1", "4-2"], color: "#526696" },
+  { id: 7, title: "政府與社會", icon: "🤝", desc: "府際、跨域、第三部門、公私協力、公關、參與", units: ["5-1", "5-2", "5-4", "5-5", "6-4", "8-4"], color: "#5d71a0" },
+  { id: 8, title: "倫理與課責", icon: "⚖️", desc: "行政責任、廉政、行政中立、裁量、監督", units: ["7-1", "7-2", "7-3"], color: "#3d4e72" },
+  { id: 9, title: "臺灣行政體系", icon: "🇹🇼", desc: "中央地方、組織改造、行政法人、法規地圖", units: ["2-2", "6-9", "8-2"], color: "#526696" },
+  { id: 10, title: "現代治理", icon: "🌐", desc: "再造、治理、數位政府、開放政府、AI、國際", units: ["1-4", "1-5", "5-6", "6-7", "8-1", "8-3"], color: "#475b85" },
+  { id: 11, title: "考試實戰", icon: "🏆", desc: "考古熱點、申論模板、陷阱、閃卡、查證中心", units: [], color: "#3d4e72" },
 ];
 
 const RESOURCE_CATS = ["全部", "官方考綱與考古題", "臺灣法規與制度", "學校課程與學術", "考生筆記與模板", "考前重點與陷阱", "國外治理補充"];
@@ -895,7 +892,7 @@ const stars=n=>'<span class="stars" aria-label="'+n+' 顆星">'+ "★".repeat(n)
 const doneCount=()=>UNITS.filter(u=>store.done[u.id]).length;
 const wrongList=()=>{const out=[];UNITS.forEach(u=>u.quiz.forEach((q,i)=>{const a=store.answers[u.id+"-"+i];if(a&&!a.correct)out.push({u,q,i,a});}));return out;};
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-const PATH_COLORS={1:"#4f46e5",2:"#9333ea",3:"#0284c7",4:"#db2777",5:"#d97706",6:"#059669",7:"#0891b2",8:"#be123c",9:"#ea580c",10:"#2563eb",11:"#7c2d12"};
+const PATH_COLORS={1:"#3d4e72",2:"#475b85",3:"#526696",4:"#5d71a0",5:"#3d4e72",6:"#475b85",7:"#526696",8:"#5d71a0",9:"#3d4e72",10:"#475b85",11:"#526696"};
 const pathColor=p=>PATH_COLORS[p.id]||p.color;
 const pathOfUnit=uid=>LEARNING_PATHS.find(p=>p.units.includes(uid))||null;
 const VIEW_LABELS={home:"學習地圖",history:"學說・人物・名言",flash:"閃卡複習",wrong:"錯題複習",appendix:"附錄工具・申論訓練",resources:"資源／查證中心",search:"搜尋結果",progress:"我的進度",notes:"筆記法專區",book:"專書目錄・索引",pathology:"官僚病象專區"};
@@ -907,7 +904,7 @@ function viewTitle(v){
 }
 function ringSvg(pct,color,size,big){
  const r=size/2-7,c=2*Math.PI*r,off=c*(1-Math.max(0,Math.min(100,pct))/100);
- return '<span class="ring'+(big?" big":"")+'" role="img" aria-label="完成 '+pct+'%"><svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--surface2)" stroke-width="9"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><span class="rv">'+pct+'%'+(big?"<small>總完成率</small>":"")+'</span></span>';
+ return '<span class="ring'+(big?" big":"")+'" role="img" aria-label="完成 '+pct+'%"><svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--surface2)" stroke-width="6"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><span class="rv">'+pct+'%'+(big?"<small>總完成率</small>":"")+'</span></span>';
 }
 let navStack=[];
 const sameView=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -1004,7 +1001,7 @@ function bottomNavHtml(){
 }
 
 function unitCard(u,seq){
- const done=store.done[u.id];const p=pathOfUnit(u.id);const c=p?pathColor(p):"#4f46e5";
+ const done=store.done[u.id];const p=pathOfUnit(u.id);const c=p?pathColor(p):"#4b5e8f";
  return '<button type="button" class="unit" style="--c:'+c+'" data-unit="'+u.id+'">'
  +(seq?'<span class="tag" style="background:'+c+';color:#fff;border-color:transparent">第 '+seq+' 個</span>':'<span class="tag">單元 '+u.id+'</span>')
  +(done?'<span class="tag good">✓ 已完成</span>':"")+(u.stars>=5?'<span class="tag hot">★ 高頻</span>':"")
@@ -1028,9 +1025,9 @@ function homeHtml(){
  +'</div>';
  h+='<div class="stats"><div class="stat"><b>'+UNITS.length+'</b><span>圖解單元</span></div><div class="stat"><b>'+SCHOLARS.length+'</b><span>學者圖鑑</span></div><div class="stat"><b>'+doneCount()+' / '+UNITS.length+'</b><span>已完成單元（'+pct+'%）</span></div><div class="stat"><b>'+wrongList().length+'</b><span>待複習錯題</span></div></div>';
  h+='<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="總完成率"><i style="width:'+pct+'%"></i></div>';
- h+='<section class="card"><h2>價值光譜：一百年理論史</h2><div class="spectrum">'+[["效率","傳統／官僚"],["公平","新公共行政"],["績效","新公共管理"],["公民・公共利益","新公共服務／治理"]].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div><p class="muted small">圖例：顏色＝該時期主導價值。後一個學派，常是對前一個價值缺口的反省；記住這條線，學者配對就不容易錯置。</p><button class="btn" data-go="history">看時間軸、人物圖鑑與名言牆 →</button></section>';
+ h+='<section class="card"><h2>價值光譜：一百年理論史</h2><div class="spectrum">'+[["效率","傳統／官僚"],["公平","新公共行政"],["績效","新公共管理"],["公民・公共利益","新公共服務／治理"]].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div><p class="muted small">圖例：由淺到深＝理論演進順序。後一個學派，常是對前一個價值缺口的反省；記住這條線，學者配對就不容易錯置。</p><button class="btn" data-go="history">看時間軸、人物圖鑑與名言牆 →</button></section>';
  h+='<div class="maphead"><h2>學習地圖</h2><span class="muted small">11 類路徑・由上而下或挑感興趣的先讀</span></div>';
- h+='<div class="legend"><span><span class="dot" style="background:#4f46e5"></span>卡片顏色＝分類代表色</span><span>圓環＝該類完成率</span><span>✓＝單元已完成</span><span>★＝高頻考點</span></div>';
+ h+='<div class="legend"><span><span class="dot" style="background:#4b5e8f"></span>編號與圖示區分類別</span><span>圓環＝該類完成率</span><span>✓＝單元已完成</span><span>★＝高頻考點</span></div>';
  h+='<div class="grid">';
  h+=LEARNING_PATHS.map(p=>{
    const units=p.units.map(unitById).filter(Boolean);
@@ -1053,19 +1050,19 @@ function pathHtml(id){
  const units=p.units.map(unitById).filter(Boolean);
  const d=units.filter(u=>store.done[u.id]).length;
  const pp=units.length?Math.round(d/units.length*100):0;
- let h='<section class="pagehead" style="--c:'+c+'"><div class="ic" aria-hidden="true">'+esc(p.icon)+'</div><p class="small" style="font-weight:900;letter-spacing:.14em">第 '+p.id+' 類'+(units.length?"・"+units.length+" 個單元・已完成 "+d:"")+'</p><h1>'+esc(p.title)+'</h1><p>'+esc(p.desc)+'</p>'
- +(units.length?'<div class="bar" role="progressbar" aria-valuenow="'+pp+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pp+'%"></i></div><p class="small" style="margin-top:6px;font-weight:800">本類完成率 '+pp+'%</p>':"")+'</section>';
+ let h='<section class="pagehead" style="--c:'+c+'"><div class="ic" aria-hidden="true">'+esc(p.icon)+'</div><p class="small" style="font-weight:700;letter-spacing:.14em">第 '+p.id+' 類'+(units.length?"・"+units.length+" 個單元・已完成 "+d:"")+'</p><h1>'+esc(p.title)+'</h1><p>'+esc(p.desc)+'</p>'
+ +(units.length?'<div class="bar" role="progressbar" aria-valuenow="'+pp+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pp+'%"></i></div><p class="small" style="margin-top:6px;font-weight:700">本類完成率 '+pp+'%</p>':"")+'</section>';
  if(p.id===11){
    h+='<div class="grid2">'
-   +'<button class="unit" style="--c:#db2777" data-go="flash"><b>🃏 速讀閃卡</b><p>學者、單元一句話與口訣翻卡複習</p><span class="arrow">→</span></button>'
-   +'<button class="unit" style="--c:#0891b2" data-go="wrong"><b>✎ 錯題複習（'+wrongList().length+'）</b><p>答錯的題目自動收集，附解析</p><span class="arrow">→</span></button>'
-   +'<button class="unit" style="--c:#7c3aed" data-go="appendix"><b>📝 申論模板＋訓練庫</b><p>定義→學者→比較→臺灣案例→批判／結論</p><span class="arrow">→</span></button>'
-   +'<button class="unit" style="--c:#059669" data-go="resources"><b>🔎 資源地圖／查證中心</b><p>可信度、交叉比較與校正紀錄</p><span class="arrow">→</span></button>'
-   +'<button class="unit" style="--c:#d97706" data-high="1"><b>★ 高頻重點</b><p>只看五星單元與學者</p><span class="arrow">→</span></button>'
-   +'<button class="unit" style="--c:#6d28d9" data-go="notes"><b>🗒️ 筆記法專區</b><p>康乃爾自測 × 麥肯錫金字塔，範例示範</p><span class="arrow">→</span></button>'
-+'<button class="unit" style="--c:#b45309" data-go="pathology"><b>🐭 官僚病象專區</b><p>官樣文章 Red Tape、米老鼠戲碼、病象對照表</p><span class="arrow">→</span></button>'
-   +'<button class="unit" style="--c:#312e81" data-go="book"><b>📖 專書目錄・索引</b><p>導讀、卷部章節、書籤、詞彙表、參考書目</p><span class="arrow">→</span></button>'
-   +'<button class="unit" style="--c:#2563eb" data-go="history"><b>🎮 猜人物／配對／排序</b><p>用小遊戲檢驗記憶</p><span class="arrow">→</span></button></div>';
+   +'<button class="unit" style="--c:#475b85" data-go="flash"><b>🃏 速讀閃卡</b><p>學者、單元一句話與口訣翻卡複習</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#526696" data-go="wrong"><b>✎ 錯題複習（'+wrongList().length+'）</b><p>答錯的題目自動收集，附解析</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#3d4e72" data-go="appendix"><b>📝 申論模板＋訓練庫</b><p>定義→學者→比較→臺灣案例→批判／結論</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#5d71a0" data-go="resources"><b>🔎 資源地圖／查證中心</b><p>可信度、交叉比較與校正紀錄</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#475b85" data-high="1"><b>★ 高頻重點</b><p>只看五星單元與學者</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#3d4e72" data-go="notes"><b>🗒️ 筆記法專區</b><p>康乃爾自測 × 麥肯錫金字塔，範例示範</p><span class="arrow">→</span></button>'
++'<button class="unit" style="--c:#526696" data-go="pathology"><b>🐭 官僚病象專區</b><p>官樣文章 Red Tape、米老鼠戲碼、病象對照表</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#3d4e72" data-go="book"><b>📖 專書目錄・索引</b><p>導讀、卷部章節、書籤、詞彙表、參考書目</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#475b85" data-go="history"><b>🎮 猜人物／配對／排序</b><p>用小遊戲檢驗記憶</p><span class="arrow">→</span></button></div>';
    return h;
  }
  const nextU=units.find(u=>!store.done[u.id]);
@@ -1098,7 +1095,7 @@ function mckinseyHtml(u){
  const ch=chOf(u);
  const reasons=u.points.slice(0,3);
  const evidence=u.subs.map(x=>x[0]).join("、");
- const cols=["#4f46e5","#0891b2","#db2777","#d97706","#059669","#7c3aed"];
+ const cols=["#3d4e72","#526696","#8498bb","#475b85","#5d71a0","#a9bcd6"];
  let h='<section class="card"><h2>麥肯錫式結構：先講結論</h2>'
  +'<p class="muted small">訊息式標題（結論）→ MECE 拆解 → 金字塔：結論 → 理由 → 證據 → So What。</p>'
  +'<div class="pyramid"><div class="lvl l1"><small>結論 CONCLUSION</small>'+esc(u.one)+'</div>'
@@ -1127,7 +1124,7 @@ function cornellHtml(u){
 }
 function notesHtml(){
  const ex=unitById("1-2")||UNITS[0];
- let h='<section class="pagehead" style="--c:#6d28d9"><div class="ic" aria-hidden="true">🗒️</div><h1>筆記法專區</h1><p>康乃爾筆記法管「記住與自測」，麥肯錫筆記法管「想清楚與寫出來」。每個單元頁都已套用兩種格式。</p></section>';
+ let h='<section class="pagehead" style="--c:#3d4e72"><div class="ic" aria-hidden="true">🗒️</div><h1>筆記法專區</h1><p>康乃爾筆記法管「記住與自測」，麥肯錫筆記法管「想清楚與寫出來」。每個單元頁都已套用兩種格式。</p></section>';
  h+='<section class="card"><h2>兩法對照：何時用哪個？</h2><div class="tblwrap"><table><thead><tr><th>面向</th><th>康乃爾筆記法</th><th>麥肯錫式（金字塔原理）</th></tr></thead><tbody>'
  +[["核心問題","我記住了嗎？能自己答出來嗎？","我的結論是什麼？理由站得住嗎？"],
    ["版面／結構","左線索欄＋右筆記欄＋底部摘要","結論先行 → 理由分組（MECE）→ 證據 → So What"],
@@ -1247,7 +1244,7 @@ function pathologyHtml(){
   ["官僚人格","謹小慎微、照章辦事、避免責任的人格傾向","Merton「官僚結構與人格」","獎懲制度鼓勵不出錯","授權容錯、創新獎勵","行政文化題"],
   ["本位主義","只顧自己單位利益，跨機關協調困難","組織分工的副作用","績效只看單位、不看整體","整體政府、跨域平台、共同指標","府際與協調題"],
   ["煮蛙效應","環境緩慢惡化而無人警覺的比喻","流傳比喻（生物學真實性有爭議，作比喻用）","漸進變化、缺乏警訊指標","預警指標、定期檢討","危機與變革題"]];
- let h='<section class="pagehead" style="--c:#b45309"><div class="ic" aria-hidden="true">🐭</div><h1>官僚病象專區</h1><p>官樣文章（Red Tape）、公文旅行與「米老鼠戲碼」：用生動比喻記住官僚制的陰影面，也看正反論述。</p></section>';
+ let h='<section class="pagehead" style="--c:#526696"><div class="ic" aria-hidden="true">🐭</div><h1>官僚病象專區</h1><p>官樣文章（Red Tape）、公文旅行與「米老鼠戲碼」：用生動比喻記住官僚制的陰影面，也看正反論述。</p></section>';
  h+='<section class="card"><h2>Red Tape 典故與公文旅行</h2><p>「Red Tape」源自英國以紅色緞帶綑綁公文檔案的習慣，後來成為繁文縟節、官樣文章的代名詞：程序一層層蓋章旅行，事情本身反而沒人處理。臺灣教材常用「米老鼠戲碼」這類戲謔比喻形容公文在機關間繞圈、形式大於實質的場面——比喻好記，但考試答題要回到概念：目標移位、形式主義與課責模糊。</p>'
  +'<p>美國前總統雷根曾公開批評官僚體系的繁文縟節與低效（教材引用：Shafritz &amp; Russell, 1997:21；原文措辭以該書為準，本站不逐字捏造引言）。</p>'
  +'<p><b>Kaufman 的正反論述：</b>Herbert Kaufman《Red Tape: Its Origins, Uses, and Abuses》（1977）提醒：一個人的繁文縟節，可能是另一個人的權利保障——程序背後常有防弊、公平與課責的理由。改革重點不是消滅所有程序，而是分辨「保護性程序」與「空轉程序」。</p></section>';
@@ -1264,7 +1261,7 @@ function bookHtml(){
  const lastU=store.last?unitById(store.last):null;
  const contU=(lastU&&!store.done[lastU.id])?lastU:(UNITS.find(u=>!store.done[u.id])||UNITS[0]);
  const bms=UNITS.filter(u=>store.bookmarks&&store.bookmarks[u.id]);
- let h='<section class="pagehead" style="--c:#312e81"><div class="ic" aria-hidden="true">📖</div><h1>專書目錄・索引</h1><p>以一本 1000 頁以上專書的內容規模規劃：導讀、卷部章節、附錄、索引、詞彙表、學者著作索引、法規索引與參考書目。介面維持網站操作，內容分層展開不卡頓。</p></section>';
+ let h='<section class="pagehead" style="--c:#3d4e72"><div class="ic" aria-hidden="true">📖</div><h1>專書目錄・索引</h1><p>以一本 1000 頁以上專書的內容規模規劃：導讀、卷部章節、附錄、索引、詞彙表、學者著作索引、法規索引與參考書目。介面維持網站操作，內容分層展開不卡頓。</p></section>';
  h+='<section class="card"><h2>導讀：這本書怎麼讀</h2><p>全書分 11 卷（學習分類）、'+UNITS.length+' 章（圖解單元）。每章由淺入深四層：圖表重點快速看 → 麥肯錫結論與康乃爾筆記 → 可展開的深入資料（源流、原典、制度、臺灣脈絡、國外比較、案例、批判、趨勢）→ 教學模式與測驗。備考者走「重點＋測驗＋錯題」路線；教學者展開深入資料與教學模式照著講。</p>'
  +'<div class="row"><button class="btn primary" data-unit="'+contU.id+'">▶ 繼續閱讀：'+esc(contU.title)+'</button><button class="btn" data-go="progress">我的進度</button><button class="btn" data-go="pathology">官僚病象專區</button></div></section>';
  h+='<section class="card"><h2>我的書籤（'+bms.length+'）</h2>'+(bms.length?'<div class="chips">'+bms.map(u=>'<button class="chip" data-unit="'+u.id+'">🔖 '+esc(u.title)+'</button>').join("")+'</div>':'<p class="muted">尚無書籤。在任一單元頁點「🔖 加入書籤」，或在下方目錄點書籤鈕，之後從這裡跳回。</p>')+'</section>';
@@ -1288,11 +1285,11 @@ function bookHtml(){
 }
 function unitHtml(id){
  const u=unitById(id);if(!u)return homeHtml();
- const ch=chOf(u);const p=pathOfUnit(u.id);const c=p?pathColor(p):"#4f46e5";
+ const ch=chOf(u);const p=pathOfUnit(u.id);const c=p?pathColor(p):"#4b5e8f";
  const seq=p?p.units.map(unitById).filter(Boolean):UNITS;
  const sIdx=seq.indexOf(u);
  const prev=seq[sIdx-1]||null,next=seq[sIdx+1]||null;
- let h='<section class="pagehead" style="--c:'+c+'"><p class="small" style="font-weight:900;letter-spacing:.1em">'+(p?esc(p.icon)+" "+esc(p.title)+"・本類第 "+(sIdx+1)+" / "+seq.length+" 個":"")+'・單元 '+u.id+'</p><h1>'+esc(u.title)+'</h1><p>'+esc(u.one)+'</p><p style="margin-top:10px"><span class="tag">考綱對照：'+esc(ch.title)+'</span>'+(u.stars>=5?'<span class="tag hot">★ 高頻</span>':"")+(store.done[u.id]?'<span class="tag good">✓ 已完成</span>':"")+'<span class="tag">查證：多源整理・法規以官方為準</span></p></section>';
+ let h='<section class="pagehead" style="--c:'+c+'"><p class="small" style="font-weight:700;letter-spacing:.1em">'+(p?esc(p.icon)+" "+esc(p.title)+"・本類第 "+(sIdx+1)+" / "+seq.length+" 個":"")+'・單元 '+u.id+'</p><h1>'+esc(u.title)+'</h1><p>'+esc(u.one)+'</p><p style="margin-top:10px"><span class="tag">考綱對照：'+esc(ch.title)+'</span>'+(u.stars>=5?'<span class="tag hot">★ 高頻</span>':"")+(store.done[u.id]?'<span class="tag good">✓ 已完成</span>':"")+'<span class="tag">查證：多源整理・法規以官方為準</span></p></section>';
  h+='<p>'+stars(u.stars)+' <span class="muted small">重要程度 '+u.stars+' / 5</span></p>';
  const bmOn=store.bookmarks&&store.bookmarks[u.id];
  h+='<div class="row"><button class="btn'+(bmOn?" on":"")+'" data-bookmark="'+u.id+'">'+(bmOn?"🔖 已加入書籤（點此移除）":"🔖 加入書籤")+'</button><button class="btn" data-go="book">📖 專書目錄</button></div>';
@@ -1444,7 +1441,7 @@ function progressHtml(){
  const pct=Math.round(doneCount()/UNITS.length*100);
  const answered=Object.keys(store.answers).length;
  const correct=Object.values(store.answers).filter(a=>a.correct).length;
- let h='<h1 class="serif">我的進度</h1><section class="card"><div class="prow2">'+ringSvg(pct,"#4f46e5",132,true)
+ let h='<h1 class="serif">我的進度</h1><section class="card"><div class="prow2">'+ringSvg(pct,"#4b5e8f",132,true)
  +'<div style="flex:1;min-width:220px"><p style="margin:0"><b style="font-size:20px">已完成 '+doneCount()+' / '+UNITS.length+' 個單元</b></p><p class="muted">測驗已答 '+answered+' 題・答對 '+correct+' 題・待複習錯題 '+wrongList().length+' 題。進度只存在你自己的瀏覽器。</p>'
  +'<div class="row"><button class="btn primary" data-go="home">繼續學習 →</button><button class="btn" data-go="wrong">錯題複習（'+wrongList().length+'）</button><button class="btn" data-go="flash">閃卡複習</button></div></div></div></section>';
  h+='<h2 class="serif">各分類完成率（點分類進入）</h2>';
@@ -1452,7 +1449,7 @@ function progressHtml(){
    const units=p.units.map(unitById).filter(Boolean);
    const d=units.filter(u=>store.done[u.id]).length;
    const pp=Math.round(d/units.length*100);const c=pathColor(p);
-   return '<button type="button" class="catrow" style="--c:'+c+'" data-path="'+p.id+'"><span class="ic" aria-hidden="true">'+esc(p.icon)+'</span><span class="mid"><b>'+esc(p.title)+'</b> <span class="muted small">'+d+' / '+units.length+'・'+pp+'%</span><span class="bar" style="display:block"><i style="width:'+pp+'%"></i></span></span><span aria-hidden="true" style="font-weight:900;color:'+c+'">→</span></button>';
+   return '<button type="button" class="catrow" style="--c:'+c+'" data-path="'+p.id+'"><span class="ic" aria-hidden="true">'+esc(p.icon)+'</span><span class="mid"><b>'+esc(p.title)+'</b> <span class="muted small">'+d+' / '+units.length+'・'+pp+'%</span><span class="bar" style="display:block"><i style="width:'+pp+'%"></i></span></span><span aria-hidden="true" style="font-weight:700;color:'+c+'">→</span></button>';
  }).join("");
  const bmUnits=UNITS.filter(u=>store.bookmarks&&store.bookmarks[u.id]);
  h+='<section class="card"><h2>我的書籤（'+bmUnits.length+'）</h2>'+(bmUnits.length?'<div class="chips">'+bmUnits.map(u=>'<button class="chip" data-unit="'+u.id+'">🔖 '+esc(u.title)+'</button>').join("")+'</div>':'<p class="muted">尚無書籤，去專書目錄或單元頁加入。</p>')+'</section>';
