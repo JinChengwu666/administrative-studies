@@ -7,99 +7,263 @@
 <meta name="description" content="行政學圖解學習網站：11 類學習地圖、37 個圖解單元、學者圖鑑、典範比較、縮寫記憶牆、閃卡、錯題複習與資源查證中心。">
 <link rel="icon" href="data:,">
 <title>行政學學習網站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f4f7f1;--surface:#fff;--surface2:#edf3e9;--surface3:#f7f3ea;--text:#243128;--dim:#5c6b62;--border:#d7e1d2;--accent:#3f5d4c;--on-accent:#fff;--clay:#b96f3e;--lake:#42707f;--plum:#6b5b8c;--good:#2e7d4f;--goodbg:#e3f2e7;--bad:#b23a3a;--badbg:#fbe7e7;--warnbg:#fdf3e2;--warn:#8c5a2a;--radius:16px}
-@media(prefers-color-scheme:dark){:root{--bg:#161c17;--surface:#202922;--surface2:#28342a;--surface3:#2d2a22;--text:#e9f0e7;--dim:#aab9ac;--border:#3a473c;--accent:#93c19f;--on-accent:#14201a;--clay:#dda06f;--lake:#86b6c4;--plum:#b3a6d6;--good:#8fd3a8;--goodbg:#1f3a28;--bad:#f0a3a3;--badbg:#402626;--warnbg:#3a2f1e;--warn:#eac493}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.35}
-button,input,select{font:inherit}button{cursor:pointer;min-height:40px}
-a{color:var(--lake);overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
-.topin{max-width:1080px;margin:auto;padding:10px 16px}
-.searchrow{display:flex;gap:8px}.searchrow input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);min-height:44px}
-.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:600}
-.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+:root{color-scheme:light dark;--bg:#edf0fb;--bg2:#e2e8fb;--surface:#ffffff;--surface2:#eef1fd;--surface3:#fff7e8;--text:#17203a;--dim:#55617e;--border:#d4dbf2;--accent:#4f46e5;--accent2:#0891b2;--on-accent:#fff;--clay:#d97706;--lake:#0369a1;--plum:#7c3aed;--good:#15803d;--goodbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--warnbg:#fef3c7;--warn:#92400e;--radius:20px;--shadow:0 10px 30px rgba(49,56,140,.13);--shadow-sm:0 4px 14px rgba(49,56,140,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0f22;--bg2:#111936;--surface:#151d38;--surface2:#1c2749;--surface3:#2a2415;--text:#eef1ff;--dim:#a9b4d6;--border:#2c3a66;--accent:#818cf8;--accent2:#22d3ee;--on-accent:#101736;--clay:#fbbf24;--lake:#7dd3fc;--plum:#c4b5fd;--good:#86efac;--goodbg:#14351f;--bad:#fca5a5;--badbg:#431c1c;--warnbg:#3d2f10;--warn:#fcd34d;--shadow:0 10px 30px rgba(0,0,0,.45);--shadow-sm:0 4px 14px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg2),var(--bg) 340px);color:var(--text);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{line-height:1.3;letter-spacing:.01em}
+h1{font-weight:900}h2{font-weight:900}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+button,input,select{font:inherit}button{cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+a{color:var(--lake);overflow-wrap:anywhere;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 64px}
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);box-shadow:0 6px 24px rgba(30,40,110,.10)}
+.topin{max-width:1120px;margin:auto;padding:8px 14px 10px}
+.topbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;min-height:52px}
+.topbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 16px;font-weight:900;font-size:15px;box-shadow:var(--shadow-sm);white-space:nowrap}
+.topbtn:hover{border-color:var(--accent);color:var(--accent)}
+.topbtn:disabled{opacity:.38;cursor:default;box-shadow:none}
+.topbtn:disabled:hover{border-color:var(--border);color:var(--text)}
+.topbtn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+@media(prefers-color-scheme:dark){.topbtn.primary{color:#0b1026}}
+.topbtn.icononly{padding:9px 13px}
+.toptitle{text-align:center;font-weight:900;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toptitle small{display:block;font-size:11px;color:var(--dim);font-weight:700;letter-spacing:.14em}
+.topright{display:flex;gap:8px}
+.searchrow{display:flex;gap:8px;margin-top:8px}
+.searchrow[hidden]{display:none}
+.searchrow input{flex:1;min-width:0;padding:12px 18px;border:2px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);min-height:50px;font-size:16px}
+.searchrow input:focus{border-color:var(--accent);outline:none}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+@media(prefers-color-scheme:dark){.btn.primary{color:#0b1026}}
 .btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-nav.main{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-nav.main button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 14px;font-weight:600}
-nav.main button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.hero{padding:28px 0 8px}.hero h1{font-size:clamp(28px,6vw,44px);margin:0 0 8px}
-.hero p{color:var(--dim);max-width:760px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
-.stat b{font-size:26px;display:block;line-height:1.2}.stat span{color:var(--dim);font-size:13px}
-.bar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0}
-.card h2{margin:0 0 8px;font-size:20px}.muted{color:var(--dim)}.small{font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.path{text-align:left;background:var(--surface);border:1px solid var(--border);border-top:6px solid var(--c,#3f5d4c);border-radius:var(--radius);padding:16px;color:var(--text);width:100%}
-.path b{font-size:18px;display:block}.path .num{font-size:12px;color:var(--dim);letter-spacing:.08em}
-.path p{color:var(--dim);font-size:14px;margin:6px 0}
-.unit{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;color:var(--text);width:100%}
-.unit b{font-size:17px}.unit p{color:var(--dim);font-size:14px;margin:6px 0}
-.tag{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:1px 10px;font-size:12px;margin:2px 4px 2px 0}
+nav.main{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+nav.main button{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:800;min-height:42px}
+nav.main button:hover{border-color:var(--accent)}
+nav.main button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+@media(prefers-color-scheme:dark){nav.main button.on{color:#0b1026}}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 14px;font-size:14px}
+.crumbs button{border:none;background:var(--surface);color:var(--accent);border-radius:999px;padding:7px 13px;font-weight:800;min-height:38px;box-shadow:var(--shadow-sm)}
+.crumbs button:hover{text-decoration:underline}
+.crumbs .sep{color:var(--dim);font-weight:900}
+.crumbs .cur{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:7px 13px;font-weight:900;min-height:38px;display:inline-flex;align-items:center}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:34px 30px 28px;margin:8px 0 18px;color:#fff;background:linear-gradient(125deg,#1e1b4b 0%,#4f46e5 45%,#0891b2 100%);box-shadow:0 18px 44px rgba(63,55,180,.38)}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 68%)}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 10px;position:relative;z-index:1}
+.hero p{color:#e0e7ff;max-width:760px;margin:0;position:relative;z-index:1}
+.hero .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
+.hero .quick button{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:11px 20px;font-weight:900;min-height:48px}
+.hero .quick button:hover{background:rgba(255,255,255,.3)}
+.actions{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin:0 0 8px}
+.action{text-align:left;border:none;border-radius:24px;padding:22px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;width:100%}
+.action:hover{transform:translateY(-2px)}
+.action .k{font-size:13px;font-weight:900;letter-spacing:.16em;opacity:.92}
+.action b{font-size:clamp(20px,3.4vw,27px);display:block;line-height:1.35;margin:6px 0}
+.action p{margin:0;opacity:.94;font-size:14px}
+.action .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font-weight:900}
+.action.cont{background:linear-gradient(130deg,#6d28d9,#db2777)}
+.action.today{background:linear-gradient(130deg,#b45309,#f59e0b)}
+.action.wrongc{background:linear-gradient(130deg,#0f766e,#06b6d4)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+.stat b{font-size:28px;display:block;line-height:1.15;color:var(--accent)}.stat span{color:var(--dim);font-size:13px;font-weight:700}
+.bar{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .35s}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin:16px 0;box-shadow:var(--shadow-sm)}
+.card h2{margin:0 0 10px;font-size:22px}.muted{color:var(--dim)}.small{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.maphead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px;margin:28px 0 6px}
+.maphead h2{margin:0;font-size:clamp(24px,4vw,32px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--dim);font-size:13px;font-weight:700;margin:8px 0 14px}
+.legend .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.path{position:relative;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:20px 18px 18px;color:var(--text);width:100%;box-shadow:var(--shadow-sm);overflow:hidden}
+.path::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.path:hover{border-color:var(--c);transform:translateY(-3px);box-shadow:var(--shadow)}
+.path .prow{display:flex;gap:14px;align-items:flex-start}.path .prow>span:nth-child(2){flex:1;min-width:0}
+.path .ic{flex:none;width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;background:color-mix(in srgb,var(--c) 16%,var(--surface));border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.path .num{font-size:12px;color:var(--c);letter-spacing:.14em;font-weight:900}
+.path b{font-size:20px;display:block;line-height:1.35}
+.path p{color:var(--dim);font-size:14px;margin:6px 0 0}
+.path .pfoot{display:flex;align-items:center;gap:12px;margin-top:14px}
+.path .pfoot .bar{flex:1}.path .pfoot .bar i{background:var(--c)}
+.path .enter{font-weight:900;color:var(--c);white-space:nowrap}
+.ring{flex:none;position:relative;width:64px;height:64px}
+.ring svg{transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+.ring.big{width:132px;height:132px}.ring.big .rv{font-size:26px;flex-direction:column;line-height:1.1}
+.ring.big .rv small{font-size:12px;color:var(--dim);font-weight:800}
+.unit{position:relative;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:18px;color:var(--text);width:100%;box-shadow:var(--shadow-sm)}
+.unit:hover{border-color:var(--c,var(--accent));transform:translateY(-2px);box-shadow:var(--shadow)}
+.unit b{font-size:18px}.unit p{color:var(--dim);font-size:14px;margin:6px 0}
+.unit .arrow{position:absolute;right:16px;bottom:12px;font-weight:900;color:var(--c,var(--accent));font-size:20px}
+.tag{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px 11px;font-size:12px;margin:2px 4px 2px 0;font-weight:700}
 .tag.hot{background:var(--warnbg);color:var(--warn);border-color:transparent}
 .tag.good{background:var(--goodbg);color:var(--good);border-color:transparent}
-.stars{color:var(--clay);letter-spacing:2px;font-size:14px}
-.spectrum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.spectrum div{border-radius:12px;padding:12px;text-align:center;background:var(--surface2)}
-.spectrum b{display:block;font-size:18px}.spectrum span{font-size:13px;color:var(--dim)}
+.stars{color:var(--clay);letter-spacing:2px;font-size:14px;white-space:nowrap}
+.spectrum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.spectrum div{border-radius:16px;padding:16px 12px;text-align:center;color:#fff}
+.spectrum div:nth-child(1){background:linear-gradient(135deg,#334155,#64748b)}
+.spectrum div:nth-child(2){background:linear-gradient(135deg,#be123c,#f43f5e)}
+.spectrum div:nth-child(3){background:linear-gradient(135deg,#b45309,#f59e0b)}
+.spectrum div:nth-child(4){background:linear-gradient(135deg,#0f766e,#06b6d4)}
+.spectrum b{display:block;font-size:19px}.spectrum span{font-size:13px;opacity:.92}
 .diagram{margin:12px 0}
-.nodes{display:grid;gap:8px}.nodes.c2{grid-template-columns:1fr 1fr}.nodes.c4{grid-template-columns:1fr 1fr}
-.node{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;position:relative}
+.nodes{display:grid;gap:10px}.nodes.c2{grid-template-columns:1fr 1fr}.nodes.c4{grid-template-columns:1fr 1fr}
+.node{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:14px;position:relative}
 .node b{display:block}.node span{color:var(--dim);font-size:14px}
-.flow .node:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);color:var(--accent);font-weight:700;z-index:1}
-.flow{gap:18px}
-.spectrumbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.flow .node:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);color:var(--accent);font-weight:900;z-index:1;font-size:18px}
+.flow{gap:22px}
+.spectrumbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .spectrumbar .node{text-align:center}
-ul.tight{margin:8px 0;padding-left:20px}ul.tight li{margin:5px 0}
-.callout{border-radius:12px;padding:14px;margin:12px 0;background:var(--surface3);border:1px solid var(--border)}
+ul.tight{margin:8px 0;padding-left:20px}ul.tight li{margin:6px 0}
+.callout{border-radius:16px;padding:16px;margin:14px 0;background:var(--surface3);border:1px solid var(--border);font-size:16px}
 .callout.warn{background:var(--warnbg)}.callout.good{background:var(--goodbg)}
 .compare{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
-.compare .vs{align-self:center;font-weight:800;color:var(--clay)}
-.quiz{border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0;background:var(--surface)}
-.opts{display:grid;gap:8px;margin-top:10px}
-.opt{text-align:left;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:10px;padding:10px 14px;width:100%}
-.opt.right{background:var(--goodbg);border-color:var(--good);font-weight:700}
+.compare .vs{align-self:center;font-weight:900;color:var(--bad);font-size:22px}
+.quiz{border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px 0;background:var(--surface2)}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{text-align:left;border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:13px 16px;width:100%;font-weight:700;min-height:52px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{background:var(--goodbg);border-color:var(--good);font-weight:900}
 .opt.wrong{background:var(--badbg);border-color:var(--bad)}
-.exp{margin-top:10px;border-radius:10px;padding:10px 14px;background:var(--surface3)}
-.timeline{position:relative;margin-left:10px;padding-left:26px;border-left:3px solid var(--border);display:grid;gap:14px}
-.tnode{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
-.tnode::before{content:"";position:absolute;left:-36px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
-.tnode .yr{font-weight:800;color:var(--lake)}
+.exp{margin-top:12px;border-radius:14px;padding:12px 16px;background:var(--surface3);border:1px solid var(--border)}
+.timeline{position:relative;margin-left:10px;padding-left:28px;border-left:3px solid var(--border);display:grid;gap:14px}
+.tnode{position:relative;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:16px}
+.tnode::before{content:"";position:absolute;left:-39px;top:22px;width:15px;height:15px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:3px solid var(--surface)}
+.tnode .yr{font-weight:900;color:var(--lake)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border:1px solid var(--border);padding:9px 10px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--border);padding:9px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 th{background:var(--surface2)}
-.tblwrap{overflow-x:auto}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 14px}
-.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
-.flash{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;width:100%;background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:28px;color:var(--text)}
-.flash .front{font-size:clamp(22px,5vw,32px);font-weight:800}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.row>*{flex:1;min-width:130px}
-.acro{font-size:24px;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+.tblwrap{margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 17px;font-weight:800;min-height:46px}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+@media(prefers-color-scheme:dark){.chip.on{color:#0b1026}}
+.chip:disabled{opacity:.45;cursor:default}
+.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;width:100%;background:linear-gradient(140deg,#312e81,#6d28d9 55%,#0891b2);border:none;border-radius:28px;padding:32px;color:#fff;box-shadow:0 16px 40px rgba(80,60,200,.35);font-size:17px}
+.flash .tag{background:rgba(255,255,255,.2);color:#fff;border-color:transparent}
+.flash .front{font-size:clamp(24px,5vw,34px);font-weight:900}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.row>*{flex:1;min-width:140px}
+.acro{font-size:25px;font-weight:900;letter-spacing:.06em;color:var(--accent)}
 .letters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .letter{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:6px 10px;text-align:center}
 .letter b{display:block;color:var(--accent)}
-.quote{font-size:17px;font-weight:700}
-footer{color:var(--dim);font-size:13px;margin-top:32px;border-top:1px solid var(--border);padding-top:16px}
-.back{margin:18px 0 4px}
-@media(max-width:640px){.nodes.c2,.nodes.c4{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.compare .vs{text-align:center}.spectrumbar{grid-auto-flow:row}table{font-size:13px}th,td{padding:7px 8px}nav.main button{padding:6px 11px;font-size:14px}.topin{padding:8px 12px}.card{padding:15px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.quote{font-size:17px;font-weight:800}
+footer{color:var(--dim);font-size:13px;margin-top:36px;border-top:1px solid var(--border);padding-top:16px}
+.pagehead{border-radius:26px;padding:26px;margin:4px 0 18px;color:#fff;background:linear-gradient(125deg,var(--c,#4f46e5),color-mix(in srgb,var(--c,#4f46e5) 55%,#0891b2));box-shadow:var(--shadow)}
+.pagehead h1{margin:4px 0 8px;font-size:clamp(26px,5vw,38px)}
+.pagehead p{margin:0;color:rgba(255,255,255,.92)}
+.pagehead .ic{font-size:38px;line-height:1}
+.pagehead .bar{background:rgba(255,255,255,.3);border-color:transparent;margin-top:16px}
+.pagehead .bar i{background:#fff}
+.pagehead .tag{background:rgba(255,255,255,.94);color:#17203a;border-color:transparent}
+.pagehead .tag.hot{background:#fef3c7;color:#92400e}
+.pagehead .tag.good{background:#dcfce7;color:#15803d}
+.unitfoot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 6px}
+.unitfoot .btn{min-height:58px;font-size:16px;border-radius:18px}
+.unitfoot .wide{grid-column:1/-1}
+.prow2{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.catrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px;color:var(--text);margin:10px 0;box-shadow:var(--shadow-sm)}
+.catrow:hover{border-color:var(--c)}
+.catrow .ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.catrow .mid{flex:1;min-width:0}.catrow .bar{margin-top:7px}.catrow .bar i{background:var(--c)}
+.bottomnav{display:none}
+@media(max-width:820px){.actions{grid-template-columns:1fr}.action b{font-size:23px}}
+@media(max-width:760px){
+ nav.main{display:none}
+ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--border);box-shadow:0 -8px 28px rgba(30,40,110,.16);padding:6px 4px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+ .bottomnav button{border:none;background:transparent;color:var(--dim);border-radius:14px;padding:7px 2px 6px;font-size:12px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;position:relative}
+ .bottomnav button svg{width:23px;height:23px}
+ .bottomnav button.on{color:var(--accent);background:var(--surface2)}
+ .bottomnav .badge{position:absolute;top:3px;right:calc(50% - 22px);background:var(--bad);color:#fff;border-radius:999px;font-size:11px;padding:0 7px;line-height:18px}
+ .toptitle{font-size:15px}.toptitle small{display:none}
+ .topbtn{padding:9px 12px;font-size:14px}
+ .hero{padding:26px 20px 22px}.card{padding:17px}.wrap{padding:10px 12px 40px}
+}
+@media(max-width:640px){.nodes.c2,.nodes.c4{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.compare .vs{text-align:center}.spectrumbar{grid-auto-flow:row}table{font-size:12.5px}th,td{padding:7px 7px}.unitfoot{grid-template-columns:1fr}.grid,.grid2{grid-template-columns:1fr}.topright .homelabel{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:hover,.path:hover,.unit:hover,.action:hover{transform:none}}
+
+.cornell{display:grid;grid-template-columns:1fr 1.7fr;gap:0;border:2px solid var(--border);border-radius:18px;overflow:hidden;margin:12px 0}
+.cornell .cue{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface2));padding:16px;border-right:2px dashed var(--border)}
+.cornell .notes{padding:16px;background:var(--surface)}
+.cornell .summary{grid-column:1/-1;background:var(--surface3);border-top:2px dashed var(--border);padding:16px}
+.cornell h4{margin:0 0 10px;font-size:13px;letter-spacing:.14em;color:var(--accent)}
+.cornell .cue li{margin:10px 0;font-weight:800}
+.cornell.covered .notes,.cornell.covered .summary{filter:blur(7px);user-select:none;pointer-events:none}
+.pyramid{display:grid;gap:8px;justify-items:center;margin:14px 0}
+.pyramid .lvl{color:#fff;border-radius:14px;padding:13px 18px;text-align:center;box-shadow:var(--shadow-sm)}
+.pyramid .l1{width:min(520px,100%);background:linear-gradient(135deg,#4f46e5,#7c3aed);font-weight:900;font-size:17px}
+.pyramid .l2{width:min(700px,100%);background:linear-gradient(135deg,#0369a1,#0891b2)}
+.pyramid .l3{width:100%;background:linear-gradient(135deg,#0f766e,#059669)}
+.pyramid .lvl small{display:block;font-size:12px;letter-spacing:.16em;opacity:.9;font-weight:900}
+.mece{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.mece div{border:2px solid var(--border);border-top:7px solid var(--mc,#4f46e5);border-radius:16px;padding:13px;background:var(--surface)}
+.mece b{display:block}.mece span{color:var(--dim);font-size:13px}
+.sowhat{background:linear-gradient(125deg,#7c2d12,#b45309);color:#fff;border-radius:16px;padding:16px;margin:12px 0}
+.sowhat b{letter-spacing:.1em}
+@media(max-width:640px){.cornell{grid-template-columns:1fr}.cornell .cue{border-right:none;border-bottom:2px dashed var(--border)}}
+
+details.deep{background:var(--surface);border:2px solid var(--border);border-radius:22px;margin:16px 0;overflow:hidden;box-shadow:var(--shadow-sm)}
+details.deep>summary{cursor:pointer;padding:18px 20px;font-weight:900;font-size:18px;list-style:none;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface2))}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"＋ 展開";float:right;color:var(--accent);font-size:14px}
+details.deep[open]>summary::after{content:"－ 收合"}
+details.deep .dbody{padding:6px 20px 20px}
+details.deep h3{margin:22px 0 6px;color:var(--accent)}
+details.deep p{margin:8px 0}
+.tocvol{margin:14px 0}
+.tocvol>summary{cursor:pointer;font-weight:900;font-size:18px;padding:14px 18px;background:var(--surface);border:2px solid var(--border);border-left:10px solid var(--c);border-radius:16px;list-style:none}
+.tocvol>summary::-webkit-details-marker{display:none}
+.tocrow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 10px 8px 16px;margin:8px 0 8px 18px}
+.tocrow .t{flex:1;min-width:0;text-align:left;border:none;background:transparent;color:var(--text);font-weight:800;padding:8px 0;min-height:44px}
+.tocrow .t small{display:block;color:var(--dim);font-weight:600}
+.bmk{flex:none;border:2px solid var(--border);background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:900;color:var(--dim)}
+.bmk.on{background:var(--warnbg);color:var(--warn);border-color:var(--clay)}
+table.cmp th{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+@media(prefers-color-scheme:dark){table.cmp th{color:#0b1026}}
+table.cmp td:first-child{font-weight:900;background:var(--surface2);white-space:nowrap}
+table.cmp tr.trap td{background:var(--warnbg)}
+table.cmp tr.judge td{background:var(--goodbg);font-weight:800}
+@media(max-width:640px){
+ table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}
+ table.cmp thead{display:none}
+ table.cmp tr{border:2px solid var(--border);border-radius:16px;margin:12px 0;overflow:hidden;background:var(--surface)}
+ table.cmp td{border:none;border-bottom:1px solid var(--border)}
+ table.cmp td:last-child{border-bottom:none}
+ table.cmp td::before{content:attr(data-th);display:block;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--accent);margin-bottom:2px}
+ table.cmp td:first-child{white-space:normal}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="topin">
-<div class="searchrow">
-<label class="sr-only" for="q" style="position:absolute;left:-9999px">搜尋學者或概念</label>
+<div class="topbar">
+<button class="topbtn" id="backBtn" type="button" aria-label="回上一頁">← 上一頁</button>
+<div class="toptitle"><small>行政學學習網站</small><span id="topTitle">學習地圖</span></div>
+<div class="topright">
+<button class="topbtn icononly" id="homeBtn" type="button" aria-label="回首頁">⌂<span class="homelabel"> 首頁</span></button>
+<button class="topbtn icononly primary" id="searchBtn" type="button" aria-label="搜尋" aria-expanded="false">🔍<span class="homelabel"> 搜尋</span></button>
+</div>
+</div>
+<div class="searchrow" id="searchRow" hidden>
+<label for="q" style="position:absolute;left:-9999px">搜尋學者或概念</label>
 <input id="q" type="search" placeholder="搜尋學者／概念，如 Simon、治理、預算" autocomplete="off">
 <button class="btn" id="highBtn" type="button">★ 高頻</button>
 </div>
 <nav class="main" id="nav" aria-label="主要導覽"></nav>
 </div></header>
 <main class="wrap" id="app" aria-live="polite"></main>
+<nav class="bottomnav" id="bottomNav" aria-label="手機底部導覽"></nav>
 <script>
 const CHAPTERS = [
   { id: 1, title: "行政學基本概念", sub: "先懂政府為什麼存在、理論怎麼演變", stars: 5, color: "#3f5d4c", mind: ["意涵範圍", "基礎學說", "行政國", "革新再造", "公共治理"], scholars: [["Wilson", "政治行政二分"], ["Weber", "官僚制"], ["Waldo", "新公共行政"], ["Osborne", "政府再造"], ["Denhardt", "新公共服務"]], hot: "基礎學說、新公共行政、黑堡宣言、新公共管理、民營化、治理轉型——申論與測驗雙高頻", essay: "破題定義→學說演變→批判前說→臺灣改革案例→價值平衡結論" },
@@ -719,11 +883,11 @@ const CORRECTIONS = [
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY="administrative-studies-progress-v1";
-let store={done:{},answers:{}};
+let store={done:{},answers:{},last:null,bookmarks:{}};
 try{const raw=localStorage.getItem(KEY);if(raw)store=Object.assign(store,JSON.parse(raw));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 let view={kind:"home"};let query="";let highOnly=false;let resCat="全部";
-let flashIdx=0,flashFlip=false,flashMode="scholar";
+let flashIdx=0,flashFlip=false,flashMode="scholar";let cornellCover=false;
 let game={guess:null,guessMsg:"",score:0,match:null,matchMsg:"",order:[],picked:[],orderMsg:"",acro:null,acroMsg:"",acroScore:0};
 const chOf=u=>CHAPTERS.find(c=>c.id===u.ch)||CHAPTERS[0];
 const unitById=id=>UNITS.find(u=>u.id===id);
@@ -731,52 +895,187 @@ const stars=n=>'<span class="stars" aria-label="'+n+' 顆星">'+ "★".repeat(n)
 const doneCount=()=>UNITS.filter(u=>store.done[u.id]).length;
 const wrongList=()=>{const out=[];UNITS.forEach(u=>u.quiz.forEach((q,i)=>{const a=store.answers[u.id+"-"+i];if(a&&!a.correct)out.push({u,q,i,a});}));return out;};
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-function go(v){view=v;render();window.scrollTo(0,0);}
+const PATH_COLORS={1:"#4f46e5",2:"#9333ea",3:"#0284c7",4:"#db2777",5:"#d97706",6:"#059669",7:"#0891b2",8:"#be123c",9:"#ea580c",10:"#2563eb",11:"#7c2d12"};
+const pathColor=p=>PATH_COLORS[p.id]||p.color;
+const pathOfUnit=uid=>LEARNING_PATHS.find(p=>p.units.includes(uid))||null;
+const VIEW_LABELS={home:"學習地圖",history:"學說・人物・名言",flash:"閃卡複習",wrong:"錯題複習",appendix:"附錄工具・申論訓練",resources:"資源／查證中心",search:"搜尋結果",progress:"我的進度",notes:"筆記法專區",book:"專書目錄・索引",pathology:"官僚病象專區"};
+function viewTitle(v){
+ if(v.kind==="path"){const p=LEARNING_PATHS.find(x=>x.id===v.id);return p?p.title:"分類";}
+ if(v.kind==="unit"){const u=unitById(v.id);return u?u.title:"單元";}
+ if(v.kind==="search"&&highOnly&&!query)return "★ 高頻重點";
+ return VIEW_LABELS[v.kind]||"學習地圖";
+}
+function ringSvg(pct,color,size,big){
+ const r=size/2-7,c=2*Math.PI*r,off=c*(1-Math.max(0,Math.min(100,pct))/100);
+ return '<span class="ring'+(big?" big":"")+'" role="img" aria-label="完成 '+pct+'%"><svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--surface2)" stroke-width="9"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><span class="rv">'+pct+'%'+(big?"<small>總完成率</small>":"")+'</span></span>';
+}
+let navStack=[];
+const sameView=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function routeFor(v){
+ if(v.kind==="home")return "#/";
+ if(v.kind==="path")return "#/path/"+v.id;
+ if(v.kind==="unit")return "#/unit/"+v.id;
+ if(v.kind==="search"){const p=new URLSearchParams();if(query)p.set("q",query);if(highOnly)p.set("high","1");const t=p.toString();return "#/search"+(t?"?"+t:"");}
+ if(v.kind==="resources"&&resCat!=="全部")return "#/resources?cat="+encodeURIComponent(resCat);
+ return "#/"+v.kind;
+}
+function parseHash(){
+ const h=location.hash.replace(/^#\/?/,"");
+ if(!h)return null;
+ const [path,qs]=h.split("?");const params=new URLSearchParams(qs||"");
+ const seg=path.split("/").filter(Boolean);
+ if(!seg.length)return {view:{kind:"home"}};
+ if(seg[0]==="path"&&LEARNING_PATHS.some(p=>p.id===Number(seg[1])))return {view:{kind:"path",id:Number(seg[1])}};
+ if(seg[0]==="unit"&&unitById(seg[1]))return {view:{kind:"unit",id:seg[1]}};
+ if(seg[0]==="search")return {view:{kind:"search"},query:params.get("q")||"",highOnly:params.get("high")==="1"};
+ if(seg[0]==="resources")return {view:{kind:"resources"},resCat:RESOURCE_CATS.includes(params.get("cat"))?params.get("cat"):"全部"};
+ if(["history","flash","wrong","appendix","progress","notes","book","pathology"].includes(seg[0]))return {view:{kind:seg[0]}};
+ return {view:{kind:"home"}};
+}
+function snapshot(){return {view:JSON.parse(JSON.stringify(view)),scroll:window.scrollY,query:query,highOnly:highOnly,resCat:resCat,flashIdx:flashIdx,flashMode:flashMode};}
+function applyState(st,scroll){
+ view=st.view;query=st.query||"";highOnly=!!st.highOnly;resCat=st.resCat||"全部";
+ if(st.flashIdx!=null)flashIdx=st.flashIdx;if(st.flashMode)flashMode=st.flashMode;
+ $("#q").value=query;render();
+ requestAnimationFrame(()=>window.scrollTo(0,scroll||0));
+}
+function go(v,opts){
+ opts=opts||{};
+ if(sameView(v,view)&&!opts.force){window.scrollTo({top:0,behavior:"smooth"});return;}
+ if(!opts.replace)navStack.push(snapshot());
+ view=v;
+ if(v.kind==="unit"){store.last=v.id;save();}
+ const r=routeFor(v);
+ if(opts.replace)history.replaceState(null,"",r);else history.pushState(null,"",r);
+ render();window.scrollTo(0,0);
+}
+function goBack(){
+ if(navStack.length)history.back();
+ else if(view.kind!=="home")go({kind:"home"},{replace:true});
+}
+window.addEventListener("popstate",()=>{
+ const parsed=parseHash();
+ const target=parsed?parsed.view:{kind:"home"};
+ const top=navStack[navStack.length-1];
+ if(top&&sameView(top.view,target)){navStack.pop();applyState(top,top.scroll);return;}
+ navStack.push(snapshot());
+ applyState({view:target,query:parsed&&parsed.query!=null?parsed.query:query,highOnly:parsed&&parsed.highOnly!=null?parsed.highOnly:highOnly,resCat:parsed&&parsed.resCat?parsed.resCat:resCat},0);
+});
+function crumbsHtml(){
+ if(view.kind==="home")return "";
+ const items=[{label:"⌂ 首頁",go:"home"}];
+ if(view.kind==="path"){const p=LEARNING_PATHS.find(x=>x.id===view.id);items.push({label:p?p.title:"分類",cur:true});}
+ else if(view.kind==="unit"){
+   const u=unitById(view.id),p=u?pathOfUnit(u.id):null;
+   if(p)items.push({label:p.title,path:p.id});
+   items.push({label:u?u.title:"單元",cur:true});
+ }
+ else items.push({label:viewTitle(view),cur:true});
+ return '<nav class="crumbs" aria-label="麵包屑">'+items.map(it=>{
+   if(it.cur)return '<span class="cur" aria-current="page">'+esc(it.label)+'</span>';
+   if(it.path)return '<button type="button" data-path="'+it.path+'">'+esc(it.label)+'</button><span class="sep">›</span>';
+   return '<button type="button" data-go="'+it.go+'">'+esc(it.label)+'</button><span class="sep">›</span>';
+ }).join("")+'</nav>';
+}
 function navHtml(){
- const items=[["學習地圖","home"],["學說・人物・名言","history"],["閃卡複習","flash"],["錯題 ("+wrongList().length+")","wrong"],["附錄工具","appendix"],["資源／查證中心","resources"]];
- const active=view.kind==="unit"||view.kind==="path"||view.kind==="search"?"home":view.kind;
- return items.map(([label,k])=>'<button type="button" class="'+(active===k?"on":"")+'" data-go="'+k+'">'+esc(label)+'</button>').join("");
+ const items=[["學習地圖","home"],["學說・人物・名言","history"],["考試實戰","path11"],["閃卡複習","flash"],["錯題 ("+wrongList().length+")","wrong"],["附錄工具","appendix"],["筆記法專區","notes"],["專書目錄","book"],["官僚病象","pathology"],["資源／查證","resources"],["我的進度","progress"]];
+ let active=view.kind;
+ if(view.kind==="path"&&view.id===11)active="path11";
+ else if(["path","unit","search"].includes(view.kind))active="home";
+ return items.map(([label,k])=>{
+   const attr=k==="path11"?'data-path="11"':'data-go="'+k+'"';
+   return '<button type="button" class="'+(active===k?"on":"")+'" '+attr+'>'+esc(label)+'</button>';
+ }).join("");
 }
-function unitCard(u){
- const done=store.done[u.id];
- return '<button type="button" class="unit" data-unit="'+u.id+'"><span class="tag">單元 '+u.id+'</span>'+(done?'<span class="tag good">已完成</span>':"")+(u.stars>=5?'<span class="tag hot">高頻</span>':"")+'<br><b>'+esc(u.title)+'</b> '+stars(u.stars)+'<p>'+esc(u.one)+'</p><span class="tag">考綱：'+esc(chOf(u).title)+'</span></button>';
+const BN_ICONS={
+ map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+ target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+ folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>'};
+function bottomNavHtml(){
+ let active="map";
+ if(view.kind==="history")active="history";
+ else if(view.kind==="resources")active="resources";
+ else if(view.kind==="progress")active="progress";
+ else if((view.kind==="path"&&view.id===11)||["flash","wrong","appendix","notes","book","pathology"].includes(view.kind))active="exam";
+ const items=[["map","地圖",BN_ICONS.map,'data-go="home"'],["history","學說人物",BN_ICONS.book,'data-go="history"'],["exam","考試實戰",BN_ICONS.target,'data-path="11"'],["resources","資源",BN_ICONS.folder,'data-go="resources"'],["progress","我的進度",BN_ICONS.chart,'data-go="progress"']];
+ return items.map(([k,label,icon,attr])=>'<button type="button" class="'+(active===k?"on":"")+'" '+attr+' aria-label="'+label+'">'+icon+'<span>'+label+'</span>'+(k==="exam"&&wrongList().length?'<span class="badge">'+wrongList().length+'</span>':"")+'</button>').join("");
 }
+
+function unitCard(u,seq){
+ const done=store.done[u.id];const p=pathOfUnit(u.id);const c=p?pathColor(p):"#4f46e5";
+ return '<button type="button" class="unit" style="--c:'+c+'" data-unit="'+u.id+'">'
+ +(seq?'<span class="tag" style="background:'+c+';color:#fff;border-color:transparent">第 '+seq+' 個</span>':'<span class="tag">單元 '+u.id+'</span>')
+ +(done?'<span class="tag good">✓ 已完成</span>':"")+(u.stars>=5?'<span class="tag hot">★ 高頻</span>':"")
+ +'<br><b>'+esc(u.title)+'</b> '+stars(u.stars)+'<p>'+esc(u.one)+'</p>'
+ +'<span class="tag">'+(p?esc(p.title):esc(chOf(u).title))+'</span><span class="tag">考綱：'+esc(chOf(u).title)+'</span><span class="arrow" aria-hidden="true">→</span></button>';
+}
+
 function homeHtml(){
  const pct=Math.round(doneCount()/UNITS.length*100);
- let h='<section class="hero"><h1>行政學，用圖記住</h1><p>以學習邏輯自由重組的 11 類地圖：'+UNITS.length+' 個圖解單元、'+SCHOLARS.length+' 位學者、'+TIMELINE.length+' 個歷史節點、名言牆與即時測驗。考選部七大命題綱要保留為每個單元的對照標籤；考試資訊以考選部當年度公告為準。學習進度只存在你自己的瀏覽器。</p></section>';
+ const lastU=store.last?unitById(store.last):null;
+ const contU=(lastU&&!store.done[lastU.id])?lastU:(UNITS.find(u=>!store.done[u.id])||UNITS[0]);
+ const contLabel=doneCount()===UNITS.length?"全部完成・回顧複習":(lastU&&!store.done[lastU.id]?"▶ 繼續學習":"▶ 開始學習");
+ const now=new Date();const dayNum=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
+ const todayU=UNITS[dayNum%UNITS.length];
+ let h='<section class="hero"><h1>行政學，用圖記住</h1><p>'+UNITS.length+' 個圖解單元、'+SCHOLARS.length+' 位學者、'+TIMELINE.length+' 個歷史節點，依學習邏輯重組成 11 類路徑。點分類進入單元，隨時用左上角「← 上一頁」或麵包屑回來；進度只存在你自己的瀏覽器。</p>'
+ +'<div class="quick"><button type="button" data-go="history">📜 學說・人物・名言</button><button type="button" data-path="11">🏆 考試實戰</button><button type="button" data-go="resources">🔎 資源／查證中心</button><button type="button" data-go="book">📖 專書目錄</button><button type="button" data-go="progress">📊 我的進度 '+pct+'%</button></div></section>';
+ h+='<div class="actions">'
+ +'<button type="button" class="action cont" data-unit="'+contU.id+'"><span class="k">'+contLabel+'</span><b>'+esc(contU.title)+'</b><p>單元 '+contU.id+'｜'+esc(contU.one)+'</p><span class="go">進入單元 →</span></button>'
+ +'<button type="button" class="action today" data-unit="'+todayU.id+'"><span class="k">☀ 今日單元</span><b>'+esc(todayU.title)+'</b><p>'+esc(todayU.one)+'</p><span class="go">今天讀這個 →</span></button>'
+ +'<button type="button" class="action wrongc" data-go="wrong"><span class="k">✎ 錯題複習</span><b>'+wrongList().length+' 題待複習</b><p>'+(wrongList().length?"答錯的題目都在這裡，附解析重做一次。":"目前沒有錯題，去任一單元做測驗吧。")+'</p><span class="go">去複習 →</span></button>'
+ +'</div>';
  h+='<div class="stats"><div class="stat"><b>'+UNITS.length+'</b><span>圖解單元</span></div><div class="stat"><b>'+SCHOLARS.length+'</b><span>學者圖鑑</span></div><div class="stat"><b>'+doneCount()+' / '+UNITS.length+'</b><span>已完成單元（'+pct+'%）</span></div><div class="stat"><b>'+wrongList().length+'</b><span>待複習錯題</span></div></div>';
- h+='<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>';
- h+='<section class="card"><h2>價值光譜：一百年理論史</h2><div class="spectrum">'+[["效率","傳統／官僚"],["公平","新公共行政"],["績效","新公共管理"],["公民・公共利益","新公共服務／治理"]].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div><p class="muted small">後一個學派，常是對前一個價值缺口的反省。記住這條線，學者配對就不容易錯置。</p><button class="btn" data-go="history">看時間軸、人物圖鑑與名言牆 →</button></section>';
- h+='<h2 class="serif">學習地圖（11 類自由重組）</h2><div class="grid">';
+ h+='<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="總完成率"><i style="width:'+pct+'%"></i></div>';
+ h+='<section class="card"><h2>價值光譜：一百年理論史</h2><div class="spectrum">'+[["效率","傳統／官僚"],["公平","新公共行政"],["績效","新公共管理"],["公民・公共利益","新公共服務／治理"]].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div><p class="muted small">圖例：顏色＝該時期主導價值。後一個學派，常是對前一個價值缺口的反省；記住這條線，學者配對就不容易錯置。</p><button class="btn" data-go="history">看時間軸、人物圖鑑與名言牆 →</button></section>';
+ h+='<div class="maphead"><h2>學習地圖</h2><span class="muted small">11 類路徑・由上而下或挑感興趣的先讀</span></div>';
+ h+='<div class="legend"><span><span class="dot" style="background:#4f46e5"></span>卡片顏色＝分類代表色</span><span>圓環＝該類完成率</span><span>✓＝單元已完成</span><span>★＝高頻考點</span></div>';
+ h+='<div class="grid">';
  h+=LEARNING_PATHS.map(p=>{
    const units=p.units.map(unitById).filter(Boolean);
    const d=units.filter(u=>store.done[u.id]).length;
-   return '<button type="button" class="path" style="--c:'+p.color+'" data-path="'+p.id+'"><span class="num">第 '+p.id+' 類</span><b>'+esc(p.title)+'</b><p>'+esc(p.desc)+'</p>'+(units.length?'<span class="tag">'+units.length+' 個單元</span><span class="tag good">完成 '+d+'</span>':'<span class="tag hot">閃卡・錯題・申論・查證</span>')+'</button>';
+   const pp=units.length?Math.round(d/units.length*100):pct;
+   const c=pathColor(p);
+   return '<button type="button" class="path" style="--c:'+c+'" data-path="'+p.id+'" aria-label="進入分類：'+esc(p.title)+'"><span class="prow"><span class="ic" aria-hidden="true">'+esc(p.icon)+'</span><span><span class="num">第 '+p.id+' 類</span><b>'+esc(p.title)+'</b><p>'+esc(p.desc)+'</p></span></span>'
+   +'<span class="pfoot">'+ringSvg(pp,c,54)+'<span class="bar"><i style="width:'+pp+'%"></i></span><span class="small muted">'+(units.length?units.length+' 個單元・完成 '+d:"閃卡・錯題・申論")+'</span><span class="enter">進入 →</span></span></button>';
  }).join("");
  h+='</div>';
  h+='<section class="card"><h2>六份筆記資源，分類查證</h2><p class="muted">可讀取的 Scribd、Yamol 27 章速讀、2020 考前重點、SlideShare 筆記已原創整理成交叉比較、典範比較圖、英文縮寫記憶牆、公共利益矩陣與申論訓練庫；《行政學（1-48單元）》掃描檔無文字層、考友社講義只見封面，兩份僅列連結、未萃取內容、不捏造。說法不一處標示「說法有別」，查不到依據者不採用。</p><div class="row"><button class="btn primary" data-go="history">典範圖＋縮寫牆</button><button class="btn" data-go="resources">資源地圖／查證中心</button><button class="btn" data-go="appendix">申論訓練庫</button></div></section>';
- h+='<section class="card"><h2>考選部七大綱（對照標籤）</h2><div class="chips">'+CHAPTERS.slice(0,7).map(c=>'<span class="tag">'+c.id+'. '+esc(c.title)+'</span>').join("")+'</div><p class="muted small">學習順序不再被大綱綁住；每個單元頁都標示對應考綱，附錄有完整對照表。</p></section>';
+ h+='<section class="card"><h2>考選部七大綱（對照標籤）</h2><div class="chips">'+CHAPTERS.slice(0,7).map(c=>'<span class="tag">'+c.id+'. '+esc(c.title)+'</span>').join("")+'</div><p class="muted small">學習順序不再被大綱綁住；每個單元頁都標示對應考綱，附錄有完整對照表。考試資訊以考選部當年度公告為準。</p></section>';
  return h;
 }
+
 function pathHtml(id){
  const p=LEARNING_PATHS.find(x=>x.id===id);
  if(!p)return homeHtml();
- let h='<button class="btn back" data-go="home">← 回學習地圖</button><h1 class="serif">'+esc(p.title)+'</h1><p class="muted">'+esc(p.desc)+'</p>';
+ const c=pathColor(p);
+ const units=p.units.map(unitById).filter(Boolean);
+ const d=units.filter(u=>store.done[u.id]).length;
+ const pp=units.length?Math.round(d/units.length*100):0;
+ let h='<section class="pagehead" style="--c:'+c+'"><div class="ic" aria-hidden="true">'+esc(p.icon)+'</div><p class="small" style="font-weight:900;letter-spacing:.14em">第 '+p.id+' 類'+(units.length?"・"+units.length+" 個單元・已完成 "+d:"")+'</p><h1>'+esc(p.title)+'</h1><p>'+esc(p.desc)+'</p>'
+ +(units.length?'<div class="bar" role="progressbar" aria-valuenow="'+pp+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pp+'%"></i></div><p class="small" style="margin-top:6px;font-weight:800">本類完成率 '+pp+'%</p>':"")+'</section>';
  if(p.id===11){
    h+='<div class="grid2">'
-   +'<button class="unit" data-go="flash"><b>速讀閃卡</b><p>學者、單元一句話與口訣翻卡複習</p></button>'
-   +'<button class="unit" data-go="wrong"><b>錯題複習（'+wrongList().length+'）</b><p>答錯的題目自動收集，附解析</p></button>'
-   +'<button class="unit" data-go="appendix"><b>申論模板＋訓練庫</b><p>定義→學者→比較→臺灣案例→批判／結論</p></button>'
-   +'<button class="unit" data-go="resources"><b>資源地圖／查證中心</b><p>可信度、交叉比較與校正紀錄</p></button>'
-   +'<button class="unit" data-high="1"><b>★ 高頻重點</b><p>只看五星單元與學者</p></button>'
-   +'<button class="unit" data-go="history"><b>猜人物／配對／排序</b><p>用小遊戲檢驗記憶</p></button></div>';
+   +'<button class="unit" style="--c:#db2777" data-go="flash"><b>🃏 速讀閃卡</b><p>學者、單元一句話與口訣翻卡複習</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#0891b2" data-go="wrong"><b>✎ 錯題複習（'+wrongList().length+'）</b><p>答錯的題目自動收集，附解析</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#7c3aed" data-go="appendix"><b>📝 申論模板＋訓練庫</b><p>定義→學者→比較→臺灣案例→批判／結論</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#059669" data-go="resources"><b>🔎 資源地圖／查證中心</b><p>可信度、交叉比較與校正紀錄</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#d97706" data-high="1"><b>★ 高頻重點</b><p>只看五星單元與學者</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#6d28d9" data-go="notes"><b>🗒️ 筆記法專區</b><p>康乃爾自測 × 麥肯錫金字塔，範例示範</p><span class="arrow">→</span></button>'
++'<button class="unit" style="--c:#b45309" data-go="pathology"><b>🐭 官僚病象專區</b><p>官樣文章 Red Tape、米老鼠戲碼、病象對照表</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#312e81" data-go="book"><b>📖 專書目錄・索引</b><p>導讀、卷部章節、書籤、詞彙表、參考書目</p><span class="arrow">→</span></button>'
+   +'<button class="unit" style="--c:#2563eb" data-go="history"><b>🎮 猜人物／配對／排序</b><p>用小遊戲檢驗記憶</p><span class="arrow">→</span></button></div>';
    return h;
  }
- const units=p.units.map(unitById).filter(Boolean);
- h+='<div class="grid2">'+units.map(unitCard).join("")+'</div>';
+ const nextU=units.find(u=>!store.done[u.id]);
+ if(nextU)h+='<div class="row"><button class="btn primary" data-unit="'+nextU.id+'">▶ 接著讀：'+esc(nextU.title)+' →</button></div>';
+ h+='<div class="grid2">'+units.map((u,i)=>unitCard(u,i+1)).join("")+'</div>';
  if(p.id===2)h+='<section class="card"><h2>接著看</h2><p class="muted">理論演進的完整時間軸、學者圖鑑、典範比較與縮寫牆都在「學說・人物・名言」。</p><button class="btn primary" data-go="history">前往學說人物 →</button></section>';
+ h+='<div class="unitfoot"><button class="btn wide" data-go="home">⌂ 回學習地圖</button></div>';
  return h;
 }
+
 function diagramHtml(u){
  const cls=u.diagram==="matrix"||u.diagram==="quadrant"?"nodes c4":u.diagram==="compare"||u.diagram==="cards"?"nodes c2":"nodes flow";
  if(u.diagram==="spectrum")return '<div class="diagram spectrumbar">'+u.nodes.map(n=>'<div class="node"><b>'+esc(n[0])+'</b><span>'+esc(n[1])+'</span></div>').join("")+'</div>';
@@ -795,24 +1094,231 @@ function quizHtml(u){
   return h+'</div>';
  }).join("");
 }
+function mckinseyHtml(u){
+ const ch=chOf(u);
+ const reasons=u.points.slice(0,3);
+ const evidence=u.subs.map(x=>x[0]).join("、");
+ const cols=["#4f46e5","#0891b2","#db2777","#d97706","#059669","#7c3aed"];
+ let h='<section class="card"><h2>麥肯錫式結構：先講結論</h2>'
+ +'<p class="muted small">訊息式標題（結論）→ MECE 拆解 → 金字塔：結論 → 理由 → 證據 → So What。</p>'
+ +'<div class="pyramid"><div class="lvl l1"><small>結論 CONCLUSION</small>'+esc(u.one)+'</div>'
+ +'<div class="lvl l2"><small>理由 WHY</small>'+reasons.map(esc).join("<br>")+'</div>'
+ +'<div class="lvl l3"><small>證據／延伸 EVIDENCE</small>'+esc(evidence)+'（詳見下方延伸子題）</div></div>'
+ +'<h3>MECE 架構圖：'+esc(u.diagramTitle)+'（不重疊、不遺漏）</h3><div class="mece">'
+ +u.nodes.map((n,i)=>'<div style="--mc:'+cols[i%cols.length]+'"><b>'+esc(n[0])+'</b><span>'+esc(n[1])+'</span></div>').join("")
+ +'</div><div class="sowhat"><b>SO WHAT｜考試怎麼用</b><br>申論先寫上面那句結論，再用 MECE 架構分段展開；骨架：'+esc(ch.essay)+'。避開陷阱：'+esc(u.trap)+'</div></section>';
+ return h;
+}
+function cornellHtml(u){
+ const cues=["一句話定義："+u.title+" 是什麼？",
+   u.confuse[0]+" 與 "+u.confuse[1]+" 差在哪？",
+   "圖表「"+u.diagramTitle+"」有哪幾個部分？",
+   "口訣是什麼？考古題陷阱在哪？"].concat(u.subs.map(x=>"子題："+x[0]+"？"));
+ let h='<section class="card"><h2>康乃爾筆記</h2><p class="muted small">左欄線索、右欄筆記、底部摘要。複習時先遮住右欄，只看線索自己回答，再揭曉對照。</p>'
+ +'<div class="row"><button class="btn '+(cornellCover?"primary":"")+'" data-cornell="1">'+(cornellCover?"👀 揭曉筆記（對照答案）":"🙈 遮住筆記，用線索自測")+'</button></div>'
+ +'<div class="cornell'+(cornellCover?" covered":"")+'">'
+ +'<div class="cue"><h4>線索欄 CUES</h4><ul class="tight">'+cues.map(c=>"<li>"+esc(c)+"</li>").join("")+'</ul></div>'
+ +'<div class="notes"><h4>筆記欄 NOTES</h4>'+diagramHtml(u)+'<ul class="tight">'+u.points.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ul>'
+ +'<p><b>易混淆：</b>'+esc(u.confuse[0])+" ≠ "+esc(u.confuse[1])+"——"+esc(u.confuse[2])+'</p>'
+ +u.subs.map(x=>'<p><b>'+esc(x[0])+'：</b>'+esc(x[1])+'</p>').join("")+'</div>'
+ +'<div class="summary"><h4>摘要 SUMMARY</h4><p style="margin:0"><b>'+esc(u.one)+'</b><br>口訣：'+esc(u.mnemonic)+'</p></div>'
+ +'</div></section>';
+ return h;
+}
+function notesHtml(){
+ const ex=unitById("1-2")||UNITS[0];
+ let h='<section class="pagehead" style="--c:#6d28d9"><div class="ic" aria-hidden="true">🗒️</div><h1>筆記法專區</h1><p>康乃爾筆記法管「記住與自測」，麥肯錫筆記法管「想清楚與寫出來」。每個單元頁都已套用兩種格式。</p></section>';
+ h+='<section class="card"><h2>兩法對照：何時用哪個？</h2><div class="tblwrap"><table><thead><tr><th>面向</th><th>康乃爾筆記法</th><th>麥肯錫式（金字塔原理）</th></tr></thead><tbody>'
+ +[["核心問題","我記住了嗎？能自己答出來嗎？","我的結論是什麼？理由站得住嗎？"],
+   ["版面／結構","左線索欄＋右筆記欄＋底部摘要","結論先行 → 理由分組（MECE）→ 證據 → So What"],
+   ["最適合","背學者配對、定義、口訣、考前自測","申論題、比較題、政策分析、報告寫作"],
+   ["用法","遮住右欄，只看線索口頭回答，再揭曉","先寫一句訊息式結論，再拆 2–4 個不重疊的理由"],
+   ["本站位置","每單元「康乃爾筆記」＋閃卡線索模式","每單元「麥肯錫式結構」＋申論訓練庫"]]
+   .map(r=>"<tr>"+r.map((c,i)=>i===0?"<td><b>"+esc(c)+"</b></td>":"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")
+ +'</tbody></table></div></section>';
+ h+='<section class="card"><h2>範例示範：用「'+esc(ex.title)+'」走一遍</h2><p class="muted">下面就是該單元頁的兩種格式，先看麥肯錫結論，再用康乃爾線索自測。</p></section>';
+ h+=mckinseyHtml(ex)+cornellHtml(ex);
+ h+='<section class="card"><h2>申論寫作：金字塔套用</h2><div class="pyramid"><div class="lvl l1"><small>結論</small>第一段先給答案句，不要繞圈子鋪陳</div><div class="lvl l2"><small>理由（MECE 分組）</small>價值面／制度面／執行面，各段一個主題句</div><div class="lvl l3"><small>證據</small>學者主張、法規、臺灣案例、數據或反例</div></div><div class="sowhat"><b>SO WHAT</b><br>結尾回答「所以呢」：政策意涵、改革建議或價值平衡，讓閱卷者看到判斷力。</div><div class="row"><button class="btn primary" data-go="appendix">去申論訓練庫 →</button><button class="btn" data-go="flash">閃卡線索自測 →</button></div></section>';
+ return h;
+}
+function cmpTable(heads,rows){
+ return '<div class="tblwrap"><table class="cmp"><thead><tr>'+heads.map(h=>"<th>"+esc(h)+"</th>").join("")+'</tr></thead><tbody>'
+ +rows.map(r=>{
+   const cls=r[0].includes("陷阱")?"trap":(r[0].includes("判讀")||r[0].includes("口訣"))?"judge":"";
+   return '<tr class="'+cls+'">'+r.map((c,i)=>i===0?"<td>"+esc(c)+"</td>":"<td>"+esc(c)+"</td>").join("")+"</tr>";
+ }).join("")+'</tbody></table></div>';
+}
+function relatedScholars(u){
+ const hay=(u.title+u.one+u.points.join("")+u.subs.map(x=>x[0]).join("")).toLowerCase();
+ const scored=SCHOLARS.map(sc=>{
+   let score=0;
+   (sc.name.split(" ")[0].toLowerCase().split("/")).forEach(n=>{if(n&&hay.includes(n))score+=3;});
+   sc.keywords.split(/[、，,]/).forEach(k=>{k=k.trim();if(k&&hay.includes(k.toLowerCase()))score+=2;});
+   if(sc.school&&hay.includes(sc.school))score+=1;
+   return {sc,score};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.sc);
+ return scored;
+}
+function deepHtml(u){
+ const ch=chOf(u),p=pathOfUnit(u.id),rels=relatedScholars(u);
+ const siblings=p?p.units.filter(id=>id!==u.id).map(unitById).filter(Boolean):[];
+ let h='<details class="deep"><summary>📚 深入資料（專書層）：源流・原典・制度・案例・批判</summary><div class="dbody">';
+ h+='<h3>一、問題意識</h3><p>本章要回答的核心問題是：'+esc(u.one)+'放在「'+esc(ch.title)+'」的脈絡裡（'+esc(ch.sub)+'），它處理的是政府運作中一個真實的張力——價值之間如何取捨、制度如何設計、以及設計之後由誰負責。先抓住這個問題意識，後面的學說與制度才不會變成零散名詞。</p>';
+ h+='<h3>二、概念源流與歷史背景</h3><p>'+esc(ch.hot)+'。就理論史而言，行政學的每個概念幾乎都是對前一個時代缺口的反省：傳統學派追求效率與秩序，人群關係與行為科學把「人」放回來，新公共行政追問公平，新公共管理引入績效與市場，新公共服務與治理再把公民與公共利益帶回中心。本單元的概念應放在這條價值光譜上定位，而不是孤立背誦。</p>';
+ u.points.forEach((pt,i)=>{h+='<p><b>論點 '+(i+1)+'：</b>'+esc(pt)+'。教學上可先問學生「這句話在反駁誰、補上什麼」，再回到圖表「'+esc(u.diagramTitle)+'」對照位置，概念的來歷就會立體起來。</p>';});
+ h+='<h3>三、理論譜系與學者原典</h3>';
+ if(rels.length)h+='<ul class="tight">'+rels.map(sc=>'<li><b>'+esc(sc.name)+'</b>（'+esc(sc.era)+'，'+esc(sc.school)+'）'+esc(sc.work)+'：'+esc(sc.claim)+'。關鍵字：'+esc(sc.keywords)+'；常見誤讀：'+esc(sc.trap)+'；對照學者：'+esc(sc.contrast)+'。</li>').join("")+'</ul>';
+ else h+='<p>本章代表學者與主張：'+ch.scholars.map(x=>esc(x[0])+"（"+esc(x[1])+"）").join("、")+'。原文主張的查證狀態見資源／查證中心；無法查證原文者，本站只標示「代表主張」，不捏造成引言（待查證者不採用）。</p>';
+ h+='<p>本章學者群像：'+ch.scholars.map(x=>esc(x[0])+"——"+esc(x[1])).join("；")+'。讀原典時建議抓三件事：他反對什麼、他提出什麼機制、他的主張在什麼條件下失效。</p>';
+ h+='<h3>四、制度面與臺灣脈絡</h3>'+u.subs.map(x=>'<p><b>'+esc(x[0])+'：</b>'+esc(x[1])+'。放到臺灣制度裡看，要同時檢查三層：法源依據（見附錄法規地圖，條文以全國法規資料庫現行版為準）、執行機關與流程、以及課責與救濟管道。'+esc(u.teacher)+'</p>').join("");
+ h+='<h3>五、國外比較</h3><p>國外制度與理論只能作對照，不能直接移植：比較時先寫明脈絡差異（憲政體制、文官傳統、社會文化），再談可借鏡之處。本站國外補充以 OpenStax 免費教科書與 OECD 治理報告為主（連結見延伸閱讀），美國或 OECD 脈絡與臺灣不同，引用時務必註明。</p>';
+ h+='<h3>六、案例判讀</h3><p>用圖表「'+esc(u.diagramTitle)+'」當判讀工具：'+u.nodes.map(n=>esc(n[0])+"（"+esc(n[1])+"）").join("、")+'。遇到情境題或真實案例，先把事實對號入座到圖表節點，再判斷屬於哪一型、缺了哪一環，最後才下結論——這正是麥肯錫式「結論先行、MECE 拆解」的用法。</p>';
+ h+='<h3>七、爭議與批判（正反論述）</h3><p><b>正方／主流說法：</b>'+esc(u.one)+'</p><p><b>反方／批判提醒：</b>'+esc(u.trap)+'尤其要分清「'+esc(u.confuse[0])+'」與「'+esc(u.confuse[1])+'」：'+esc(u.confuse[2])+'。好的申論不是選邊站，而是寫出兩種價值各自成立的條件，再給平衡方案。</p>';
+ h+='<h3>八、趨勢與跨領域連結</h3><p>本單元與數位治理、開放政府、公私協力、績效課責等跨章專題相連；時事題通常把舊概念放進新情境（AI、資料、跨域）。'+(siblings.length?'同分類可連讀：'+siblings.map(x=>esc(x.title)).join("、")+'。':"")+'</p>';
+ if(siblings.length)h+='<div class="chips">'+siblings.map(x=>'<button class="chip" data-unit="'+x.id+'">'+esc(x.title)+' →</button>').join("")+'</div>';
+ h+='<h3>九、本章摘要</h3><p><b>'+esc(u.one)+'</b>口訣：'+esc(u.mnemonic)+'</p>';
+ h+='<h3>十、討論與申論題</h3><ul class="tight"><li>討論：若把本單元概念用到一個臺灣機關案例，成功與失敗的條件各是什麼？</li><li>申論骨架：'+esc(ch.essay)+'。</li><li>批判題：'+esc(u.trap)+'——請舉例說明這個陷阱如何發生、制度上如何預防。</li></ul>';
+ h+='<h3>延伸閱讀（免費公開來源，附出處）</h3><ul class="tight">'+RESOURCES.slice(0,4).concat(RESOURCES.slice(6,8)).map(r=>'<li><a href="'+esc(r[1])+'" target="_blank" rel="noopener noreferrer">'+esc(r[0])+'</a><br><span class="muted small">'+esc(r[2])+'</span></li>').join("")+'</ul><p class="muted small">引用標示：本站內容為原創整理與改述，未整段複製教科書或筆記；查不到依據者標示待查證或不採用，完整查證紀錄見資源／查證中心。</p>';
+ h+='</div></details>';
+ return h;
+}
+function teachHtml(u){
+ const ch=chOf(u);
+ let h='<details class="deep"><summary>🎓 教學模式：開場提問・講解順序・討論與作業</summary><div class="dbody">';
+ h+='<h3>開場提問（先讓學生猜）</h3><ul class="tight"><li>'+esc(u.confuse[0])+'和'+esc(u.confuse[1])+'，你覺得差在哪？先說直覺，不用怕錯。</li><li>如果這個概念完全消失，政府運作會先出什麼問題？</li></ul>';
+ h+='<h3>講解順序</h3><ol class="tight"><li>一句話結論先行：'+esc(u.one)+'</li><li>圖表導讀：'+esc(u.diagramTitle)+'——'+u.nodes.map(n=>esc(n[0])).join(" → ")+'</li>'+u.points.map(pt=>'<li>'+esc(pt)+'</li>').join("")+'<li>子題深化：'+u.subs.map(x=>esc(x[0])).join("、")+'</li><li>回到結論，用口訣收尾：'+esc(u.mnemonic)+'</li></ol>';
+ h+='<h3>圖表提示</h3><p>講「'+esc(u.diagramTitle)+'」時，先遮住一半節點讓學生補，再揭曉；顏色與位置就是記憶線索，配合康乃爾線索欄自測效果最好。</p>';
+ h+='<h3>常見誤解</h3><p>'+esc(u.confuse[2])+'。'+esc(u.trap)+'</p>';
+ h+='<h3>討論題</h3><ul class="tight"><li>把本單元放進臺灣現行制度，哪些部分運作良好、哪些卡住？證據是什麼？</li><li>正反兩方各用一句話辯護，再提出平衡方案。</li></ul>';
+ h+='<h3>作業／申論題</h3><p>申論骨架：'+esc(ch.essay)+'。課堂測驗可直接用本頁下方即時測驗 2 題，答錯自動進錯題複習。</p>';
+ h+='<h3>延伸閱讀</h3><div class="row"><button class="btn" data-go="resources">資源／查證中心</button><button class="btn" data-go="notes">筆記法專區</button><button class="btn" data-go="book">專書目錄・索引</button></div>';
+ h+='</div></details>';
+ return h;
+}
+function compareCenterHtml(){
+ let h='<section class="card"><h2>表格比較中心</h2><p class="muted">讀表方法：先看欄（對象）、再看列（面向），最後看「判讀／口訣」列與紅色陷阱列。手機版表格自動變成卡片式逐列呈現。</p>';
+ h+='<h3>學者對照：決策理論</h3>'+cmpTable(["面向","Simon 賽蒙","Lindblom 林布隆","理性模型"],[
+  ["核心主張","有限理性、滿意解","漸進調適、小步修正","全知全能、最佳解"],
+  ["決策方式","設定抱負水準，夠好就停","與現況小幅差異、邊際比較","列出所有方案、計算最佳"],
+  ["代表作","《行政行為》1947","漸進主義 1959","古典經濟學假設"],
+  ["陷阱","漸進不是 Simon","滿意解不是 Lindblom","現實中資訊與時間都不允許"],
+  ["判讀／口訣","Simon 滿意、Lindblom 漸進——配對題先分這兩位"]]);
+ h+='<h3>學派典範對照</h3>'+cmpTable(["面向","傳統行政","新公共行政","新公共管理","新公共服務／治理"],[
+  ["主導價值","效率、秩序","公平、正義","績效、競爭","公民、公共利益"],
+  ["政府角色","操槳者","價值倡議者","領航者","服務者／促成者"],
+  ["對象","委託者","弱勢與公民","顧客","公民"],
+  ["陷阱","把效率當唯一價值","NPA 不要寫成 NPM","顧客化損害公平","治理不是政府消失"],
+  ["判讀／口訣","效率→公平→績效→公民，一百年價值光譜"]]);
+ h+='<h3>制度法規對照</h3>'+cmpTable(["面向","職位分類","品位分類","首長制","委員制"],[
+  ["分類／決策基礎","事：工作內容與責任","人：學歷、年資、品位","首長一人決策","合議集體決策"],
+  ["優點","專業對口、權責清楚","彈性調動、重視資歷","決策快、責任明","集思廣益、防專斷"],
+  ["限制","僵固、調動不易","專業可能不對口","專斷風險","決策慢、責任分散"],
+  ["陷阱","我國以職位分類為主","品位不是「品行」","獨立機關多為委員制","委員制不等於效率高"],
+  ["判讀／口訣","職位重事、品位重人；首長求快、委員求慎"]]);
+ h+='<h3>自治 vs 委辦、懲戒 vs 懲處</h3>'+cmpTable(["面向","自治事項","委辦事項","懲戒","懲處"],[
+  ["權源","地方自治權","上級委辦","懲戒法院","服務機關"],
+  ["監督","適法性監督為主","指揮監督","司法程序","考績程序"],
+  ["陷阱","自治不是獨立","委辦要受指揮","懲戒不是機關處分","懲處不是法院判決"],
+  ["判讀／口訣","自治自己做、委辦聽上級；懲戒找法院、懲處找機關"]]);
+ h+='<h3>政策工具對照矩陣</h3>'+cmpTable(["工具","機制","優點","限制／陷阱"],[
+  ["管制","命令、禁止、許可、標準","明確、強制力強","僵固、遵從成本高"],
+  ["經濟誘因","稅、費、補助、市場交易","彈性、成本效益佳","公平疑慮、設計複雜"],
+  ["資訊宣導","公開、標示、教育、行銷","成本低、尊重選擇","效果慢、資訊不對稱"],
+  ["直接提供","機關自辦服務","普遍、課責清楚","效率與彈性受質疑"],
+  ["委外／協力","契約、PPP、非營利協力","專業、彈性、創新","課責模糊、監督成本"],
+  ["判讀／口訣","管制用權、誘因用錢、資訊用腦、委外用約——政府最終責任不外包"]]);
+ h+='</section>';
+ return h;
+}
+function pathologyHtml(){
+ const six=[
+  ["敷衍型","「台端所陳，敬悉辦理中。」","什麼都沒答應，也沒說何時好","寫明承辦人、進度、下一步與期限"],
+  ["已轉知型","「已轉請相關單位卓處。」","責任踢出去，追蹤斷線","寫明轉給誰、文號、回覆期限與窗口"],
+  ["答非所問型","問補助資格，答了一整段政策沿革","用篇幅掩蓋沒有答案","第一句先回答問題，再補依據"],
+  ["恐嚇型","「逾期未辦，後果自負。」","只寫罰則不寫救濟與協助","罰則、救濟途徑、諮詢窗口一起寫"],
+  ["八股型","「查、茲、爰、尚祈鑒核」連篇","文言套語堆疊，讀者猜半天","簡淺明確：主詞、動詞、期限寫清楚"],
+  ["引經據典型","整段複製法規條文不解釋","有法源沒人話，民眾看不懂","條文＋白話說明＋對當事人的影響"]];
+ const paths=[
+  ["帕金森定律","工作會膨脹到填滿可用時間；官員傾向增加部屬而非對手","C. Northcote Parkinson，1955 年文章、1958 年成書","無績效壓力、用人自重","期限與產出管理、員額管制","組織膨脹成因題"],
+  ["彼得原理","人在層級中會被升到自己不能勝任的位置為止","Laurence J. Peter，1969 年《彼得原理》","以過去績效推論未來職位能力","職能評鑑、試用與訓練","升遷制度批判題"],
+  ["墨菲定律","凡可能出錯的事，終將出錯","Edward Murphy 相關說法流傳（出處版本不一，待查證）","複雜系統、忽略備援","風險管理、備援與演練","危機預防情境題"],
+  ["目標移位","手段變目的：守規則取代達成任務","Merton 官僚病象分析","過度強調規則與紀律","回歸使命、績效與結果課責","官僚制批判題"],
+  ["訓練有素的無能","過去成功經驗變成應付新情境的障礙","Thorstein Veblen 提出概念，Merton 用於官僚分析","專業訓練僵固、環境已變","終身學習、輪調、雙圈學習","組織學習題"],
+  ["官僚人格","謹小慎微、照章辦事、避免責任的人格傾向","Merton「官僚結構與人格」","獎懲制度鼓勵不出錯","授權容錯、創新獎勵","行政文化題"],
+  ["本位主義","只顧自己單位利益，跨機關協調困難","組織分工的副作用","績效只看單位、不看整體","整體政府、跨域平台、共同指標","府際與協調題"],
+  ["煮蛙效應","環境緩慢惡化而無人警覺的比喻","流傳比喻（生物學真實性有爭議，作比喻用）","漸進變化、缺乏警訊指標","預警指標、定期檢討","危機與變革題"]];
+ let h='<section class="pagehead" style="--c:#b45309"><div class="ic" aria-hidden="true">🐭</div><h1>官僚病象專區</h1><p>官樣文章（Red Tape）、公文旅行與「米老鼠戲碼」：用生動比喻記住官僚制的陰影面，也看正反論述。</p></section>';
+ h+='<section class="card"><h2>Red Tape 典故與公文旅行</h2><p>「Red Tape」源自英國以紅色緞帶綑綁公文檔案的習慣，後來成為繁文縟節、官樣文章的代名詞：程序一層層蓋章旅行，事情本身反而沒人處理。臺灣教材常用「米老鼠戲碼」這類戲謔比喻形容公文在機關間繞圈、形式大於實質的場面——比喻好記，但考試答題要回到概念：目標移位、形式主義與課責模糊。</p>'
+ +'<p>美國前總統雷根曾公開批評官僚體系的繁文縟節與低效（教材引用：Shafritz &amp; Russell, 1997:21；原文措辭以該書為準，本站不逐字捏造引言）。</p>'
+ +'<p><b>Kaufman 的正反論述：</b>Herbert Kaufman《Red Tape: Its Origins, Uses, and Abuses》（1977）提醒：一個人的繁文縟節，可能是另一個人的權利保障——程序背後常有防弊、公平與課責的理由。改革重點不是消滅所有程序，而是分辨「保護性程序」與「空轉程序」。</p></section>';
+ h+='<section class="card"><h2>官樣文章六類型（臺灣實例改述）</h2><p class="muted small">下表例句為教學改述示範，非特定機關真實公文。改善原則依公文程式條例第 8 條精神：公文應力求簡淺明確（條文以全國法規資料庫現行版為準）。</p>'
+ +cmpTable(["類型","改述例句","病灶","簡淺明確改法"],six)
+ +'<div class="callout good"><b>一句話判讀：</b>好公文第一句就回答「誰、做什麼、何時完成、不服如何救濟」；做不到這四件事，多半就是官樣文章。</div></section>';
+ h+='<section class="card"><h2>病象表格比較：故事・出處・成因・解方・考試問法</h2>'
+ +cmpTable(["病象","故事／主張","出處","成因","解方","考試問法"],paths)
+ +'<h3>討論題</h3><ul class="tight"><li>你遇過哪一型官樣文章？用 Kaufman 的觀點，它保護了誰、又空轉了什麼？</li><li>帕金森與彼得原理同時發生時，組織會變成什麼樣子？制度如何同時防兩者？</li><li>「煮蛙效應」只是比喻，行政機關要用什麼指標把比喻變成預警？</li></ul>'
+ +'<div class="row"><button class="btn" data-unit="2-1">組織結構與設計 →</button><button class="btn" data-unit="6-9">機關管理（文書檔案）→</button><button class="btn primary" data-go="appendix">表格比較中心 →</button></div></section>';
+ return h;
+}
+function bookHtml(){
+ const lastU=store.last?unitById(store.last):null;
+ const contU=(lastU&&!store.done[lastU.id])?lastU:(UNITS.find(u=>!store.done[u.id])||UNITS[0]);
+ const bms=UNITS.filter(u=>store.bookmarks&&store.bookmarks[u.id]);
+ let h='<section class="pagehead" style="--c:#312e81"><div class="ic" aria-hidden="true">📖</div><h1>專書目錄・索引</h1><p>以一本 1000 頁以上專書的內容規模規劃：導讀、卷部章節、附錄、索引、詞彙表、學者著作索引、法規索引與參考書目。介面維持網站操作，內容分層展開不卡頓。</p></section>';
+ h+='<section class="card"><h2>導讀：這本書怎麼讀</h2><p>全書分 11 卷（學習分類）、'+UNITS.length+' 章（圖解單元）。每章由淺入深四層：圖表重點快速看 → 麥肯錫結論與康乃爾筆記 → 可展開的深入資料（源流、原典、制度、臺灣脈絡、國外比較、案例、批判、趨勢）→ 教學模式與測驗。備考者走「重點＋測驗＋錯題」路線；教學者展開深入資料與教學模式照著講。</p>'
+ +'<div class="row"><button class="btn primary" data-unit="'+contU.id+'">▶ 繼續閱讀：'+esc(contU.title)+'</button><button class="btn" data-go="progress">我的進度</button><button class="btn" data-go="pathology">官僚病象專區</button></div></section>';
+ h+='<section class="card"><h2>我的書籤（'+bms.length+'）</h2>'+(bms.length?'<div class="chips">'+bms.map(u=>'<button class="chip" data-unit="'+u.id+'">🔖 '+esc(u.title)+'</button>').join("")+'</div>':'<p class="muted">尚無書籤。在任一單元頁點「🔖 加入書籤」，或在下方目錄點書籤鈕，之後從這裡跳回。</p>')+'</section>';
+ h+='<h2 class="serif">卷部章節目錄（點卷名展開）</h2>';
+ h+=LEARNING_PATHS.map(p=>{
+   const units=p.units.map(unitById).filter(Boolean);const c=pathColor(p);
+   let inner="";
+   if(units.length)inner=units.map((u,i)=>{
+     const on=store.bookmarks&&store.bookmarks[u.id];
+     return '<div class="tocrow"><button type="button" class="t" data-unit="'+u.id+'">'+(store.done[u.id]?"✓ ":"")+'第 '+(i+1)+' 章 '+esc(u.title)+'<small>單元 '+u.id+'｜'+esc(u.one)+'</small></button><button type="button" class="bmk'+(on?" on":"")+'" data-bookmark="'+u.id+'" aria-label="書籤：'+esc(u.title)+'">'+(on?"🔖 已書籤":"書籤")+'</button></div>';
+   }).join("");
+   else inner='<div class="tocrow"><button type="button" class="t" data-path="11">閃卡・錯題・申論・筆記法・查證中心<small>考試實戰工具卷</small></button></div>';
+   return '<details class="tocvol" style="--c:'+c+'"'+(p.id<=2?" open":"")+'><summary>'+esc(p.icon)+' 第 '+p.id+' 卷 '+esc(p.title)+' <span class="muted small">'+esc(p.desc)+(units.length?"・"+units.length+" 章":"")+'</span></summary>'+inner+'</details>';
+ }).join("");
+ h+='<section class="card"><h2>索引（點詞全文搜尋）</h2><div class="chips">'+KEYWORDS.concat(["米老鼠","官樣文章","Red Tape","帕金森","彼得原理","康乃爾","麥肯錫"]).map(k=>'<button class="chip" data-keyword="'+esc(k)+'">'+esc(k)+'</button>').join("")+'</div></section>';
+ h+='<section class="card"><h2>詞彙表（縮寫）</h2>'+cmpTable(["縮寫","出處／人物","拆解","記憶提示"],ACRONYMS.map(a=>[a.code,a.who,a.parts.map(x=>x[0]+"="+x[1]).join("、"),a.tip]))+'</section>';
+ h+='<section class="card"><h2>學者著作索引</h2>'+cmpTable(["學者","年代・學派","代表作","核心主張"],SCHOLARS.map(sc=>[sc.name,sc.era+"・"+sc.school,sc.work,sc.claim]))+'</section>';
+ h+='<section class="card"><h2>法規索引</h2>'+cmpTable(["法規","要點"],LAWS.map(l=>[l[0],l[1]]))+'<p class="muted small">條文請至全國法規資料庫查現行版，勿背過時數字。</p></section>';
+ h+='<section class="card"><h2>參考書目（免費公開來源）</h2><ul class="tight">'+RESOURCES.map(r=>'<li><a href="'+esc(r[1])+'" target="_blank" rel="noopener noreferrer">'+esc(r[0])+'</a><br><span class="muted small">'+esc(r[2])+'</span></li>').join("")+'</ul><div class="row"><button class="btn primary" data-go="resources">資源地圖／查證中心（含 6 份筆記查證）</button><button class="btn" data-go="appendix">附錄工具</button></div></section>';
+ return h;
+}
 function unitHtml(id){
  const u=unitById(id);if(!u)return homeHtml();
- const ch=chOf(u);const idx=UNITS.indexOf(u);const prev=UNITS[idx-1],next=UNITS[idx+1];
- let h='<button class="btn back" data-go="home">← 回學習地圖</button>';
- h+='<p class="small muted">單元 '+u.id+' <span class="tag">考綱對照：'+esc(ch.title)+'</span><span class="tag">查證：多源整理・法規以官方為準</span></p>';
- h+='<h1 class="serif">'+esc(u.title)+' '+stars(u.stars)+'</h1><div class="callout good"><b>一句話：</b>'+esc(u.one)+'</div>';
+ const ch=chOf(u);const p=pathOfUnit(u.id);const c=p?pathColor(p):"#4f46e5";
+ const seq=p?p.units.map(unitById).filter(Boolean):UNITS;
+ const sIdx=seq.indexOf(u);
+ const prev=seq[sIdx-1]||null,next=seq[sIdx+1]||null;
+ let h='<section class="pagehead" style="--c:'+c+'"><p class="small" style="font-weight:900;letter-spacing:.1em">'+(p?esc(p.icon)+" "+esc(p.title)+"・本類第 "+(sIdx+1)+" / "+seq.length+" 個":"")+'・單元 '+u.id+'</p><h1>'+esc(u.title)+'</h1><p>'+esc(u.one)+'</p><p style="margin-top:10px"><span class="tag">考綱對照：'+esc(ch.title)+'</span>'+(u.stars>=5?'<span class="tag hot">★ 高頻</span>':"")+(store.done[u.id]?'<span class="tag good">✓ 已完成</span>':"")+'<span class="tag">查證：多源整理・法規以官方為準</span></p></section>';
+ h+='<p>'+stars(u.stars)+' <span class="muted small">重要程度 '+u.stars+' / 5</span></p>';
+ const bmOn=store.bookmarks&&store.bookmarks[u.id];
+ h+='<div class="row"><button class="btn'+(bmOn?" on":"")+'" data-bookmark="'+u.id+'">'+(bmOn?"🔖 已加入書籤（點此移除）":"🔖 加入書籤")+'</button><button class="btn" data-go="book">📖 專書目錄</button></div>';
+ h+=mckinseyHtml(u)+cornellHtml(u);
  h+='<section class="card"><h2>'+esc(u.diagramTitle)+'</h2>'+diagramHtml(u)+'</section>';
- h+='<section class="card"><h2>短重點</h2><ul class="tight">'+u.points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>';
- h+='<h3>延伸子題</h3>'+u.subs.map(s=>'<p><b>'+esc(s[0])+'：</b>'+esc(s[1])+'</p>').join("")+'</section>';
- h+='<section class="card"><h2>易混淆對照</h2><div class="compare"><div class="node"><b>'+esc(u.confuse[0])+'</b></div><div class="vs">≠</div><div class="node"><b>'+esc(u.confuse[1])+'</b></div></div><p>'+esc(u.confuse[2])+'</p></section>';
+ h+='<section class="card"><h2>短重點</h2><ul class="tight">'+u.points.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
+ h+='<h3>延伸子題</h3>'+u.subs.map(x=>'<p><b>'+esc(x[0])+'：</b>'+esc(x[1])+'</p>').join("")+'</section>';
+ h+='<section class="card"><h2>易混淆對照矩陣</h2>'+cmpTable(["面向",u.confuse[0],u.confuse[1]],[
+ ["一句話判讀",u.confuse[2],"對照左欄，關鍵差異就在這句"],
+ ["相同點","同屬「"+u.title+"」主題，常在同一題組互相干擾","同屬「"+u.title+"」主題，常在同一題組互相干擾"],
+ ["陷阱",u.trap,u.trap],
+ ["口訣",u.mnemonic,u.mnemonic]])+'</section>';
  h+='<div class="callout"><b>口訣：</b>'+esc(u.mnemonic)+'</div>';
  h+='<div class="callout warn"><b>考古題陷阱：</b>'+esc(u.trap)+'</div>';
  h+='<section class="card"><h2>老師重點</h2><p>'+esc(u.teacher)+'</p><h3>本章申論骨架</h3><p>'+esc(ch.essay)+'</p><p class="muted small">本章熱點：'+esc(ch.hot)+'</p></section>';
+ h+=deepHtml(u)+teachHtml(u);
  h+='<section class="card"><h2>即時測驗（2 題）</h2>'+quizHtml(u)+'</section>';
- h+='<div class="row"><button class="btn '+(store.done[u.id]?"":"primary")+'" data-done="'+u.id+'">'+(store.done[u.id]?"已完成（點此取消）":"標記完成")+'</button></div>';
- h+='<div class="row">'+(prev?'<button class="btn" data-unit="'+prev.id+'">← '+esc(prev.title)+'</button>':"<span></span>")+(next?'<button class="btn" data-unit="'+next.id+'">'+esc(next.title)+' →</button>':"<span></span>")+'</div>';
+ h+='<div class="row"><button class="btn '+(store.done[u.id]?"":"primary")+'" data-done="'+u.id+'" style="min-height:56px;font-size:16px">'+(store.done[u.id]?"✓ 已完成（點此取消）":"標記完成")+'</button></div>';
+ h+='<nav class="unitfoot" aria-label="單元導覽">'
+ +(prev?'<button class="btn" data-unit="'+prev.id+'">← 上一單元<br><span class="small">'+esc(prev.title)+'</span></button>':'<button class="btn" disabled>← 已是本類第一個</button>')
+ +(next?'<button class="btn primary" data-unit="'+next.id+'">下一單元 →<br><span class="small">'+esc(next.title)+'</span></button>':'<button class="btn" disabled>已是本類最後一個 →</button>')
+ +(p?'<button class="btn" data-path="'+p.id+'">☰ 回分類列表：'+esc(p.title)+'</button>':"")
+ +'<button class="btn" data-go="home">⌂ 回學習地圖</button></nav>';
  return h;
 }
+
 function scholarCard(s){
  return '<article class="card" style="margin:0"><span class="tag">'+esc(s.era)+'</span><span class="tag">'+esc(s.school)+'</span><h3 style="margin:6px 0">'+esc(s.name)+'</h3><p class="small muted">'+esc(s.work)+'</p><p>'+esc(s.claim)+'</p><p><span class="tag hot">'+esc(s.keywords)+'</span></p><p class="small"><b>陷阱：</b>'+esc(s.trap)+'<br><b>對照：</b>'+esc(s.contrast)+'</p></article>';
 }
@@ -853,7 +1359,7 @@ function publicnessHtml(){
  return h;
 }
 function historyHtml(){
- let h='<h1 class="serif" style="margin-top:22px">學說・人物・歷史</h1><p class="muted">四欄對照記憶：人物 — 學說 — 名言 — 關鍵字。名言嚴格區分「原文短引」與「代表主張」，無法查證原文者不捏造成引言。</p>';
+ let h='<h1 class="serif">學說・人物・歷史</h1><p class="muted">四欄對照記憶：人物 — 學說 — 名言 — 關鍵字。名言嚴格區分「原文短引」與「代表主張」，無法查證原文者不捏造成引言。</p>';
  h+='<section class="card"><h2>歷史發展時間軸（'+TIMELINE.length+' 節點）</h2><div class="timeline">'+TIMELINE.map(n=>'<article class="tnode"><span class="yr">'+esc(n.year)+'</span> <b>'+esc(n.title)+'</b><p class="small muted">'+esc(n.person)+'｜價值：'+esc(n.value)+'</p><p><b>解決的問題：</b>'+esc(n.problem)+'<br><b>反省前說：</b>'+esc(n.reflect)+'<br><b>考試問法：</b>'+esc(n.exam)+'</p></article>').join("")+'</div></section>';
  h+=gamesHtml();
  h+='<h2 class="serif">學者圖鑑（'+SCHOLARS.length+' 位）</h2><div class="grid2">'+SCHOLARS.map(scholarCard).join("")+'</div>';
@@ -863,12 +1369,13 @@ function historyHtml(){
 }
 function flashCards(){
  if(flashMode==="unit")return UNITS.map(u=>({front:u.title,back:u.one+"｜口訣："+u.mnemonic,sub:"單元 "+u.id}));
+ if(flashMode==="cornell")return UNITS.map(u=>({front:"線索："+u.confuse[0]+" 與 "+u.confuse[1]+" 差在哪？",back:u.confuse[2]+"｜一句話："+u.one+"｜口訣："+u.mnemonic,sub:"康乃爾線索・單元 "+u.id+" "+u.title}));
  if(flashMode==="acro")return ACRONYMS.map(a=>({front:a.code,back:a.who+"："+a.parts.map(p=>p[0]+"="+p[1]).join("、"),sub:a.tip}));
  return SCHOLARS.map(s=>({front:s.name,back:s.claim+"｜關鍵字："+s.keywords,sub:s.era+"・"+s.school+"・"+s.work}));
 }
 function flashHtml(){
  const cards=flashCards();flashIdx=((flashIdx%cards.length)+cards.length)%cards.length;const c=cards[flashIdx];
- let h='<h1 class="serif" style="margin-top:22px;text-align:center">閃卡快速複習</h1><div class="chips" style="justify-content:center">'+[["scholar","學者"],["unit","單元口訣"],["acro","縮寫"]].map(m=>'<button class="chip '+(flashMode===m[0]?"on":"")+'" data-flashmode="'+m[0]+'">'+m[1]+'</button>').join("")+'</div>';
+ let h='<h1 class="serif" style="text-align:center">閃卡快速複習</h1><div class="chips" style="justify-content:center">'+[["scholar","學者"],["unit","單元口訣"],["acro","縮寫"],["cornell","康乃爾線索"]].map(m=>'<button class="chip '+(flashMode===m[0]?"on":"")+'" data-flashmode="'+m[0]+'">'+m[1]+'</button>').join("")+'</div>';
  h+='<p class="muted" style="text-align:center">第 '+(flashIdx+1)+' / '+cards.length+' 張，點卡片翻面</p>';
  h+='<button type="button" class="flash" data-flip="1" aria-label="閃卡，點此翻面"><span class="tag">'+esc(c.sub)+'</span>'+(flashFlip?'<span>'+esc(c.back)+'</span>':'<span class="front">'+esc(c.front)+'</span><span class="muted">點一下看答案</span>')+'</button>';
  h+='<div class="row"><button class="btn" data-flashnav="-1">← 上一張</button><button class="btn" data-flashrand="1">隨機</button><button class="btn primary" data-flashnav="1">下一張 →</button></div>';
@@ -876,16 +1383,18 @@ function flashHtml(){
 }
 function wrongHtml(){
  const list=wrongList();
- let h='<h1 class="serif" style="margin-top:22px">錯題複習（'+list.length+'）</h1>';
+ let h='<h1 class="serif">錯題複習（'+list.length+'）</h1>';
  if(!list.length)return h+'<div class="card"><p style="text-align:center" class="muted">目前沒有錯題。去任一單元做測驗，答錯的題目會收集在這裡。</p><div class="row"><button class="btn primary" data-go="home">去學習地圖</button></div></div>';
  h+=list.map(({u,q,i,a})=>'<article class="card"><span class="tag">單元 '+u.id+' '+esc(u.title)+'</span><p><b>'+esc(q.q)+'</b></p><p>你的答案：<span style="color:var(--bad)">'+esc(q.opts[a.chosen])+'</span><br>正確答案：<span style="color:var(--good)"><b>'+esc(q.opts[q.ans])+'</b></span></p><div class="exp">'+esc(q.exp)+'</div><div class="row"><button class="btn" data-unit="'+u.id+'">回單元重做</button><button class="btn" data-clearwrong="'+u.id+'|'+i+'">已懂，移除</button></div></article>').join("");
  return h;
 }
 function appendixHtml(){
- let h='<h1 class="serif" style="margin-top:22px">附錄工具</h1>';
+ let h='<h1 class="serif">附錄工具</h1>';
+ h+='<section class="card"><h2>申論麥肯錫式：金字塔原理</h2><div class="pyramid"><div class="lvl l1"><small>結論先行</small>訊息式標題：一句話回答題目</div><div class="lvl l2"><small>理由 MECE 分組</small>2–4 組不重疊、不遺漏的論點</div><div class="lvl l3"><small>證據</small>學者、法規、臺灣案例支撐每組理由</div></div><div class="sowhat"><b>SO WHAT</b><br>結尾給政策意涵與建議。完整對照與範例見筆記法專區。</div><button class="btn primary" data-go="notes">打開筆記法專區 →</button></section>';
  h+='<section class="card"><h2>理論比較：傳統行政／新公共管理／新公共服務・治理</h2><div class="tblwrap"><table><thead><tr><th>面向</th><th>傳統公共行政</th><th>新公共管理</th><th>新公共服務／治理</th></tr></thead><tbody>'
  +[["政府角色","操槳者","領航者","服務者／促成者"],["對象","選民／委託者","顧客","公民"],["核心價值","效率、依法","績效、競爭","公共利益、參與"],["課責","層級","市場與績效","多面向"],["裁量","有限、依法","充分授能","受約束、多面負責"]].map(r=>'<tr>'+r.map((c,i)=>i===0?'<td><b>'+esc(c)+'</b></td>':'<td>'+esc(c)+'</td>').join("")+'</tr>').join("")
  +'</tbody></table></div></section>';
+ h+=compareCenterHtml();
  h+='<section class="card"><h2>臺灣法規地圖</h2><div class="grid2">'+LAWS.map(l=>'<div class="node"><b>'+esc(l[0])+'</b><span>'+esc(l[1])+'</span></div>').join("")+'</div><p class="muted small">條文請至全國法規資料庫查現行版（查證日 2026-12-17），勿背過時數字。</p></section>';
  h+='<section class="card"><h2>考古題高頻關鍵字（點選搜尋）</h2><div class="chips">'+KEYWORDS.map(k=>'<button class="chip" data-keyword="'+esc(k)+'">'+esc(k)+'</button>').join("")+'</div></section>';
  h+='<section class="card"><h2>申論模板</h2>'+ESSAY_TEMPLATES.map(t=>'<p><b>'+esc(t[0])+'：</b>'+esc(t[1])+'</p>').join("")
@@ -901,7 +1410,7 @@ function appendixHtml(){
  return h;
 }
 function resourcesHtml(){
- let h='<h1 class="serif" style="margin-top:22px">資源地圖／查證中心</h1><p class="muted">資源分門別類、交叉比較正確性：多源一致才採用為定論；說法有別並列標示；單一筆記、查不到依據者標示限制或刪減。法規制度以現行官方免費來源校正。其中兩份掃描／封面資源（48 單元手寫筆記、考友社講義）無文字層，僅列連結，未萃取其內容。</p>';
+ let h='<h1 class="serif">資源地圖／查證中心</h1><p class="muted">資源分門別類、交叉比較正確性：多源一致才採用為定論；說法有別並列標示；單一筆記、查不到依據者標示限制或刪減。法規制度以現行官方免費來源校正。其中兩份掃描／封面資源（48 單元手寫筆記、考友社講義）無文字層，僅列連結，未萃取其內容。</p>';
  h+='<div class="chips">'+RESOURCE_CATS.map(c=>'<button class="chip '+(resCat===c?"on":"")+'" data-rescat="'+esc(c)+'">'+esc(c)+'</button>').join("")+'</div>';
  const list=RESOURCE_MAP.filter(r=>resCat==="全部"||r.cat===resCat);
  h+='<div class="grid2">'+list.map(r=>'<article class="card" style="margin:0"><span class="tag">'+esc(r.cat)+'</span><span class="tag hot">'+esc(r.trust)+'</span><h3 style="margin:8px 0"><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a></h3><p class="small muted">'+esc(r.author)+'｜'+esc(r.year)+'｜'+esc(r.type)+'</p><p><b>涵蓋：</b>'+esc(r.coverage)+'<br><b>用法：</b>'+esc(r.use)+'<br><b>限制：</b>'+esc(r.limit)+'</p></article>').join("")+'</div>';
@@ -919,16 +1428,46 @@ function searchHtml(){
  let units=UNITS.filter(u=>!highOnly||u.stars>=5);
  let scholars=SCHOLARS.slice();
  if(q){
-   units=units.filter(u=>(u.title+u.one+u.points.join("")+u.mnemonic+chOf(u).title).toLowerCase().includes(q));
-   scholars=scholars.filter(s=>(s.name+s.school+s.claim+s.keywords+s.work).toLowerCase().includes(q));
+   units=units.filter(u=>(u.id+u.title+u.one+u.points.join("")+u.subs.map(x=>x.join("")).join("")+u.confuse.join("")+u.mnemonic+u.trap+u.teacher+u.diagramTitle+u.nodes.map(n=>n.join("")).join("")+chOf(u).title).toLowerCase().includes(q));
+   scholars=scholars.filter(s=>(s.name+s.school+s.claim+s.keywords+s.work+s.trap+s.contrast).toLowerCase().includes(q));
  }
- let h='<h1 class="serif" style="margin-top:22px">'+(highOnly?"★ 高頻重點":"搜尋結果")+(query?'：「'+esc(query)+'」':"")+'</h1>';
+ let h='<h1 class="serif">'+(highOnly?"★ 高頻重點":"搜尋結果")+(query?'：「'+esc(query)+'」':"")+'</h1>';
+ const specials=[["米老鼠","pathology","🐭 官僚病象專區","米老鼠戲碼、官樣文章 Red Tape、病象對照表"],["官樣文章","pathology","🐭 官僚病象專區","六類型表與簡淺明確改法"],["red tape","pathology","🐭 官僚病象專區","Red Tape 典故與 Kaufman 正反論述"],["帕金森","pathology","🐭 官僚病象專區","帕金森、彼得、墨菲等病象比較"],["彼得","pathology","🐭 官僚病象專區","彼得原理與病象對照"],["康乃爾","notes","🗒️ 筆記法專區","康乃爾線索自測與麥肯錫金字塔"],["麥肯錫","notes","🗒️ 筆記法專區","金字塔原理、MECE、So What"],["書籤","book","📖 專書目錄・索引","導讀、目錄樹、索引、詞彙表"],["目錄","book","📖 專書目錄・索引","卷部章節目錄與參考書目"]];
+ const hits=q?specials.filter(x=>x[0].toLowerCase().includes(q)||q.includes(x[0].toLowerCase())):[];
+ const seenSpecial=new Set();
+ hits.forEach(x=>{if(seenSpecial.has(x[1]))return;seenSpecial.add(x[1]);h+='<div class="row"><button class="btn primary" data-go="'+x[1]+'">'+x[2]+'：'+x[3]+' →</button></div>';});
  h+='<h2 class="serif">單元（'+units.length+'）</h2>'+(units.length?'<div class="grid2">'+units.map(unitCard).join("")+'</div>':'<p class="muted">沒有符合的單元，換個關鍵字試試。</p>');
  h+='<h2 class="serif">學者（'+scholars.length+'）</h2>'+(scholars.length?'<div class="grid2">'+scholars.map(scholarCard).join("")+'</div>':'<p class="muted">沒有符合的學者。</p>');
  return h;
 }
+function progressHtml(){
+ const pct=Math.round(doneCount()/UNITS.length*100);
+ const answered=Object.keys(store.answers).length;
+ const correct=Object.values(store.answers).filter(a=>a.correct).length;
+ let h='<h1 class="serif">我的進度</h1><section class="card"><div class="prow2">'+ringSvg(pct,"#4f46e5",132,true)
+ +'<div style="flex:1;min-width:220px"><p style="margin:0"><b style="font-size:20px">已完成 '+doneCount()+' / '+UNITS.length+' 個單元</b></p><p class="muted">測驗已答 '+answered+' 題・答對 '+correct+' 題・待複習錯題 '+wrongList().length+' 題。進度只存在你自己的瀏覽器。</p>'
+ +'<div class="row"><button class="btn primary" data-go="home">繼續學習 →</button><button class="btn" data-go="wrong">錯題複習（'+wrongList().length+'）</button><button class="btn" data-go="flash">閃卡複習</button></div></div></div></section>';
+ h+='<h2 class="serif">各分類完成率（點分類進入）</h2>';
+ h+=LEARNING_PATHS.filter(p=>p.units.length).map(p=>{
+   const units=p.units.map(unitById).filter(Boolean);
+   const d=units.filter(u=>store.done[u.id]).length;
+   const pp=Math.round(d/units.length*100);const c=pathColor(p);
+   return '<button type="button" class="catrow" style="--c:'+c+'" data-path="'+p.id+'"><span class="ic" aria-hidden="true">'+esc(p.icon)+'</span><span class="mid"><b>'+esc(p.title)+'</b> <span class="muted small">'+d+' / '+units.length+'・'+pp+'%</span><span class="bar" style="display:block"><i style="width:'+pp+'%"></i></span></span><span aria-hidden="true" style="font-weight:900;color:'+c+'">→</span></button>';
+ }).join("");
+ const bmUnits=UNITS.filter(u=>store.bookmarks&&store.bookmarks[u.id]);
+ h+='<section class="card"><h2>我的書籤（'+bmUnits.length+'）</h2>'+(bmUnits.length?'<div class="chips">'+bmUnits.map(u=>'<button class="chip" data-unit="'+u.id+'">🔖 '+esc(u.title)+'</button>').join("")+'</div>':'<p class="muted">尚無書籤，去專書目錄或單元頁加入。</p>')+'</section>';
+ const doneUnits=UNITS.filter(u=>store.done[u.id]);
+ h+='<section class="card"><h2>已完成單元（'+doneUnits.length+'）</h2>'+(doneUnits.length?'<div class="chips">'+doneUnits.map(u=>'<button class="chip" data-unit="'+u.id+'">✓ '+esc(u.title)+'</button>').join("")+'</div>':'<p class="muted">還沒有完成的單元。從學習地圖挑一個分類開始，讀完點「標記完成」就會出現在這裡。</p>')+'</section>';
+ return h;
+}
 function render(){
  $("#nav").innerHTML=navHtml();
+ $("#bottomNav").innerHTML=bottomNavHtml();
+ $("#topTitle").textContent=viewTitle(view);
+ const bb=$("#backBtn");
+ const canBack=navStack.length>0||view.kind!=="home";
+ bb.disabled=!canBack;
+ bb.setAttribute("aria-disabled",String(!canBack));
  $("#highBtn").className="btn"+(highOnly?" on":"");
  let h="";
  if(view.kind==="home")h=homeHtml();
@@ -940,22 +1479,37 @@ function render(){
  else if(view.kind==="appendix")h=appendixHtml();
  else if(view.kind==="resources")h=resourcesHtml();
  else if(view.kind==="search")h=searchHtml();
+ else if(view.kind==="progress")h=progressHtml();
+ else if(view.kind==="notes")h=notesHtml();
+ else if(view.kind==="book")h=bookHtml();
+ else if(view.kind==="pathology")h=pathologyHtml();
+ h=crumbsHtml()+h;
  h+='<footer>行政學學習網站（公開分享版）・內容為原創整理，法規與考試資訊以考選部、全國法規資料庫等官方來源為準・進度與答題只存在你自己的瀏覽器，不上傳、不共用。</footer>';
  $("#app").innerHTML=h;
+ document.querySelectorAll("table").forEach(tb=>{
+   const heads=[...tb.querySelectorAll("thead th")].map(th=>th.textContent.trim());
+   tb.querySelectorAll("tbody tr").forEach(tr=>{
+     [...tr.children].forEach((td,i)=>{if(heads[i])td.setAttribute("data-th",heads[i]);});
+   });
+   if(heads.length)tb.classList.add("cmp");
+ });
 }
+
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-go],[data-unit],[data-path],[data-quiz],[data-done],[data-flip],[data-flashnav],[data-flashrand],[data-flashmode],[data-clearwrong],[data-keyword],[data-rescat],[data-guess],[data-match],[data-order],[data-acro],[data-newgame],[data-high]");
- if(!t)return;
+ const t=e.target.closest("[data-go],[data-unit],[data-path],[data-quiz],[data-done],[data-flip],[data-flashnav],[data-flashrand],[data-flashmode],[data-clearwrong],[data-keyword],[data-rescat],[data-guess],[data-match],[data-order],[data-acro],[data-newgame],[data-high],[data-cornell],[data-bookmark]");
+ if(!t||t.disabled)return;
  const d=t.dataset;
  if(d.go)go({kind:d.go});
  else if(d.unit)go({kind:"unit",id:d.unit});
  else if(d.path)go({kind:"path",id:Number(d.path)});
- else if(d.high){highOnly=true;go({kind:"search"});}
- else if(d.keyword){query=d.keyword;$("#q").value=query;highOnly=false;go({kind:"search"});}
- else if(d.rescat){resCat=d.rescat;render();}
+ else if(d.high){highOnly=true;go({kind:"search"},{force:view.kind==="search"});if(view.kind==="search")render();}
+ else if(d.keyword){query=d.keyword;$("#q").value=query;highOnly=false;go({kind:"search"},{force:true});}
+ else if(d.rescat){resCat=d.rescat;history.replaceState(null,"",routeFor(view));render();}
  else if(d.done){store.done[d.done]=!store.done[d.done];if(!store.done[d.done])delete store.done[d.done];save();render();}
  else if(d.quiz){const [uid,i,j]=d.quiz.split("|");const u=unitById(uid);const q=u.quiz[Number(i)];store.answers[uid+"-"+i]={chosen:Number(j),correct:Number(j)===q.ans};save();render();}
  else if(d.clearwrong){const [uid,i]=d.clearwrong.split("|");delete store.answers[uid+"-"+i];save();render();}
+ else if(d.bookmark){if(!store.bookmarks)store.bookmarks={};store.bookmarks[d.bookmark]=!store.bookmarks[d.bookmark];if(!store.bookmarks[d.bookmark])delete store.bookmarks[d.bookmark];save();render();}
+ else if(d.cornell){cornellCover=!cornellCover;render();}
  else if(d.flip){flashFlip=!flashFlip;render();}
  else if(d.flashnav){flashIdx+=Number(d.flashnav);flashFlip=false;render();}
  else if(d.flashrand){flashIdx=Math.floor(Math.random()*flashCards().length);flashFlip=false;render();}
@@ -974,10 +1528,42 @@ document.addEventListener("click",e=>{
    render();
  }
 });
+$("#backBtn").addEventListener("click",goBack);
+$("#homeBtn").addEventListener("click",()=>go({kind:"home"}));
+$("#searchBtn").addEventListener("click",()=>{
+ const row=$("#searchRow");const open=row.hidden;
+ row.hidden=!open;$("#searchBtn").setAttribute("aria-expanded",String(open));
+ if(open)$("#q").focus();
+});
 let searchTimer=null;
-$("#q").addEventListener("input",e=>{query=e.target.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>{if(query.trim())go({kind:"search"});else if(view.kind==="search")go({kind:"home"});},250);});
-$("#highBtn").addEventListener("click",()=>{highOnly=!highOnly;go({kind:highOnly?"search":"home"});});
-render();
+$("#q").addEventListener("input",e=>{
+ query=e.target.value;clearTimeout(searchTimer);
+ searchTimer=setTimeout(()=>{
+   if(query.trim()){
+     if(view.kind==="search"){history.replaceState(null,"",routeFor(view));render();}
+     else go({kind:"search"});
+   }else if(view.kind==="search"&&!highOnly){goBack();}
+ },250);
+});
+$("#highBtn").addEventListener("click",()=>{
+ highOnly=!highOnly;
+ if(highOnly){if(view.kind==="search"){history.replaceState(null,"",routeFor(view));render();}else go({kind:"search"});}
+ else if(view.kind==="search"&&!query.trim())goBack();
+ else if(view.kind==="search"){history.replaceState(null,"",routeFor(view));render();}
+ else render();
+});
+(function init(){
+ const parsed=parseHash();
+ if(parsed){
+   view=parsed.view;
+   if(parsed.query!=null){query=parsed.query;$("#q").value=query;$("#searchRow").hidden=false;}
+   if(parsed.highOnly!=null)highOnly=parsed.highOnly;
+   if(parsed.resCat)resCat=parsed.resCat;
+ }else{
+   history.replaceState(null,"","#/");
+ }
+ render();
+})();
 
 </script>
 </body>
