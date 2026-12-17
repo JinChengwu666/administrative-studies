@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="行政學圖解學習網站：11 類學習地圖、37 個圖解單元、學者圖鑑、典範比較、縮寫記憶牆、閃卡、錯題複習與資源查證中心。">
+<link rel="icon" href="data:,">
+<title>行政學學習網站</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f7f1;--surface:#fff;--surface2:#edf3e9;--surface3:#f7f3ea;--text:#243128;--dim:#5c6b62;--border:#d7e1d2;--accent:#3f5d4c;--on-accent:#fff;--clay:#b96f3e;--lake:#42707f;--plum:#6b5b8c;--good:#2e7d4f;--goodbg:#e3f2e7;--bad:#b23a3a;--badbg:#fbe7e7;--warnbg:#fdf3e2;--warn:#8c5a2a;--radius:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#161c17;--surface:#202922;--surface2:#28342a;--surface3:#2d2a22;--text:#e9f0e7;--dim:#aab9ac;--border:#3a473c;--accent:#93c19f;--on-accent:#14201a;--clay:#dda06f;--lake:#86b6c4;--plum:#b3a6d6;--good:#8fd3a8;--goodbg:#1f3a28;--bad:#f0a3a3;--badbg:#402626;--warnbg:#3a2f1e;--warn:#eac493}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.35}
+button,input,select{font:inherit}button{cursor:pointer;min-height:40px}
+a{color:var(--lake);overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topin{max-width:1080px;margin:auto;padding:10px 16px}
+.searchrow{display:flex;gap:8px}.searchrow input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);min-height:44px}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+nav.main{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+nav.main button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 14px;font-weight:600}
+nav.main button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.hero{padding:28px 0 8px}.hero h1{font-size:clamp(28px,6vw,44px);margin:0 0 8px}
+.hero p{color:var(--dim);max-width:760px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.stat b{font-size:26px;display:block;line-height:1.2}.stat span{color:var(--dim);font-size:13px}
+.bar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:20px}.muted{color:var(--dim)}.small{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.path{text-align:left;background:var(--surface);border:1px solid var(--border);border-top:6px solid var(--c,#3f5d4c);border-radius:var(--radius);padding:16px;color:var(--text);width:100%}
+.path b{font-size:18px;display:block}.path .num{font-size:12px;color:var(--dim);letter-spacing:.08em}
+.path p{color:var(--dim);font-size:14px;margin:6px 0}
+.unit{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;color:var(--text);width:100%}
+.unit b{font-size:17px}.unit p{color:var(--dim);font-size:14px;margin:6px 0}
+.tag{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:1px 10px;font-size:12px;margin:2px 4px 2px 0}
+.tag.hot{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.tag.good{background:var(--goodbg);color:var(--good);border-color:transparent}
+.stars{color:var(--clay);letter-spacing:2px;font-size:14px}
+.spectrum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.spectrum div{border-radius:12px;padding:12px;text-align:center;background:var(--surface2)}
+.spectrum b{display:block;font-size:18px}.spectrum span{font-size:13px;color:var(--dim)}
+.diagram{margin:12px 0}
+.nodes{display:grid;gap:8px}.nodes.c2{grid-template-columns:1fr 1fr}.nodes.c4{grid-template-columns:1fr 1fr}
+.node{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;position:relative}
+.node b{display:block}.node span{color:var(--dim);font-size:14px}
+.flow .node:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);color:var(--accent);font-weight:700;z-index:1}
+.flow{gap:18px}
+.spectrumbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.spectrumbar .node{text-align:center}
+ul.tight{margin:8px 0;padding-left:20px}ul.tight li{margin:5px 0}
+.callout{border-radius:12px;padding:14px;margin:12px 0;background:var(--surface3);border:1px solid var(--border)}
+.callout.warn{background:var(--warnbg)}.callout.good{background:var(--goodbg)}
+.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.compare .vs{align-self:center;font-weight:800;color:var(--clay)}
+.quiz{border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0;background:var(--surface)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:left;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:10px;padding:10px 14px;width:100%}
+.opt.right{background:var(--goodbg);border-color:var(--good);font-weight:700}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.exp{margin-top:10px;border-radius:10px;padding:10px 14px;background:var(--surface3)}
+.timeline{position:relative;margin-left:10px;padding-left:26px;border-left:3px solid var(--border);display:grid;gap:14px}
+.tnode{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+.tnode::before{content:"";position:absolute;left:-36px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tnode .yr{font-weight:800;color:var(--lake)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--border);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.tblwrap{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 14px}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.flash{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;width:100%;background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:28px;color:var(--text)}
+.flash .front{font-size:clamp(22px,5vw,32px);font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.row>*{flex:1;min-width:130px}
+.acro{font-size:24px;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.letter{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:6px 10px;text-align:center}
+.letter b{display:block;color:var(--accent)}
+.quote{font-size:17px;font-weight:700}
+footer{color:var(--dim);font-size:13px;margin-top:32px;border-top:1px solid var(--border);padding-top:16px}
+.back{margin:18px 0 4px}
+@media(max-width:640px){.nodes.c2,.nodes.c4{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.compare .vs{text-align:center}.spectrumbar{grid-auto-flow:row}table{font-size:13px}th,td{padding:7px 8px}nav.main button{padding:6px 11px;font-size:14px}.topin{padding:8px 12px}.card{padding:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<div class="searchrow">
+<label class="sr-only" for="q" style="position:absolute;left:-9999px">搜尋學者或概念</label>
+<input id="q" type="search" placeholder="搜尋學者／概念，如 Simon、治理、預算" autocomplete="off">
+<button class="btn" id="highBtn" type="button">★ 高頻</button>
+</div>
+<nav class="main" id="nav" aria-label="主要導覽"></nav>
+</div></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<script>
+const CHAPTERS = [
+  { id: 1, title: "行政學基本概念", sub: "先懂政府為什麼存在、理論怎麼演變", stars: 5, color: "#3f5d4c", mind: ["意涵範圍", "基礎學說", "行政國", "革新再造", "公共治理"], scholars: [["Wilson", "政治行政二分"], ["Weber", "官僚制"], ["Waldo", "新公共行政"], ["Osborne", "政府再造"], ["Denhardt", "新公共服務"]], hot: "基礎學說、新公共行政、黑堡宣言、新公共管理、民營化、治理轉型——申論與測驗雙高頻", essay: "破題定義→學說演變→批判前說→臺灣改革案例→價值平衡結論" },
+  { id: 2, title: "行政組織理論", sub: "組織怎麼設計、為什麼會生病、如何改變", stars: 4, color: "#4a7d8c", mind: ["組織結構", "我國組織", "組織文化", "非正式組織", "組織網絡", "組織發展"], scholars: [["Fayol", "管理原則"], ["Gulick", "POSDCORB"], ["Mayo", "人群關係"], ["Merton", "官僚病象"], ["Greiner", "組織生命週期"]], hot: "結構設計、文化、非正式組織、組織發展、病象；情境題常給機關案例判讀", essay: "破題概念→設計原則→病象診斷→臺灣機關案例→改善方案" },
+  { id: 3, title: "人事與財務", sub: "人怎麼進來、錢怎麼編審用查", stars: 5, color: "#8c6a3f", mind: ["公務人員制度", "預算財務"], scholars: [["功績制", "merit"], ["職位分類", "事的分類"], ["品位分類", "人的分類"], ["零基預算", "從零審查"], ["績效預算", "產出導向"]], hot: "考選任用考績保障退休、預算程序與制度比較；法規題與流程排序題常考", essay: "破題制度目的→流程圖論述→優缺點→臺灣現行制度→改革方向" },
+  { id: 4, title: "政策分析與決策理論", sub: "問題如何變政策、決策如何不理性", stars: 4, color: "#6b5b8c", mind: ["公共政策", "民意與決策"], scholars: [["Simon", "有限理性"], ["Lindblom", "漸進主義"], ["Easton", "政治系統"], ["Kingdon", "政策窗"], ["Sabatier", "倡議聯盟"]], hot: "政策循環、工具、執行評估、決策模型比較；給政策案例問屬於哪階段", essay: "破題政策問題→循環階段→利害關係人→評估指標→回饋修正" },
+  { id: 5, title: "行政環境", sub: "政府不是孤島：社會、地方、國際都在影響它", stars: 4, color: "#5d7a3a", mind: ["公共關係", "府際關係", "憲政社經系統", "跨部門治理", "行政文化", "國際社會"], scholars: [["Riggs", "生態/稜柱社會"], ["Rhodes", "政策網絡"], ["Salamon", "第三部門/工具"], ["Easton", "輸入輸出回饋"]], hot: "府際關係、非營利組織、公私協力、行政文化；跨域綜合題愛考", essay: "破題環境因素→互動關係→臺灣跨域案例→協力機制→課責設計" },
+  { id: 6, title: "行政運作與管理技術", sub: "領導人、激勵人、溝通、救火與拚績效", stars: 5, color: "#a85d3f", mind: ["領導", "激勵", "溝通", "危機", "衝突", "策略", "資訊知識", "績效", "機關管理"], scholars: [["Maslow", "需求層次"], ["Herzberg", "雙因子"], ["McGregor", "X/Y理論"], ["Kaplan", "平衡計分卡"], ["Bennis", "領導"]], hot: "領導、激勵、溝通、危機管理最高頻；學者—理論配對是基本分", essay: "破題管理問題→理論對照→情境判讀→臺灣機關做法→績效檢核" },
+  { id: 7, title: "行政倫理", sub: "權力越大，越要回答「憑什麼、對誰負責」", stars: 4, color: "#7a4a5d", mind: ["行政責任", "倫理理論規範", "行政中立"], scholars: [["Gilbert", "確保機制2×2"], ["Cooper", "行政倫理"], ["Frederickson", "社會公平"], ["Waldo", "民主行政"]], hot: "責任類型、倫理確保、行政中立法規；情境倫理困境題近年增多", essay: "破題價值衝突→責任類型→法規規範→情境抉擇→制度防弊" },
+  { id: 8, title: "跨章專題", sub: "數位、AI、開放政府——新題目從這裡出", stars: 4, color: "#3f6b6b", mind: ["數位/AI治理", "民營化/法人", "開放政府", "公民參與"], scholars: [["Hood", "新公共管理"], ["Salamon", "治理工具"], ["Denhardt", "公民參與"]], hot: "時事應用題：AI、資料治理、開放政府、公私協力；答題要兼顧效率與權利保障", essay: "破題新興議題→機會風險→治理原則→臺灣計畫案例→人為覆核與課責" },
+];
+
+const Q = (q, opts, ans, exp) => ({ q, opts, ans, exp });
+
+const UNITS = [
+  { id: "1-1", ch: 1, title: "公共行政的意涵與範圍", stars: 4, one: "政府為公共利益，依法運用資源解決公共問題的活動與學科。",
+    diagram: "tree", diagramTitle: "公共行政三途徑樹狀圖", nodes: [["管理途徑", "效率、組織、績效"], ["政治途徑", "代表性、回應、課責"], ["法律途徑", "依法行政、權利保障"], ["公共性", "與企業管理最大差異"]],
+    points: ["公私差異：目標公共利益 vs 利潤；權力來源法律授權；課責對象多元", "Sayre：公私管理「在所有不重要的面向上大多相同」——重要處在價值與課責", "市場失靈（公共財、外部性、獨占）是政府介入理由；政府失靈則提醒介入也會失敗", "研究範圍：組織、人事、財務、政策、環境、運作、倫理（即七大章）"],
+    subs: [["公共利益", "不是個人利益加總，而是經民主程序形成的共享價值；申論常問實現途徑"], ["市場失靈 vs 政府失靈", "前者是介入理由，後者是改革理由；兩者一起考才完整"], ["行政學研究方法", "歷史、法律、科學管理、行為科學、系統、比較、個案途徑"]],
+    confuse: ["公共行政", "企業管理", "前者重公平/課責/依法，後者重效率/利潤/顧客"],
+    mnemonic: "「公法政管」：公共性＋法律＋政治＋管理，三途徑看行政", trap: "把「效率」當公共行政唯一價值——選項若忽略公平與課責，多半是陷阱。",
+    teacher: "臺大強調公私組織差異與三典範；老師愛用「政府不是大企業」破題。",
+    quiz: [Q("下列何者最能凸顯公共行政與企業管理的差異？", ["都重視效率", "公共行政須依法並對多元對象課責", "都使用預算", "都有層級組織"], 1, "差異在公共性：法律授權、公平、民主課責。"),
+           Q("政府介入處理空氣污染，主要理由是？", ["政府失靈", "負外部性造成市場失靈", "行政國", "民營化"], 1, "污染成本外部化，市場無法自行解決。")] },
+  { id: "1-2", ch: 1, title: "基礎學說（理論史全貌）", stars: 5, one: "一百年理論史，就是價值在效率、公平、績效、公民之間擺盪。",
+    diagram: "timeline", diagramTitle: "理論演變時間軸", nodes: [["1887 Wilson", "政治行政二分"], ["1900s 傳統", "Taylor/Fayol/Weber 效率"], ["1930s 修正", "Mayo 人群關係"], ["1950s 整合", "Simon/系統/權變"], ["1968 新公共行政", "公平正義"], ["1980s 新公共管理", "績效市場"], ["2000s 新公共服務/治理", "公民公共利益"]],
+    points: ["傳統：科學管理、行政原則、官僚制——找「最佳方法」", "修正：霍桑實驗證明社會心理因素影響生產力", "整合：系統（輸入→轉換→輸出→回饋）、生態（Riggs）、權變（無最佳、視情境）", "當代：新公共行政→黑堡→新公共管理→新公共服務→治理，每步都是對前一步的反省"],
+    subs: [["黑堡宣言", "1980年代維吉尼亞理工學者為官僚與公共行政正當性辯護：行政人員是憲政秩序的參與者"], ["後新公共管理", "修正市場化造成的碎裂化：重新整合、協調、整體政府"], ["典範發展", "政治行政二分→行政原則→公共行政即政治學→即管理學→公共行政即公共行政"]],
+    confuse: ["新公共行政", "新公共管理", "前者1968重公平，後者1980s重績效市場；年代與價值都相反"],
+    mnemonic: "「傳修整，新黑新新治」：傳統→修正→整合→新公共行政→黑堡→新公共管理→新公共服務→治理", trap: "學者配對錯置最常見：Simon≠漸進（Lindblom）、Waldo≠新公共管理。",
+    teacher: "臺大上學期主軸就是學派發展；成大強調把理論放回臺灣脈絡檢驗。",
+    quiz: [Q("主張行政應追求社會公平、反省價值中立的是？", ["科學管理", "新公共行政", "新公共管理", "行政原則學派"], 1, "1968 Minnowbrook 會議，Waldo、Frederickson 為代表。"),
+           Q("「沒有放諸四海皆準的最佳組織方式」是哪種觀點？", ["權變理論", "官僚制", "科學管理", "政治行政二分"], 0, "權變：效果視環境與情境而定。")] },
+  { id: "1-3", ch: 1, title: "行政國", stars: 4, one: "現代國家行政部門膨脹，行政權成為治理核心的現象。",
+    diagram: "hierarchy", diagramTitle: "行政國成因階層圖", nodes: [["社會問題複雜化", "福利、管制、風險"], ["立法授權概括化", "國會訂框架、行政補細節"], ["專業知識需求", "官僚掌握資訊與技術"], ["結果", "行政裁量擴大→課責問題"]],
+    points: ["成因：工業化、都市化、福利國家、危機應變需求", "表現：機關與人員擴張、委任立法、行政裁量、準司法功能", "爭議：民主正當性（未經選舉者做決定）、官僚自主性", "對策：國會監督、司法審查、透明、公民參與、績效課責"],
+    subs: [["委任立法", "立法機關授權行政訂定法規命令；須有法律授權依據"], ["行政裁量", "法律給予選擇空間；須受目的、比例、平等原則拘束"]],
+    confuse: ["行政國", "警察國家", "前者指行政功能擴張的現代治理現象，非威權統治"],
+    mnemonic: "「複授專裁」：複雜問題＋概括授權＋專業＋裁量＝行政國", trap: "行政國不是貶義詞；題目常問成因與民主課責的平衡。",
+    teacher: "臺大從行政國起源談起，連結市場/政府失靈。",
+    quiz: [Q("下列何者不是行政國形成的原因？", ["福利需求增加", "立法授權概括化", "行政事務專業化", "國會事必躬親訂細節"], 3, "國會訂框架、行政補細節才造成行政擴權。"),
+           Q("行政國最核心的民主疑慮是？", ["效率太高", "未經選舉的官僚掌握重大決策", "機關太少", "預算太小"], 1, "正當性與課責問題。")] },
+  { id: "1-4", ch: 1, title: "行政革新與政府再造", stars: 5, one: "用企業精神改造政府：領航而非操槳，但別忘了公共價值。",
+    diagram: "compare", diagramTitle: "傳統政府 vs 企業型政府", nodes: [["操槳者", "親自提供服務"], ["領航者", "訂方向、用市場與協力"], ["規則導向", "程序正確優先"], ["任務/結果導向", "績效與顧客優先"]],
+    points: ["Osborne & Gaebler《政府再造》：催化、社區擁有的、競爭、任務導向等原則", "Hood 歸納新公共管理：專業管理、績效標準、產出控制、單位分化、競爭、私部門方法、紀律節約", "工具：民營化、委外、績效管理、顧客導向、授權分權", "批判：公共利益被顧客化、課責模糊、公平受損、碎裂化"],
+    subs: [["民營化類型", "出售股權、委外經營、BOT、解除管制；不等於政府完全退出"], ["臺灣組改", "2012年起行政院組織改造分段啟動，精簡部會（官方資料見資源頁）"], ["行政法人", "公法法人執行公共任務，兼顧彈性與監督（行政法人法2011年通過）"]],
+    confuse: ["政府再造", "組織精簡", "再造是功能與文化轉型，不只是裁員減機關"],
+    mnemonic: "「領競績客權」：領航、競爭、績效、顧客、授權", trap: "把民營化等同「政府不管了」——政府仍負監督與最終責任。",
+    teacher: "成大連結智慧政府與公私協力，提醒再造不能只學企業。",
+    quiz: [Q("「領航而非操槳」出自哪種思潮？", ["新公共行政", "政府再造/新公共管理", "黑堡宣言", "官僚制"], 1, "Osborne & Gaebler 的代表主張。"),
+           Q("下列何者是新公共管理常見批判？", ["太重視公平", "顧客化損害公民權與公平", "完全不用績效", "拒絕競爭"], 1, "公民被降格為顧客是經典批判。")] },
+  { id: "1-5", ch: 1, title: "公共治理", stars: 5, one: "政府不再單打獨鬥：與市場、社會網絡共同解決公共問題。",
+    diagram: "cycle", diagramTitle: "治理循環圖", nodes: [["辨識問題", "跨界 wicked problems"], ["網絡協力", "政府/企業/非營利/公民"], ["共同決策", "協商與共識"], ["執行與課責", "透明、評估、回饋"]],
+    points: ["治理 vs 統治：由上而下命令→多中心、網絡、協商", "Rhodes 政策網絡、Salamon 治理工具與第三方政府", "善治要素：法治、透明、課責、參與、回應、效能、公平", "風險：課責模糊、強者主導網絡、決策緩慢"],
+    subs: [["協力治理", "利害關係人共同決策的制度化安排"], ["整體政府", "跨部會整合，修正新公共管理的碎裂化"], ["元治理", "政府對治理網絡本身的治理：訂規則、促協調"]],
+    confuse: ["治理", "管理", "治理處理多中心權力關係，管理處理組織內部運作"],
+    mnemonic: "「多網協課」：多中心、網絡、協商、課責", trap: "治理不是政府消失，而是角色從提供者轉為促成者與守門人。",
+    teacher: "臺大、成大都把跨域治理列為下學期/進階重點。",
+    quiz: [Q("治理模式下政府的主要角色是？", ["唯一提供者", "促成協調與訂定規則", "完全退出", "只負責收稅"], 1, "元治理與網絡管理。"),
+           Q("下列何者屬善治要素？", ["黑箱決策", "透明與課責", "排除公民", "只重速度"], 1, "法治、透明、參與、課責。")] },
+];
+
+UNITS.push(
+  { id: "2-1", ch: 2, title: "組織結構與設計", stars: 5, one: "分工、層級、控制幅度、集權分權——組織的骨架設計。",
+    diagram: "hierarchy", diagramTitle: "組織設計四要素", nodes: [["分工", "專業化程度"], ["部門化", "功能/地區/顧客/產品"], ["層級與控制幅度", "扁平 vs 高聳"], ["集權↔分權", "決策權放多低"]],
+    points: ["控制幅度大→層級少、扁平；幅度小→層級多、控制嚴", "直線單位做業務、幕僚單位提供專業支援；幕僚無指揮權是常考點", "首長制決策快、責任明；委員制集思廣益、適合準司法/獨立機關", "授權：授權力不授責任，主管仍負最終責任"],
+    subs: [["組織病象", "本位主義、層級僵化、目標錯置、帕金森定律、彼得原理"], ["官僚制批判", "Merton 目標錯置、繁文縟節；Weber 本人視為理想型而非完美"], ["矩陣組織", "功能×專案雙重指揮，彈性但權責易衝突"]],
+    confuse: ["分權", "授權", "分權是制度性權力下放，授權是主管個案交付"],
+    mnemonic: "「分部層集」：分工、部門化、層級、集分權", trap: "幕僚單位「有建議權無指揮權」；委員制不等於效率高。",
+    teacher: "老師愛用機關組織圖出情境題，先數層級再看控制幅度。",
+    quiz: [Q("控制幅度擴大，通常造成？", ["層級增加", "組織扁平化", "集權加強", "分工消失"], 1, "一人管更多人，層級變少。"),
+           Q("幕僚單位的權力特性是？", ["指揮直線單位", "提供專業建議", "核定預算", "任免首長"], 1, "幕僚無指揮權。")] },
+  { id: "2-2", ch: 2, title: "我國行政組織", stars: 4, one: "中央五院、行政院部會、地方自治——臺灣組織地圖。",
+    diagram: "tree", diagramTitle: "我國政府組織樹", nodes: [["中央", "五院；行政院為最高行政機關"], ["行政院所屬", "部、會、獨立機關、行院總處"], ["地方", "直轄市、縣市、鄉鎮市"], ["特殊型態", "行政法人、公營事業、財團法人"]],
+    points: ["中央行政機關組織基準法：機關層級、名稱、設立原則", "2012年起組改分段啟動，部會精簡整併（見資源頁官方資料）", "地方制度法1999年公布施行，統合地方自治制度", "獨立機關：合議制、任期保障、依法獨立行使職權（如中選會、公平會）"],
+    subs: [["中央與地方權限", "憲法均權原則；自治事項 vs 委辦事項"], ["政府捐助財團法人", "受政府捐助設立，須受監督與資訊公開"], ["地方行政組織", "地方行政機關組織準則規範員額與組織"]],
+    confuse: ["行政法人", "財團法人", "前者公法法人執行公共任務，後者私法財團"],
+    mnemonic: "「五院部會地方法人」先畫樹再背細節", trap: "獨立機關不是「不受任何監督」，而是依法獨立、仍受國會與司法監督。",
+    teacher: "成大強調臺灣地方政府與政治；法規名稱要寫全名。",
+    quiz: [Q("規範中央行政機關組織設計基本原則的法律是？", ["地方制度法", "中央行政機關組織基準法", "公務人員任用法", "預算法"], 1, "組織基準法。"),
+           Q("地方制度法公布施行於？", ["1987年", "1999年", "2012年", "2020年"], 1, "1999年1月25日公布施行。")] },
+  { id: "2-3", ch: 2, title: "組織文化與氣候", stars: 4, one: "組織的「個性」：共享價值、規範與做事方式。",
+    diagram: "cards", diagramTitle: "文化三層次卡", nodes: [["器物層", "辦公空間、制服、儀式"], ["價值層", "宣稱的使命與規範"], ["基本假定", "不說出口的深層信念"], ["氣候", "成員對環境的知覺"]],
+    points: ["Schein 三層次：器物→價值→基本假定，越深越難改", "強文化：凝聚力高，但可能抗拒變革、排斥異見", "行政文化特徵：依法、層級、保守避險、關係取向（依脈絡）", "文化塑造：領導示範、甄選社會化、獎懲故事儀式"],
+    subs: [["組織氣候", "成員主觀知覺，較文化表層、易測量"], ["次文化", "單位間文化差異，整合不良成衝突來源"]],
+    confuse: ["組織文化", "組織氣候", "文化是深層共享假定，氣候是成員知覺氛圍"],
+    mnemonic: "「器價假」由表及裡", trap: "把文化等同口號標語——基本假定才是核心。",
+    teacher: "老師常問：組改為什麼失敗？答案常是文化沒跟上結構。",
+    quiz: [Q("Schein 認為組織文化最深層是？", ["器物", "宣稱價值", "基本假定", "規章"], 2, "不自覺的深層信念。"),
+           Q("強文化的可能負面效果是？", ["凝聚力低", "抗拒變革", "溝通消失", "無規範"], 1, "同質性高、排斥改變。")] },
+  { id: "2-4", ch: 2, title: "非正式組織", stars: 4, one: "組織圖上看不到的人際網絡，卻真實影響行為。",
+    diagram: "compare", diagramTitle: "正式 vs 非正式組織", nodes: [["正式組織", "依法設立、權責明定"], ["非正式組織", "自發形成、情感連結"], ["正式溝通", "公文層級傳遞"], ["葡萄藤", "快速但易失真"]],
+    points: ["霍桑實驗發現非正式團體規範影響產量", "功能：滿足社會需求、溝通補充、社會控制、保護成員", "負面：抗拒變革、派系、謠言、目標衝突", "管理：承認存在、引導目標一致、善用意見領袖"],
+    subs: [["社會計量", "測量團體人際關係與非正式領袖的方法"]],
+    confuse: ["非正式組織", "非法組織", "非正式是自發人際網絡，不等於違法"],
+    mnemonic: "「情網規」：情感、網絡、團體規範", trap: "主張「消滅非正式組織」必錯——只能引導不能消滅。",
+    teacher: "Mayo 霍桑是必考連結點。",
+    quiz: [Q("非正式組織形成基礎是？", ["法律授權", "人際情感與共同興趣", "預算編列", "首長命令"], 1, "自發形成。"),
+           Q("對非正式組織最適當的管理態度是？", ["全面禁止", "引導其目標與組織一致", "視而不見", "解散團體"], 1, "承認並引導。")] },
+  { id: "2-5", ch: 2, title: "組織網絡", stars: 3, one: "組織之間靠資源交換與信任連結成網。",
+    diagram: "cards", diagramTitle: "網絡型態卡", nodes: [["政策網絡", "政府與利害團體"], ["府際網絡", "中央地方協力"], ["公私網絡", "委外與協力"], ["虛擬組織", "資訊科技串連"]],
+    points: ["資源依賴理論：組織為取得資源而與外連結", "網絡治理挑戰：協調成本、課責歸屬、信任建立", "網絡中心性高者掌握資訊與影響力", "未來組織趨勢：扁平、彈性、網絡化、虛擬化"],
+    subs: [["組織間關係", "競爭、合作、共生、聯盟等型態"]],
+    confuse: ["組織網絡", "組織結構", "前者談組織間關係，後者談組織內設計"],
+    mnemonic: "「資信協課」：資源、信任、協調、課責", trap: "網絡化不等於無領導，仍需網絡管理者。",
+    teacher: "與治理章跨考：網絡是治理的組織型態。",
+    quiz: [Q("組織形成網絡的主要動機之一是？", ["取得所需資源", "逃避法律", "增加層級", "減少溝通"], 0, "資源依賴。"),
+           Q("網絡治理最常見的困難是？", ["課責歸屬不清", "成員太少", "無需協調", "資訊太多"], 0, "多中心導致課責模糊。")] },
+  { id: "2-6", ch: 2, title: "組織發展與變革", stars: 4, one: "用行為科學方法，讓組織學會改變自己。",
+    diagram: "flow", diagramTitle: "Lewin 變革三階段", nodes: [["解凍", "打破現狀、製造急迫感"], ["變革", "導入新行為與制度"], ["再凍結", "制度化新常態"], ["回饋", "評估與調整"]],
+    points: ["組織發展（OD）：計畫性、系統性、重視參與的變革", "Greiner 組織生命週期：成長伴隨危機（領導、自主、控制、繁文縟節等）", "學習型組織（Senge）：自我超越、心智模式、共同願景、團隊學習、系統思考", "抗拒變革原因：利益受損、不確定、習慣、認知差異"],
+    subs: [["組織學習", "單圈學習修正行動，雙圈學習檢討前提假定"], ["組織再造", "根本重新設計流程，非漸進改善"], ["變革管理", "溝通、參與、支持、協商降低抗拒"]],
+    confuse: ["組織發展", "組織成長", "OD 是計畫性介入，成長是規模擴大"],
+    mnemonic: "「解變凍」Lewin 三步；「自心共團系」Senge 五修練", trap: "Greiner 危機順序常被打亂出題，先記領導危機最早。",
+    teacher: "學習型組織與知識管理跨章連考。",
+    quiz: [Q("Lewin 變革模式第一階段是？", ["再凍結", "解凍", "評估", "擴散"], 1, "先解凍現狀。"),
+           Q("雙圈學習的特色是？", ["只修正行動", "檢討背後假定與價值", "重複練習", "模仿他人"], 1, "Argyris 雙圈學習。")] },
+  { id: "3-1", ch: 3, title: "公務人員制度", stars: 5, one: "考選→任用→俸給→考績→保障懲戒→退休，一條文官生命線。",
+    diagram: "flow", diagramTitle: "文官制度流程圖", nodes: [["考選", "公開競爭、功績制"], ["任用", "資格、職系、銓敘"], ["俸給考績", "俸級、獎懲、升遷"], ["保障懲戒", "救濟與紀律"], ["退休撫卹", "退撫制度"]],
+    points: ["功績制 vs 分贓制：考試用人 vs 政黨酬庸，文官改革主軸", "職位分類（重事）vs 品位分類（重人）；我國以職位分類為主、兼具品位精神", "考績：平時考核＋年終考績，影響俸級、獎金、升遷、免職", "保障：申訴、再申訴、復審救濟；懲戒與懲處不同機關程序"],
+    subs: [["訓練發展", "初任訓練、在職訓練、領導發展"], ["服務義務", "公務員服務法：忠誠、服從、保密、廉潔"], ["公務員協會", "結社與協商權，受法律限制"], ["策略性人力資源", "人力規劃連結組織策略與績效"]],
+    confuse: ["懲戒", "懲處", "懲戒由懲戒法院，懲處由服務機關依考績法"],
+    mnemonic: "「考任俸績保退」六站記流程", trap: "職位/品位分類對調；政務官不適用常任文官保障。",
+    teacher: "人事法規題要查現行條文，勿背過時數字；以全國法規資料庫為準。",
+    quiz: [Q("功績制的核心是？", ["政黨酬庸", "公開競爭考試用人", "世襲任用", "首長任意任命"], 1, "merit system。"),
+           Q("職位分類的分類基礎是？", ["人的學歷年資", "職務的工作內容與責任", "政黨傾向", "出生地"], 1, "重事不重人。")] },
+  { id: "3-2", ch: 3, title: "政府預算與財務行政", stars: 5, one: "預算是政策的數字版：編製→審議→執行→決算→審計。",
+    diagram: "flow", diagramTitle: "預算循環流程圖", nodes: [["編製", "行政院彙編總預算"], ["審議", "立法院審查通過"], ["執行", "分配、支用、管控"], ["決算審計", "審計部審核、立院審議"]],
+    points: ["預算制度演進：傳統（控制）→績效（產出）→設計計畫 PPBS（目標）→零基（從零審查）", "參與式預算：公民參與決定部分公共支出", "中程計畫預算：跨年度財政規劃，避免短視", "財政分權：統籌分配稅款、補助款調節地方財政差距"],
+    subs: [["收入面", "租稅與非稅收入、公共債務管理"], ["政府採購", "公開透明、公平競爭、防弊與效能"], ["會計決算", "政府會計、決算報告與審計課責"], ["財務課責", "預算透明、績效資訊公開"]],
+    confuse: ["績效預算", "零基預算", "前者重產出衡量，後者重從零 justification"],
+    mnemonic: "「編審執決審」預算五步；「傳績設零」制度演進", trap: "預算審議權在立法院，編製權在行政院，不可對調。",
+    teacher: "成大公共財政、臺大財政管理都強調績效與透明。",
+    quiz: [Q("零基預算的特色是？", ["沿用上年基數", "每項支出從零證明必要性", "只看產出", "公民投票決定"], 1, "zero-base budgeting。"),
+           Q("中央政府總預算的審議機關是？", ["行政院", "立法院", "審計部", "主計總處"], 1, "立法院審議通過。")] },
+  { id: "4-1", ch: 4, title: "公共政策", stars: 5, one: "問題形成→規劃→合法化→執行→評估→回饋的政策循環。",
+    diagram: "cycle", diagramTitle: "政策循環圖", nodes: [["問題形成", "議程設定"], ["政策規劃", "方案與工具"], ["合法化", "立法/行政決定"], ["執行", "機關與標的團體"], ["評估回饋", "成效與修正"]],
+    points: ["政策工具：管制、經濟誘因、資訊宣導、直接提供、委外協力", "執行模式：由上而下、由下而上、混合；基層官僚裁量影響成效", "評估：形成性（過程）vs 總結性（結果）；效率、效能、公平、回應性標準", "政策行銷：把政策「賣」給標的團體，提高遵從與參與"],
+    subs: [["政策類型", "分配、管制、重分配、構成性政策（Lowi）"], ["議程設定", "Kingdon 政策窗：問題、政策、政治三流匯合"], ["政策網絡", "倡議聯盟、鐵三角、議題網絡"]],
+    confuse: ["政策產出", "政策結果", "產出是做了什麼，結果是改變了什麼"],
+    mnemonic: "「問規合法執評」政策六步", trap: "評估標準只寫效率會被扣分，要加公平與回應性。",
+    teacher: "臺大公共政策分析重成本效益與方案評估。",
+    quiz: [Q("Kingdon「政策窗」指？", ["預算通過", "問題、政策、政治三流匯合的機會", "選舉期間", "媒體報導"], 1, "三流匯合開啟政策窗。"),
+           Q("形成性評估主要關注？", ["最終成效", "執行過程改進", "歷史比較", "國際排名"], 1, "過程評估。")] },
+  { id: "4-2", ch: 4, title: "民意與決策理論", stars: 5, one: "決策者不是全知全能：有限理性下找「夠好」的方案。",
+    diagram: "compare", diagramTitle: "決策模型對照", nodes: [["理性模型", "全知、最佳化"], ["有限理性 Simon", "滿意即可"], ["漸進主義 Lindblom", "小步調整"], ["垃圾桶模型", "問題方案偶然相遇"]],
+    points: ["Simon 有限理性：資訊、時間、認知有限，追求滿意解", "Lindblom 漸進：與現況小幅差異、邊際調整、政治可行", "垃圾桶模型：組織化無政府，問題/方案/參與者/機會流動相遇", "民意測量：抽樣誤差、問卷設計、沉默螺旋；民意≠政策自動答案"],
+    subs: [["公民參與", "諮詢、參與、協作、授權的程度光譜"], ["審議民主", "理性討論形成偏好，非只加總偏好"], ["團體盲思", "凝聚力過高壓抑異見，決策品質下降"]],
+    confuse: ["有限理性", "非理性", "有限理性仍追求理性，只是受限於認知與資訊"],
+    mnemonic: "「理滿漸垃」四模型；Simon 滿意、Lindblom 漸進", trap: "學者配對：漸進≠Simon，垃圾桶≠Easton。",
+    teacher: "民意調查是臺大領域專長；老師強調測量效度。",
+    quiz: [Q("「滿意即可」是哪位學者的決策觀？", ["Lindblom", "Simon", "Weber", "Taylor"], 1, "Simon 有限理性。"),
+           Q("漸進決策的特色是？", ["全面重新設計", "與現行政策小幅差異", "隨機決定", "專家獨斷"], 1, "muddling through。")] },
+);
+
+UNITS.push(
+  { id: "5-1", ch: 5, title: "公共關係", stars: 3, one: "政府與公眾的雙向溝通，建立信任而非只是宣傳。",
+    diagram: "cycle", diagramTitle: "公共關係循環", nodes: [["研究傾聽", "民意與輿情"], ["規劃訊息", "對象與管道"], ["溝通執行", "新聞、社群、活動"], ["評估回饋", "信任與理解變化"]],
+    points: ["公關模式：新聞代理、公共資訊、雙向不對稱、雙向對稱（Grunig）", "政府公關目的：政策說明、危機溝通、信任建立", "政策行銷與公關連結：分眾、訊息設計、管道選擇", "倫理界線：資訊公開 vs 操弄民意"],
+    subs: [["危機溝通", "快速、誠實、一致、同理"]],
+    confuse: ["公共關係", "宣傳", "公關重雙向溝通與關係，宣傳重單向說服"],
+    mnemonic: "「聽規溝評」公關四步", trap: "雙向對稱才是理想模式，單向宣傳不是。",
+    teacher: "與危機管理、政策行銷跨章出題。",
+    quiz: [Q("Grunig 理想的公關模式是？", ["新聞代理", "雙向對稱", "單向宣傳", "公共資訊"], 1, "雙向對稱溝通。"),
+           Q("政府公關的核心資產是？", ["廣告預算", "公眾信任", "媒體版面", "口號"], 1, "信任。")] },
+  { id: "5-2", ch: 5, title: "府際關係", stars: 4, one: "中央與地方、地方與地方之間，權錢事如何分配協調。",
+    diagram: "compare", diagramTitle: "府際關係型態", nodes: [["垂直關係", "中央↔地方監督補助"], ["水平關係", "地方間跨域合作"], ["自治事項", "地方自主辦理"], ["委辦事項", "受上級委辦執行"]],
+    points: ["權限劃分：憲法均權、地方制度法自治/委辦事項", "財政關係：統籌分配、一般/計畫型補助、財政努力誘因", "跨域治理：河川、交通、空污等跨轄區問題需合作機制", "爭議解決：協商、行政院協調、司法途徑"],
+    subs: [["地方自治演進", "1950地方自治實施→1994法制化→1999地方制度法"], ["跨域合作工具", "行政契約、共同上級協調、區域治理平台"]],
+    confuse: ["自治事項", "委辦事項", "自治由地方立法負責，委辦受委辦機關指揮監督"],
+    mnemonic: "「權錢事協」府際四面向", trap: "地方自治不等於地方獨立，仍受法律監督。",
+    teacher: "成大臺灣地方政府與政治為代表課程。",
+    quiz: [Q("委辦事項的特性是？", ["地方完全自主", "受上級委辦並受其指揮監督", "由法院辦理", "不需法源"], 1, "委辦受監督。"),
+           Q("跨縣市河川整治最需要？", ["各自為政", "跨域治理機制", "取消地方自治", "民營化"], 1, "跨域問題跨域解。")] },
+  { id: "5-3", ch: 5, title: "憲法、政治、法律、社會、經濟系統", stars: 4, one: "行政在五大系統交界運作，受其塑造也反過來影響它們。",
+    diagram: "cards", diagramTitle: "五大環境系統卡", nodes: [["憲法系統", "權力分立、基本權"], ["政治系統", "政黨、選舉、民意"], ["法律系統", "依法行政、司法審查"], ["社會經濟", "利益團體、市場、人口"]],
+    points: ["Easton 政治系統：輸入（要求支持）→轉換→輸出（政策）→回饋", "政治行政關係：二分是理想型，現實是互動與灰色地帶", "公共利益在多元競爭與制度程序中形成", "Riggs 生態觀：行政制度受社會文化環境塑造"],
+    subs: [["稜柱社會", "Riggs 過渡社會：形式主義、異質性、重疊性"], ["比較行政", "比較各國行政制度與文化脈絡"]],
+    confuse: ["政治行政二分", "政治行政分離現實", "二分是分析概念，現實中行政參與政策形成"],
+    mnemonic: "「憲政法社經」五系統；Easton「輸轉出饋」", trap: "Riggs 稜柱社會特徵：法令與實際悖離（形式主義）常考。",
+    teacher: "臺大民主政治與公共行政的衝突調和是經典講題。",
+    quiz: [Q("Easton 系統論中政策屬於？", ["輸入", "輸出", "回饋", "環境"], 1, "政策是系統輸出。"),
+           Q("稜柱社會「法令與實際悖離」稱為？", ["異質性", "形式主義", "重疊性", "功績制"], 1, "formalism。")] },
+  { id: "5-4", ch: 5, title: "跨部門治理（含第三部門）", stars: 5, one: "政府、企業、非營利三部門協力，補彼此的失靈。",
+    diagram: "quadrant", diagramTitle: "三部門協力圖", nodes: [["政府", "權威、課責、普遍服務"], ["市場", "效率、創新、競爭"], ["第三部門", "使命、信任、彈性"], ["公民社群", "參與、監督、共創"]],
+    points: ["非營利組織功能：倡議、服務、社群凝聚；限制：資源依賴、課責", "公私協力 PPP：風險分擔、績效付費、政府保留最終責任", "社會企業：社會使命＋市場營運的混合型態", "志願失靈：慈善不足、特殊主義、家長主義、業餘主義（Salamon）"],
+    subs: [["協力治理", "制度化共同決策與執行"], ["政府購買服務", "委外、補助、契約管理與品質監督"]],
+    confuse: ["非營利組織", "非政府組織", "非營利強調不分配盈餘，NGO 強調非政府性，範圍重疊"],
+    mnemonic: "「政市三民」四方協力", trap: "委外後政府責任不消失，監督課責仍在。",
+    teacher: "非營利組織管理是臺大公行組必修方向。",
+    quiz: [Q("Salamon「志願失靈」不包括？", ["慈善不足", "家長主義", "市場獨占", "業餘主義"], 2, "市場獨占是市場失靈。"),
+           Q("公私協力中政府最重要的保留責任是？", ["親自施工", "監督與公共利益保障", "完全放手", "只出錢"], 1, "最終課責在政府。")] },
+  { id: "5-5", ch: 5, title: "行政文化", stars: 3, one: "一個社會對政府與官員的期待，塑造行政行為。",
+    diagram: "spectrum", diagramTitle: "行政文化光譜", nodes: [["權威服從", "層級、關係取向"], ["規則取向", "依法、程序"], ["績效取向", "結果、顧客"], ["參與取向", "公民、協商"]],
+    points: ["行政文化：官員與民眾對行政角色的價值態度", "影響：裁量行使、廉潔程度、改革接受度、民眾信任", "比較行政：不同文化脈絡下制度移植效果不同", "文化變遷：教育、民主化、資訊透明逐步改變期待"],
+    subs: [["官僚文化", "保守、避險、形式主義的組織傾向"]],
+    confuse: ["行政文化", "組織文化", "前者是社會層次，後者是單一組織層次"],
+    mnemonic: "「權規績參」文化光譜", trap: "不可用刻板印象概括全體公務員，答題要談制度誘因。",
+    teacher: "Riggs 生態行政是文化分析的理論根源。",
+    quiz: [Q("行政文化主要影響？", ["天氣", "官員行為與民眾期待", "地理位置", "人口數"], 1, "價值態度塑造行為。"),
+           Q("制度移植失敗常因忽略？", ["文化脈絡", "文件格式", "辦公室大小", "制服顏色"], 0, "生態適配問題。")] },
+  { id: "5-6", ch: 5, title: "國際社會與全球治理", stars: 3, one: "跨國問題需要跨國治理，國際規範回頭影響國內行政。",
+    diagram: "cards", diagramTitle: "全球治理卡", nodes: [["國際組織", "聯合國、OECD、WTO"], ["全球議題", "氣候、疫情、資安"], ["規範擴散", "廉政、開放政府標準"], ["國內調適", "法規與制度接軌"]],
+    points: ["全球治理：多層次、多行為者處理跨國公共問題", "OECD 公共治理指標：績效預算、數位政府、廉政、開放資料", "國際比較的價值與限制：制度脈絡不同不可硬套", "臺灣參與：以務實方式參與國際組織與標準接軌"],
+    subs: [["政策擴散", "他國經驗經學習、競爭、強制而傳播"]],
+    confuse: ["全球治理", "世界政府", "治理是網絡協調，沒有單一世界政府"],
+    mnemonic: "「組議規調」全球治理四卡", trap: "引用國外制度須註明脈絡差異，不能取代臺灣法規。",
+    teacher: "國外資源只作補充，考試仍以臺灣制度為主。",
+    quiz: [Q("全球治理的行為者包括？", ["只有國家", "國家、國際組織、NGO、企業", "只有企業", "只有法院"], 1, "多行為者。"),
+           Q("引用 OECD 指標時應注意？", ["直接取代臺灣法規", "制度脈絡差異", "不用註明來源", "只看排名"], 1, "比較須看脈絡。")] },
+  { id: "6-1", ch: 6, title: "領導", stars: 5, one: "影響他人朝共同目標前進的能力與過程。",
+    diagram: "timeline", diagramTitle: "領導理論演進", nodes: [["特質論", "天生領袖特質"], ["行為論", "任務 vs 關係"], ["權變論", "情境決定風格"], ["轉型領導", "願景、激勵、個別關懷"]],
+    points: ["管理方格：關心生產×關心人，團隊型（9,9）最理想", "Fiedler 權變：領導風格與情境控制度配適", "轉型 vs 交易領導：願景啟發 vs 獎懲交換", "公部門領導限制：法規、政治、任期、媒體監督"],
+    subs: [["僕人領導", "服務追隨者、授權成長"], ["魅力領導", "願景與認同的動員力量與風險"]],
+    confuse: ["領導", "管理", "領導定方向激勵人，管理維持秩序與效率"],
+    mnemonic: "「特行權轉」領導四階段", trap: "交易領導≠轉型領導；特質論已被行為/權變修正。",
+    teacher: "情境題給主管行為，判斷屬於哪種領導型態。",
+    quiz: [Q("以獎懲交換換取部屬績效的是？", ["轉型領導", "交易領導", "僕人領導", "放任領導"], 1, "transactional leadership。"),
+           Q("Fiedler 理論核心是？", ["特質決定一切", "風格與情境配適", "只重關係", "只重任務"], 1, "權變配適。")] },
+  { id: "6-2", ch: 6, title: "激勵", stars: 5, one: "讓人願意努力的內在驅力：需求、公平、期望共同作用。",
+    diagram: "hierarchy", diagramTitle: "Maslow 需求層次", nodes: [["自我實現", "成長成就"], ["尊重需求", "地位認可"], ["社會需求", "歸屬關係"], ["安全生理", "基本保障"]],
+    points: ["Herzberg 雙因子：保健因子（薪資環境）防不滿，激勵因子（成就認可）促努力", "McGregor X 理論（人性懶惰需控制）vs Y 理論（人願負責需授權）", "期望理論：努力→績效→獎酬的連結信念決定動機", "公平理論：與他人比較投入產出，不公平感降低投入"],
+    subs: [["公共服務動機", "利他、公共利益導向的內在動機（PSM）"], ["目標設定", "具體困難目標＋回饋提升績效"]],
+    confuse: ["保健因子", "激勵因子", "保健只能消除不滿，不能產生積極滿意"],
+    mnemonic: "「生安社尊自」Maslow 五層；Herzberg「保防激促」", trap: "加薪屬保健因子，選項說加薪必然激勵多半錯誤。",
+    teacher: "學者配對基本分：Maslow/Herzberg/McGregor/Vroom/Adams。",
+    quiz: [Q("Herzberg 認為薪資屬於？", ["激勵因子", "保健因子", "自我實現", "期望因子"], 1, "保健因子防不滿。"),
+           Q("Y 理論的管理假設是？", ["人天生懶惰", "人願意承擔責任", "必須嚴格控制", "只愛金錢"], 1, "Y 理論正向人性觀。")] },
+  { id: "6-3", ch: 6, title: "溝通與協調", stars: 4, one: "訊息傳遞＋理解回饋；協調是讓分工不變成分裂。",
+    diagram: "flow", diagramTitle: "溝通過程圖", nodes: [["傳送者編碼", "選擇訊息管道"], ["管道傳遞", "公文/會議/數位"], ["接收解碼", "理解與詮釋"], ["回饋", "確認與修正"]],
+    points: ["溝通障礙：語意、知覺選擇、情緒、資訊過載、層級過濾", "正式 vs 非正式溝通；下行、上行、水平、斜行", "協調機制：層級、計畫標準化、聯絡人、專案團隊、資訊系統", "跨機關協調：會議、平台、共同目標與績效連結"],
+    subs: [["行政協調", "機關內外一致行動的安排"]],
+    confuse: ["溝通", "告知", "溝通須有理解與回饋，告知只是單向傳遞"],
+    mnemonic: "「編傳解饋」溝通四步", trap: "資訊量大不等於溝通好，過載反而是障礙。",
+    teacher: "溝通障礙情境判讀是測驗常客。",
+    quiz: [Q("下列何者是溝通障礙？", ["回饋", "資訊過載", "傾聽", "確認理解"], 1, "過載造成遺漏扭曲。"),
+           Q("跨部門專案團隊主要發揮？", ["集權", "協調功能", "懲戒", "預算審議"], 1, "水平協調機制。")] },
+  { id: "6-4", ch: 6, title: "危機與風險管理", stars: 5, one: "危機前預防、危機中應變、危機後學習。",
+    diagram: "cycle", diagramTitle: "危機管理循環", nodes: [["預防減災", "風險評估"], ["整備", "計畫演練"], ["應變", "指揮溝通救援"], ["復原學習", "檢討制度化"]],
+    points: ["危機特徵：突發、威脅、時間壓力、不確定性", "危機溝通：快速、正確、一致、同理、單一窗口", "風險管理：辨識、評估、處理、監控的系統過程", "臺灣災害防救體系：中央災害防救會報、各級災害應變中心"],
+    subs: [["韌性治理", "系統吸收衝擊並調適學習的能力"]],
+    confuse: ["危機管理", "風險管理", "風險管理在事前，危機管理涵蓋全週期"],
+    mnemonic: "「預整應復」危機四階段", trap: "危機時隱瞞資訊通常使信任崩解更快。",
+    teacher: "時事情境題愛考危機溝通原則。",
+    quiz: [Q("危機溝通首要原則不包括？", ["快速", "誠實", "隱瞞拖延", "同理"], 2, "隱瞞損害信任。"),
+           Q("風險評估屬於危機管理的？", ["應變階段", "預防階段", "復原階段", "善後階段"], 1, "事前預防。")] },
+  { id: "6-5", ch: 6, title: "衝突管理", stars: 4, one: "衝突不全是壞事：管理得當能激發創新與改進。",
+    diagram: "matrix", diagramTitle: "衝突處理五型矩陣", nodes: [["競爭", "堅持己見"], ["合作", "雙贏整合"], ["妥協", "各讓一步"], ["迴避/順應", "退讓或犧牲"]],
+    points: ["衝突來源：目標、資源、角色、價值、溝通差異", "Thomas-Kilmann 五型：競爭、合作、妥協、迴避、順應", "功能性衝突促進檢討，功能失調衝突傷害績效", "組織衝突與非正式組織、部門本位有關"],
+    subs: [["談判協商", "立場 vs 利益，尋找共同利益"]],
+    confuse: ["妥協", "合作", "妥協各讓一步，合作創造雙贏新方案"],
+    mnemonic: "「競合妥迴順」五型", trap: "主張「完全消除衝突」錯誤，適度衝突有益。",
+    teacher: "矩陣圖記五型位置：堅持×合作兩軸。",
+    quiz: [Q("追求雙方利益最大化的衝突型態是？", ["迴避", "合作", "競爭", "順應"], 1, "合作型雙贏。"),
+           Q("下列何者是功能性衝突效果？", ["士氣崩解", "激發檢討改進", "溝通中斷", "派系鬥爭"], 1, "適度衝突促改進。")] },
+  { id: "6-6", ch: 6, title: "策略管理", stars: 4, one: "看清內外環境，選擇方向，把資源用在刀口上。",
+    diagram: "flow", diagramTitle: "策略管理流程", nodes: [["環境分析", "SWOT/PEST"], ["策略形成", "使命目標方案"], ["策略執行", "組織資源文化"], ["評估控制", "指標與修正"]],
+    points: ["SWOT：內部優勢劣勢、外部機會威脅", "公部門策略限制：政治授權、法規、預算年度、利害關係人多元", "策略規劃連結績效管理與預算配置", "機關使命陳述是策略起點"],
+    subs: [["平衡計分卡連結", "策略地圖把目標轉成指標"]],
+    confuse: ["策略", "計畫", "策略是方向選擇，計畫是執行安排"],
+    mnemonic: "「析形執評」策略四步", trap: "SWOT 內外對調是經典陷阱。",
+    teacher: "成大策略管理與方案管理並重。",
+    quiz: [Q("SWOT 中屬於外部因素的是？", ["優勢", "劣勢", "機會", "文化"], 2, "機會威脅是外部。"),
+           Q("公部門策略管理的特殊限制是？", ["無利害關係人", "政治與法規授權", "不用預算", "無需評估"], 1, "公共性限制。")] },
+  { id: "6-7", ch: 6, title: "資訊與知識管理", stars: 4, one: "資料變資訊、資訊變知識、知識變決策智慧。",
+    diagram: "hierarchy", diagramTitle: "DIKW 階層圖", nodes: [["智慧", "判斷與決策"], ["知識", "經驗與理解"], ["資訊", "整理過的資料"], ["資料", "原始事實"]],
+    points: ["知識類型：外顯知識（文件）vs 內隱知識（經驗訣竅）", "知識管理：創造、儲存、分享、應用；組織學習的基礎", "資訊管理：系統、資料品質、資安、隱私保護", "電子化政府→數位政府→智慧政府的演進"],
+    subs: [["資料治理", "資料品質、權責、開放與保護的制度"], ["知識型組織", "以知識創造為核心競爭力"]],
+    confuse: ["資料", "知識", "資料是原始事實，知識含理解與經驗"],
+    mnemonic: "「資訊知智」DIKW 由下而上", trap: "建置系統不等於知識管理，分享文化更關鍵。",
+    teacher: "成大科技與行政、智慧政府是新興重點。",
+    quiz: [Q("經驗訣竅屬於？", ["外顯知識", "內隱知識", "資料", "資訊"], 1, "tacit knowledge。"),
+           Q("知識管理的核心活動不包括？", ["分享", "應用", "封鎖獨占", "儲存"], 2, "分享是核心。")] },
+  { id: "6-8", ch: 6, title: "績效與生產力", stars: 5, one: "用對指標衡量做對的事，而不只是把事做快。",
+    diagram: "cards", diagramTitle: "平衡計分卡四構面", nodes: [["財務", "成本與預算"], ["顧客/公民", "滿意與信任"], ["內部流程", "效率品質"], ["學習成長", "人力與資訊"]],
+    points: ["效率（投入產出比）vs 效能（目標達成）vs 公平", "Kaplan & Norton 平衡計分卡四構面，公部門以使命/公民為頂", "全面品質管理 TQM：顧客導向、全員參與、持續改善", "績效指標陷阱：目標錯置、數字遊戲、短期主義"],
+    subs: [["行政監督與課責", "內部控制、外部監督、績效資訊公開"], ["管制考核", "計畫管考、查證、獎懲連結"]],
+    confuse: ["效率", "效能", "效率重投入產出，效能重目標達成"],
+    mnemonic: "「財客流學」計分卡四構面", trap: "公部門計分卡頂端是使命與公民，不是財務。",
+    teacher: "臺大公共管理重績效管理與課責。",
+    quiz: [Q("平衡計分卡不包括哪個構面？", ["財務", "顧客", "學習成長", "政黨支持"], 3, "四構面無政黨。"),
+           Q("目標達成程度稱為？", ["效率", "效能", "生產力", "經濟性"], 1, "effectiveness。")] },
+  { id: "6-9", ch: 6, title: "機關管理", stars: 3, one: "文書、檔案、事務、計畫——機關日常運作的基本功。",
+    diagram: "cards", diagramTitle: "機關管理卡", nodes: [["文書管理", "公文處理與時效"], ["檔案管理", "保存、開放、銷毀"], ["事務管理", "財產、採購、庶務"], ["計畫管考", "行政計畫與考核"]],
+    points: ["文書處理：收文、分文、擬辦、核判、發文、歸檔", "檔案法：檔案保存年限、開放應用、國家檔案移轉", "行政計畫：目標、資源、時程、管考的系統安排", "內部控制：風險辨識、控制活動、監督"],
+    subs: [["政府資訊公開", "主動公開與申請公開，例外須依法"]],
+    confuse: ["文書", "檔案", "文書處理完畢歸檔後成為檔案"],
+    mnemonic: "「文檔事計」機關四務", trap: "政府資訊公開以公開為原則、限制為例外。",
+    teacher: "初等考行政學大意特別愛考文書管理。",
+    quiz: [Q("政府資訊公開原則是？", ["以限制為原則", "以公開為原則", "永不公開", "只給媒體"], 1, "公開為原則。"),
+           Q("文書歸檔後稱為？", ["公文", "檔案", "計畫", "預算"], 1, "檔案管理。")] },
+  { id: "7-1", ch: 7, title: "行政責任與課責", stars: 5, one: "權力行使必須能向誰交代、依什麼標準交代。",
+    diagram: "matrix", diagramTitle: "Gilbert 確保機制 2×2", nodes: [["內部正式", "法規、考績、懲戒"], ["外部正式", "國會、法院、監察"], ["內部非正式", "專業倫理、組織文化"], ["外部非正式", "媒體、公民、輿論"]],
+    points: ["責任類型：政治、法律、行政、專業、道德責任", "課責方向：向上（長官國會）、向下（公民）、水平（同儕機關）", "民主課責：選舉、監督、透明、參與的多重機制", "行政裁量與責任平衡：授權越大，課責設計越重要"],
+    subs: [["監察使 Ombudsman", "外部正式確保機制的經典考點"], ["吹哨者保護", "揭弊者保護與反報復制度"]],
+    confuse: ["責任", "課責", "責任是義務，課責是交代與承受後果的機制"],
+    mnemonic: "「政法行專道」五種責任", trap: "Gilbert 矩陣位置：監察使屬外部正式，常被考。",
+    teacher: "課責是臺大下學期核心主題。",
+    quiz: [Q("監察使制度屬於 Gilbert 的？", ["內部正式", "外部正式", "內部非正式", "外部非正式"], 1, "外部正式確保。"),
+           Q("向下課責的對象是？", ["長官", "公民", "法院", "同儕"], 1, "對公民交代。")] },
+  { id: "7-2", ch: 7, title: "行政倫理理論與規範", stars: 4, one: "在法規之外，用價值判斷處理倫理困境。",
+    diagram: "cards", diagramTitle: "倫理規範卡", nodes: [["廉政倫理", "餽贈、飲宴、請託規範"], ["利益衝突", "迴避與申報"], ["反貪機制", "政風、廉政署、透明"], ["倫理困境", "價值衝突的抉擇"]],
+    points: ["倫理理論：義務論（規則）、結果論（後果）、德行倫理（品格）", "公務員廉政倫理規範：餽贈、飲宴應酬、請託關說的界線", "利益衝突迴避：公職人員利益衝突迴避法、財產申報", "倫理基礎建設：法規、機構、教育、文化多管齊下"],
+    subs: [["行政裁量倫理", "裁量須合目的、比例、平等"], ["社會正義", "Rawls 正義原則與行政分配"]],
+    confuse: ["合法", "合倫理", "合法是最低標準，倫理要求更高"],
+    mnemonic: "「廉利反困」倫理四卡", trap: "收受餽贈有金額與情境規範，不可一概而論，須查現行規範。",
+    teacher: "倫理情境題：先找法規、再談價值、最後給制度建議。",
+    quiz: [Q("強調行為品格的倫理理論是？", ["義務論", "結果論", "德行倫理", "功利主義"], 2, "virtue ethics。"),
+           Q("利益衝突的處理原則是？", ["隱瞞", "迴避與申報", "事後道歉", "交給媒體"], 1, "迴避申報。")] },
+  { id: "7-3", ch: 7, title: "行政中立", stars: 5, one: "依法行政、執行公正、政治中立——常任文官的護身符。",
+    diagram: "compare", diagramTitle: "行政中立界線圖", nodes: [["可以", "加入政黨、投票"], ["不可以", "兼任黨職、助選、動用行政資源"], ["應做", "依法公正、忠實推行政策"], ["長官禁止", "不得要求從事禁止行為"]],
+    points: ["公務人員行政中立法2009年公布；確保依法行政、執行公正、政治中立", "得加入政黨，但不得兼任政黨職務、不得介入黨派紛爭", "不得利用職權影響選舉、不得動用行政資源助選", "行政中立 vs 政治中立：前者是文官行為規範，後者是更廣的政治立場概念"],
+    subs: [["政務官與常任文官", "政務官負政治責任，常任文官受中立與保障"]],
+    confuse: ["行政中立", "行政冷漠", "中立是公正執行政策，不是消極不做事"],
+    mnemonic: "「法公中」依法、公正、中立", trap: "「公務人員不得加入政黨」是錯誤選項——可以加入、不可兼職助選。",
+    teacher: "法規題必考，條文以全國法規資料庫現行版為準。",
+    quiz: [Q("依行政中立法，公務人員？", ["不得加入政黨", "得加入政黨但不得兼任黨職", "可動用行政資源助選", "可兼任競選辦事處職務"], 1, "得加入、不得兼職。"),
+           Q("行政中立法的立法目的不包括？", ["依法行政", "執行公正", "政治中立", "政黨酬庸"], 3, "酬庸與中立相反。")] },
+  { id: "8-1", ch: 8, title: "數位治理、智慧政府與 AI", stars: 4, one: "科技讓政府更聰明，但權利保障與人為覆核不能省。",
+    diagram: "flow", diagramTitle: "數位政府演進", nodes: [["電子化政府", "業務上網"], ["數位政府", "資料流通整合"], ["智慧政府", "AI 與主動服務"], ["治理原則", "透明、隱私、覆核"]],
+    points: ["臺灣歷程：電子化→數位政府（MyData、跨機關資料流通）→智慧政府 AI 應用", "AI 風險：偏誤、黑箱、隱私、責任歸屬、數位落差", "原則：涉及民眾權益決定保留人為覆核（數發部公開說明）", "資料治理：品質、開放、保護、權責分工"],
+    subs: [["數位平權", "無障礙、高齡與身心障礙者友善設計"]],
+    confuse: ["智慧政府", "自動化", "智慧含資料整合與主動服務，不只是流程自動化"],
+    mnemonic: "「電數智」三階段；AI「偏黑隱責」四風險", trap: "AI 效率至上忽略偏誤與救濟，是申論扣分點。",
+    teacher: "成大智慧政府與數位治理為新興課程重點。",
+    quiz: [Q("AI 用於行政決定時最重要的保障是？", ["完全自動化", "人為覆核與救濟", "不公開原則", "只看速度"], 1, "權益決定保留覆核。"),
+           Q("下列何者是 AI 治理風險？", ["演算法偏誤", "資料品質提升", "服務整合", "主動通知"], 0, "偏誤與黑箱。")] },
+  { id: "8-2", ch: 8, title: "民營化、行政法人與組織改造", stars: 4, one: "政府退場的方式很多種，責任退場不在選項內。",
+    diagram: "spectrum", diagramTitle: "政府角色光譜", nodes: [["直接提供", "機關自辦"], ["行政法人", "公法法人彈性運作"], ["委外協力", "契約購買服務"], ["民營化", "市場提供、政府管制"]],
+    points: ["民營化理由：效率、競爭、財政；風險：獨占、公平、課責", "行政法人法2011年通過，法人執行公共任務受監督", "組改目標：精簡、彈性、效能；2012年起分段啟動", "政府捐助財團法人須受監督與資訊公開"],
+    subs: [["公營事業", "國營事業的經營績效與民營化爭議"]],
+    confuse: ["委外", "民營化", "委外政府仍是購買者，民營化移轉所有權/經營權"],
+    mnemonic: "「直法委民」角色光譜", trap: "民營化後政府仍負管制與最終責任。",
+    teacher: "與新公共管理批判一起考最完整。",
+    quiz: [Q("行政法人的性質是？", ["私法公司", "公法法人", "政黨組織", "法院"], 1, "公法法人。"),
+           Q("民營化後政府角色是？", ["完全消失", "管制與監督", "親自經營", "只收稅"], 1, "保留管制責任。")] },
+  { id: "8-3", ch: 8, title: "開放政府與資料開放", stars: 3, one: "透明、參與、課責——把政府攤在陽光下運作。",
+    diagram: "cards", diagramTitle: "開放政府三支柱", nodes: [["透明", "資訊與資料開放"], ["參與", "公民協作決策"], ["課責", "公開檢視與回應"], ["公共程式", "程式碼公開共享"]],
+    points: ["臺灣開放政府國家行動方案（2025-2028）含資料開放與公共程式承諾", "政府資料開放：機器可讀、開放格式、無償授權", "開放不等於洩漏個資，隱私與國安例外須依法", "透明提升信任，但需配套參與與回應機制"],
+    subs: [["開放資料品質", "FAIR 原則：可查找、可取得、可互通、可再利用"]],
+    confuse: ["開放政府", "政府資訊公開", "開放政府含參與課責，資訊公開只是透明一環"],
+    mnemonic: "「透參課」三支柱", trap: "資料開放須兼顧個資保護，不可無限制公開。",
+    teacher: "OECD 開放政府是國際比較常用框架。",
+    quiz: [Q("開放政府三支柱是？", ["透明參與課責", "效率速度規模", "集權管制保密", "市場競爭利潤"], 0, "transparency, participation, accountability。"),
+           Q("資料開放的限制是？", ["格式", "個資與國安依法限制", "檔案大小", "語言"], 1, "依法限制例外。")] },
+  { id: "8-4", ch: 8, title: "公民參與與審議民主", stars: 4, one: "公民不只是投票者，也是政策的共同生產者。",
+    diagram: "spectrum", diagramTitle: "參與程度光譜", nodes: [["告知", "單向資訊"], ["諮詢", "聽取意見"], ["參與協作", "共同規劃"], ["授權", "公民決定"]],
+    points: ["參與階梯：告知→諮詢→參與→協作→授權，程度遞增", "審議民主：理性討論轉化偏好，重視理由與包容", "參與式預算、公民會議、開放政府協作會議為臺灣實例型態", "參與風險：代表性不足、強者主導、決策成本"],
+    subs: [["共同生產", "公民參與服務設計與提供"]],
+    confuse: ["諮詢", "授權", "諮詢意見僅供參考，授權由公民決定"],
+    mnemonic: "「告諮參協授」參與五階", trap: "辦說明會不等於實質參與，要看影響力。",
+    teacher: "新公共服務的公民資格理論是理論根源。",
+    quiz: [Q("審議民主的核心是？", ["加總偏好", "理性討論形成共識", "快速投票", "專家決定"], 1, "deliberation。"),
+           Q("參與程度最高的是？", ["告知", "諮詢", "授權", "宣導"], 2, "公民決定。")] },
+);
+const SCHOLARS = [
+  { name: "Wilson 威爾遜", era: "1887", school: "奠基", work: "〈行政的研究〉", claim: "政治與行政二分，行政應專業化、企業化運作", keywords: "二分、專業、效率", trap: "二分是分析主張，非現實完全分離", contrast: "Waldo 主張政治行政互動" },
+  { name: "Taylor 泰勒", era: "1911", school: "科學管理", work: "《科學管理原理》", claim: "時間動作研究找最佳方法，差別計件工資", keywords: "最佳方法、效率、標準化", trap: "忽略人性因素受批判", contrast: "Mayo 人群關係" },
+  { name: "Fayol 費堯", era: "1916", school: "行政原則", work: "《工業管理與一般管理》", claim: "管理五功能與十四原則，指揮統一", keywords: "計畫組織指揮協調控制", trap: "原則被批為諺語式、互相矛盾", contrast: "Simon 批判行政原則" },
+  { name: "Gulick 古立克", era: "1937", school: "行政原則", work: "POSDCORB", claim: "計畫、組織、用人、指揮、協調、報告、預算", keywords: "POSDCORB、部門化", trap: "七字母順序要背熟", contrast: "Fayol 五功能" },
+  { name: "Urwick 烏威克", era: "1930s", school: "行政原則", work: "組織原則", claim: "控制幅度、權責相稱等組織原則", keywords: "控制幅度、權責", trap: "與 Gulick 合著常一起考", contrast: "權變理論" },
+  { name: "Follett 佛列特", era: "1920s", school: "人群/整合", work: "整合式衝突解決", claim: "衝突以整合創造雙贏，權力共享", keywords: "整合、情境法則", trap: "早於人群關係學派的先驅", contrast: "競爭式衝突觀" },
+  { name: "Barnard 巴納德", era: "1938", school: "行為科學", work: "《主管人員的職能》", claim: "組織是合作系統，權威接受論、誘因貢獻平衡", keywords: "合作系統、接受論", trap: "權威來自部屬接受，非職位本身", contrast: "Weber 法理權威" },
+  { name: "Weber 韋伯", era: "1920s", school: "官僚制", work: "《經濟與社會》", claim: "法理權威、層級、專業、規則、非人情化理想型", keywords: "理想型、法理權威", trap: "理想型是分析工具，非讚美官僚", contrast: "Merton 病象批判" },
+  { name: "Merton 墨頓", era: "1940s", school: "官僚批判", work: "官僚結構與人格", claim: "目標錯置、繁文縟節、訓練有素的無能", keywords: "目標錯置、形式主義", trap: "批判官僚制反功能", contrast: "Weber 理想型" },
+  { name: "Mayo 梅約", era: "1930s", school: "人群關係", work: "霍桑實驗", claim: "社會心理因素與非正式團體影響生產力", keywords: "霍桑效應、非正式組織", trap: "不是只談照明實驗", contrast: "Taylor 科學管理" },
+  { name: "Maslow 馬斯洛", era: "1943", school: "激勵", work: "需求層次理論", claim: "生理安全社會尊重自我實現五層", keywords: "需求層次", trap: "層次非絕對僵固", contrast: "Herzberg 雙因子" },
+  { name: "Herzberg 赫茲伯格", era: "1959", school: "激勵", work: "雙因子理論", claim: "保健因子防不滿、激勵因子促滿意", keywords: "保健/激勵", trap: "加薪是保健不是激勵", contrast: "Maslow" },
+  { name: "McGregor 麥克葛瑞格", era: "1960", school: "激勵/領導", work: "X/Y 理論", claim: "管理者人性假設決定管理方式", keywords: "X控制 Y授權", trap: "Y 不等於放任", contrast: "X 理論控制觀" },
+  { name: "Simon 賽蒙", era: "1947", school: "決策/行為", work: "《行政行為》", claim: "有限理性、滿意解、批判行政原則為諺語", keywords: "有限理性、滿意", trap: "漸進是 Lindblom 不是 Simon", contrast: "理性模型" },
+  { name: "Lindblom 林布隆", era: "1959", school: "決策", work: "漸進主義", claim: "小步調整、邊際比較、政治可行", keywords: "漸進、muddling through", trap: "與 Simon 配對最常錯置", contrast: "理性綜觀模型" },
+  { name: "Easton 伊斯頓", era: "1953", school: "系統", work: "政治系統論", claim: "輸入轉換輸出回饋的系統分析", keywords: "輸入輸出回饋", trap: "政策是輸出不是輸入", contrast: "靜態制度分析" },
+  { name: "Riggs 里格斯", era: "1960s", school: "生態/比較", work: "稜柱社會", claim: "行政受社會生態塑造，過渡社會形式主義", keywords: "稜柱、形式主義", trap: "稜柱是過渡型社會", contrast: "已開發社會繞射型" },
+  { name: "Waldo 瓦爾多", era: "1948/1968", school: "新公共行政", work: "《行政國》", claim: "批判二分與效率至上，倡民主行政與公平", keywords: "民主行政、價值", trap: "不是新公共管理人物", contrast: "Wilson 二分" },
+  { name: "Frederickson 弗雷德里克森", era: "1970s", school: "新公共行政", work: "社會公平理論", claim: "行政應追求社會公平與回應性", keywords: "社會公平", trap: "公平是第三支柱", contrast: "效率至上" },
+  { name: "Wamsley/Goodsell", era: "1980s", school: "黑堡宣言", work: "黑堡宣言", claim: "為官僚正當性辯護，行政是憲政參與者", keywords: "黑堡、憲政、公共利益", trap: "不是反官僚，而是護官僚", contrast: "新公共管理市場觀" },
+  { name: "Osborne/Gaebler", era: "1992", school: "政府再造", work: "《政府再造》", claim: "領航而非操槳、企業型政府", keywords: "領航、競爭、顧客", trap: "顧客觀受新公共服務批判", contrast: "Denhardt 公民觀" },
+  { name: "Hood 胡德", era: "1991", school: "新公共管理", work: "NPM 歸納", claim: "績效、產出控制、競爭、私部門方法", keywords: "NPM 七要素", trap: "Hood 是歸納者非口號作者", contrast: "傳統公共行政" },
+  { name: "Denhardt 夫婦", era: "2003", school: "新公共服務", work: "《新公共服務》", claim: "服務而非領航，公民而非顧客", keywords: "公民、公共利益、服務", trap: "與 Osborne 領航對照考", contrast: "Osborne 領航" },
+  { name: "Rhodes 羅德斯", era: "1990s", school: "治理", work: "政策網絡", claim: "治理是自我組織的網絡，政府空心化", keywords: "網絡、空心化", trap: "空心化指功能外移", contrast: "層級統治" },
+  { name: "Salamon 薩拉門", era: "1980s-", school: "治理/第三部門", work: "治理工具、志願失靈", claim: "第三方政府與工具選擇，志願部門也會失靈", keywords: "工具、志願失靈", trap: "志願失靈≠市場失靈", contrast: "政府直接提供" },
+];
+
+const QUOTES = [
+  { text: "Steering rather than rowing（領航而非操槳）", person: "Osborne & Gaebler", source: "1992《政府再造》代表命題", kind: "代表主張", plain: "政府訂方向、用市場與協力達成目標，不必親自做所有事", use: "政府再造、新公共管理申論破題" },
+  { text: "Serve rather than steer（服務而非領航）", person: "Denhardt 夫婦", source: "2003《新公共服務》", kind: "代表主張", plain: "政府不是掌舵者，而是服務公民、促進公共利益的參與者", use: "新公共服務 vs 新公共管理對照" },
+  { text: "公私管理在所有不重要的面向上，大多是相同的", person: "Wallace Sayre 賽耶", source: "行政學經典命題（考古題曾引用）", kind: "原文短引", plain: "管理技術相似，差異在價值、課責與公共性這些重要面向", use: "公私部門比較題" },
+  { text: "有限理性下追求滿意解，而非最佳解", person: "Herbert Simon", source: "1947《行政行為》核心主張", kind: "代表主張", plain: "資訊與認知有限，決策者找夠好的方案就停", use: "決策模型、政策分析" },
+  { text: "POSDCORB", person: "Luther Gulick", source: "1937 行政管理職能歸納", kind: "原文短引", plain: "計畫組織用人指揮協調報告預算，主管七職能", use: "組織、管理功能測驗" },
+  { text: "官僚制是法理權威的理想型", person: "Max Weber", source: "《經濟與社會》核心概念", kind: "代表主張", plain: "理想型是分析標尺，用來對照現實落差", use: "官僚制優缺點、病象批判" },
+  { text: "行政應追求社會公平", person: "Frederickson 等新公共行政學者", source: "1968 Minnowbrook 會議精神", kind: "代表主張", plain: "效率之外，公平正義是行政的價值支柱", use: "新公共行政、倫理申論" },
+  { text: "Muddling through（漸進調適）", person: "Charles Lindblom", source: "1959 漸進決策論文標題概念", kind: "原文短引", plain: "政策小步調整、邊做邊修正", use: "漸進主義 vs 理性模型" },
+];
+
+const TIMELINE = [
+  { year: "古代—近代", title: "官僚制背景", person: "各國文官傳統", problem: "國家如何穩定統治與徵稅用人", value: "秩序", reflect: "世襲與酬庸的低效不公", exam: "文官制度演進背景" },
+  { year: "1887", title: "行政的研究", person: "Wilson", problem: "行政如何專業化、脫離政黨分贓", value: "專業效率", reflect: "分贓制的腐敗低效", exam: "政治行政二分申論" },
+  { year: "1900-1930s", title: "科學管理與行政原則", person: "Taylor/Fayol/Gulick/Weber", problem: "如何找到最佳組織與管理方法", value: "效率", reflect: "經驗式管理的混亂", exam: "學者配對、POSDCORB" },
+  { year: "1930-40s", title: "霍桑與人群關係", person: "Mayo/Follett/Barnard", problem: "人不是機器，社會因素影響績效", value: "人性關懷", reflect: "科學管理忽略人", exam: "非正式組織、激勵" },
+  { year: "1940-60s", title: "行為科學與決策", person: "Simon/Maslow/McGregor", problem: "決策者如何真實思考與被激勵", value: "理性與人性並重", reflect: "原則學派的空洞", exam: "有限理性、X/Y理論" },
+  { year: "1950-70s", title: "系統/生態/權變", person: "Easton/Riggs", problem: "組織與環境如何互動", value: "適配", reflect: "封閉系統觀的僵固", exam: "稜柱社會、權變" },
+  { year: "1968", title: "新公共行政", person: "Waldo/Frederickson", problem: "效率至上犧牲了誰", value: "公平正義", reflect: "價值中立的冷漠", exam: "社會公平申論" },
+  { year: "1980s", title: "黑堡宣言", person: "Wamsley/Goodsell", problem: "官僚的民主正當性何在", value: "憲政公共利益", reflect: "反官僚浪潮", exam: "黑堡 vs NPM" },
+  { year: "1980-90s", title: "新公共管理與再造", person: "Hood/Osborne", problem: "政府太貴太慢怎麼辦", value: "績效市場", reflect: "官僚僵化與財政壓力", exam: "民營化、領航操槳" },
+  { year: "2003", title: "新公共服務", person: "Denhardt 夫婦", problem: "公民被當顧客的問題", value: "公民公共利益", reflect: "市場化的價值流失", exam: "服務而非領航" },
+  { year: "2000s-", title: "公共治理", person: "Rhodes/Salamon", problem: "跨界問題政府單獨解不了", value: "協力課責", reflect: "碎裂化與單中心失靈", exam: "公私協力、網絡" },
+  { year: "2010s-", title: "數位/開放/AI 治理", person: "各國數位政府", problem: "科技如何增效又不傷權利", value: "透明與人權", reflect: "黑箱與數位落差", exam: "智慧政府時事題" },
+  { year: "臺灣 1999", title: "地方制度法公布施行", person: "臺灣法制", problem: "地方自治制度統合", value: "地方自治", reflect: "自治法規分散", exam: "府際關係、地方組織" },
+  { year: "臺灣 2009", title: "行政中立法公布", person: "臺灣法制", problem: "文官政治中立法制化", value: "中立公正", reflect: "行政資源助選爭議", exam: "行政中立法規題" },
+  { year: "臺灣 2012-", title: "行政院組織改造啟動", person: "臺灣組改", problem: "部會精簡與功能整併", value: "精簡彈性效能", reflect: "機關膨脹重疊", exam: "政府再造臺灣案例" },
+  { year: "臺灣 2021-25", title: "服務型智慧政府2.0", person: "數位發展部等", problem: "跨機關資料流通與線上申辦整合", value: "便捷與涵容", reflect: "民眾往返奔波", exam: "數位治理案例" },
+];
+
+const RESOURCES = [
+  ["考選部考畢試題查詢平臺（範例連結，進站後依年度/考試查詢）", "https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108090", "考古題原卷與標準答案，免費官方來源"],
+  ["高考三級/三等特考行政類科命題大綱彙編（轉載）", "https://www.3people.com.tw/%E9%87%8D%E8%A6%81%E8%80%83%E8%A8%8A/%E7%B0%A1%E7%AB%A0/112/gov/%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E6%88%96%E7%89%B9%E8%80%83%E4%B8%89%E7%AD%89%E8%80%83%E8%A9%A6(%E8%A1%8C%E6%94%BF%E9%A1%9E%E7%A7%91)%E9%83%A8%E5%88%86%E6%87%89%E8%A9%A6%E5%B0%88%E6%A5%AD%E7%A7%91%E7%9B%AE%E5%91%BD%E9%A1%8C%E5%A4%A7%E7%B6%B1.pdf", "七大綱來源；考試資訊以考選部當年度公告為準"],
+  ["初等考試命題大綱彙編（含行政學大意）", "https://www.3people.com.tw/%E9%87%8D%E8%A6%81%E8%80%83%E8%A8%8A/%E7%B0%A1%E7%AB%A0/113/gov/%E5%85%AC%E5%8B%99%E4%BA%BA%E5%93%A1%E5%88%9D%E7%AD%89%E8%80%83%E8%A9%A6%E6%88%96%E7%9B%B8%E7%95%B6%E7%89%B9%E7%A8%AE%E8%80%83%E8%A9%A6%E4%BA%94%E7%AD%89%E8%80%83%E8%A9%A6%E5%8F%8A%E4%BD%90%E7%B4%9A%E8%80%83%E8%A9%A6%E6%87%89%E8%A9%A6%E7%A7%91%E7%9B%AE%E5%91%BD%E9%A1%8C%E5%A4%A7%E7%B6%B1.pdf", "初等/五等範圍對照"],
+  ["全國法規資料庫—公務人員行政中立法", "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=S0110036", "現行條文查證（查證日 2026-12-17）"],
+  ["臺大行政學課程（NTU Course）", "https://course.ntu.edu.tw/en/courses/114-1/19893", "大學課程大綱：環境、價值、核心功能"],
+  ["成大政治學系學士班課程", "https://www.polsci.ncku.edu.tw/course-university.asp", "公共行政領域課程結構"],
+  ["OpenStax American Government 3e Ch.15 官僚制（CC BY，免費）", "https://openstax.org/books/american-government-3e/pages/15-introduction", "國外補充：美國脈絡，與臺灣制度不同"],
+  ["OECD Government at a Glance 2023（免費 PDF）", "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/06/government-at-a-glance-2023_da193b0d/3d5c5d31-en.pdf", "國外補充：治理、預算、數位政府指標"],
+  ["行政院組織改造資料（人事行政總處）", "https://www.dgpa.gov.tw/Uploads/public/Attachment/48121194610.pdf", "組改法案與2012年啟動官方說明"],
+  ["數位發展部智慧政府新聞稿", "https://moda.gov.tw/press/press-releases/21828", "智慧政府、AI 人為覆核官方說明"],
+];
+
+const LAWS = [
+  ["中央行政機關組織基準法", "中央機關層級、名稱、設立原則"],
+  ["行政院組織法", "行政院部會架構"],
+  ["地方制度法", "地方自治團體、自治/委辦事項"],
+  ["公務人員任用法 / 考績法 / 俸給法", "任用、考績、俸給制度"],
+  ["公務員服務法", "服務義務與廉潔"],
+  ["公務人員保障法", "申訴、復審救濟"],
+  ["公務人員行政中立法", "政治中立規範"],
+  ["預算法 / 決算法 / 審計法", "預算編審執行決算審計"],
+  ["政府採購法", "採購程序與防弊"],
+  ["行政程序法", "行政行為程序與人民權利"],
+  ["政府資訊公開法", "資訊公開原則與例外"],
+  ["檔案法", "檔案保存與開放"],
+  ["行政法人法", "行政法人設立與監督"],
+  ["公職人員利益衝突迴避法", "利益衝突迴避申報"],
+];
+const KEYWORDS = ["政治行政二分", "官僚制", "新公共行政", "黑堡宣言", "新公共管理", "新公共服務", "公共治理", "民營化", "公私協力", "有限理性", "漸進主義", "社會公平", "功績制", "零基預算", "績效管理", "平衡計分卡", "行政中立", "行政責任", "府際關係", "非營利組織", "組織文化", "非正式組織", "學習型組織", "危機管理", "公共服務動機", "數位治理", "開放政府", "課責", "政策工具", "基層官僚"];
+const ESSAY_TEMPLATES = [
+  ["學說比較型", "破題定義兩學說→年代人物→價值對照表→批判與修正關係→臺灣案例→平衡結論"],
+  ["制度流程型", "破題制度目的→流程圖分段論述→每段法規依據→優缺點→改革建議"],
+  ["情境判讀型", "先判讀情境屬何理論/法規→引用概念要件→套入事實→處理步驟→預防機制"],
+  ["時事應用型", "議題背景→機會與風險→治理原則→臺灣計畫/法規→人為覆核與課責結論"],
+  ["申論通用骨架", "破題（定義+重要性）→論述（理論+對照）→臺灣案例→批判反思→結論（價值平衡）"],
+];
+const ROUTE = [
+  ["第1-2月 奠基", "第一章理論史＋第七章倫理：先建立價值光譜與學者卡"],
+  ["第3月 組織", "第二章組織理論＋第五章環境：組織圖與府際關係"],
+  ["第4月 制度", "第三章人事財務：兩條流程圖反覆默寫"],
+  ["第5月 政策運作", "第四章政策決策＋第六章運作管理：模型對照與情境題"],
+  ["第6月 整合衝刺", "跨章專題＋考古題限時練習＋錯題複習＋申論骨架默寫"],
+  ["每週節奏", "平日1單元圖解+測驗，週末1章心智圖複習+閃卡，月底模擬申論1題"],
+];
+
+SCHOLARS.push(
+  { name: "Goodnow 古德諾", era: "1900", school: "政治觀點", work: "《政治與行政》", claim: "政治是國家意志的表現，行政是國家意志的執行", keywords: "意志表現/執行", trap: "與 Wilson 二分一起考，勿把兩人主張對調", contrast: "Appleby 政治行政互動" },
+  { name: "White 懷特", era: "1926", school: "奠基", work: "《公共行政研究導論》", claim: "美國第一本行政學教科書；行政是對眾人的指揮、協調與控制", keywords: "第一本教科書", trap: "Henry 典範一的範本著作", contrast: "Willoughby《公共行政原理》典範二" },
+  { name: "Dye 戴伊", era: "1970s", school: "公共政策", work: "政策分析", claim: "公共政策是政府選擇作為或不作為的行為", keywords: "作為/不作為", trap: "「不作為」也是政策，常被漏掉", contrast: "Easton 權威性分配" },
+  { name: "Jun 全鍾燮", era: "1980s-", school: "民主行政/公共利益", work: "公共利益八標準", claim: "民主行政與公共利益判別準則：公民權利、倫理、民主程序等八項", keywords: "八標準、民主行政", trap: "口訣「非公民知開利理論」對應八項", contrast: "Goodsell 公共利益功能" },
+  { name: "Harmon 哈蒙", era: "1980s-", school: "行動理論/責任", work: "行政類型格道、三元責任", claim: "以回應性×自發性分行政風格；政治、專業、個人三元責任", keywords: "格道、三元責任、受煎熬的靈魂", trap: "個人責任靠自我反省與交互主觀性", contrast: "Finer 外控 / Friedrich 內控" },
+  { name: "Ostrom 歐斯洞", era: "1973", school: "公共選擇/民主典範", work: "《美國公共行政的知識危機》", claim: "批判傳統典範，倡多元決策中心、重疊職權、民主行政", keywords: "多元中心、消費者主權", trap: "Denhardt 政治結構典範代表", contrast: "傳統典範權力一元" },
+  { name: "Downs 唐斯", era: "1967", school: "官僚行為", work: "《官僚內幕》", claim: "官僚五種人格：爬升者、保守者、熱心者、倡導者、政治家", keywords: "五人格、自利/混合/利他", trap: "爬升與保守屬自利型", contrast: "公共服務動機" },
+  { name: "Parsons 帕森斯", era: "1950s", school: "系統理論", work: "AGIL 功能", claim: "系統四功能：適應、目標達成、整合、模式維持", keywords: "AGIL", trap: "策略/協調/技術三次級系統配對", contrast: "Kast & Rosenzweig 五次級系統" },
+  { name: "張金鑑", era: "20世紀", school: "我國行政學", work: "《行政學的理論與實際》15M", claim: "我國行政學之父；以 15 個 M 歸納行政要素", keywords: "15M、我國行政學之父", trap: "與 Wilson「行政學之父」區分", contrast: "吳定政策五階段" },
+  { name: "吳定", era: "20世紀", school: "我國政策/典範", work: "政策五階段、三時期典範", claim: "問題認定→規劃→合法化→執行→評估；典範三時期", keywords: "五階段、合法化在立法院", trap: "合法化主要機關是立法院", contrast: "Henry 五典範" },
+  { name: "Finer vs Friedrich", era: "1940s", school: "行政責任", work: "外控 vs 內控論戰", claim: "Finer 主張外部控制，Friedrich 主張內部控制（技術知識＋百姓感受）", keywords: "外控/內控", trap: "兩人主張不可對調", contrast: "Gilbert 確保機制 2×2" },
+  { name: "Rawls 羅爾斯", era: "1971", school: "正義論", work: "《正義論》無知之幕", claim: "均等自由原則優先於差異原則；制度須照顧最不利者", keywords: "無知之幕、差異原則", trap: "自由原則優先順序常考", contrast: "功利主義效益最大化" },
+);
+
+const USER_RESOURCES = [
+  { title: "Scribd《行政學 筆記》", url: "https://www.scribd.com/document/533112453/%E8%A1%8C%E6%94%BF%E5%AD%B8-%E7%AD%86%E8%A8%98", type: "線上筆記（OCR 文字）", use: "定義觀點、典範時期、縮寫演進的速查", status: "可公開讀取前段文字，OCR 錯字已校正整理", note: "年代未標示；法規制度須查現行官方來源" },
+  { title: "Google Drive《行政學（1-48單元）》PDF", url: "https://docs.google.com/file/d/0B35NhDgbnulCNU9Fcll2ZTAyY3c/edit?resourcekey=0-Glu1WXhIpgXDEHPD_IZJWw", type: "手寫筆記掃描 PDF（38 頁、48 單元）", use: "手寫圖表化筆記，適合對照單元主題複習", status: "可公開開啟；掃描圖檔無文字層，本站僅列連結不捏造內文", note: "2013 年掃描檔，內容年代較舊" },
+  { title: "Yamol《行政學書本筆記》PDF", url: "https://img.yamol.tw/file/5da9d2693b848.pdf", type: "速讀筆記 PDF（160 頁、27 章）", use: "27 章加速讀架構、申論考古題（97–108 年）對照", status: "可公開讀取全文", note: "2019 年檔案；法規與制度以現行官方來源校正" },
+  { title: "考友社《行政學概要講義》第一回 PDF", url: "https://www.examiner.com.tw/admin/UserFiles/product_pdf/147003850945412200.pdf", type: "講義 PDF（7 頁）", use: "概要講義入門對照", status: "可公開開啟；掃描檔無文字層，本站僅列連結", note: "2014 年檔案，年代較舊" },
+  { title: "讀家《2020 行政學考前重點整理》許遠 PDF", url: "https://www.readerplace.com.tw/books/admin/43/pdf/source/15948738695837.pdf", type: "考前重點 PDF（215 頁）", use: "考點卡、學者比較、申論題型萃取", status: "可公開讀取全文", note: "2020 年資料；現行法規另行查證" },
+  { title: "SlideShare《行政學筆記》Teresa-Cai", url: "https://www.slideshare.net/slideshow/100000149022979-57465792/57465792", type: "線上筆記文件", use: "三大理論、口訣、學者配對速記", status: "可公開讀取文字，錯字已校正（如 NPA 非 NPM）", note: "筆記年代較舊，法規須查現行官方來源" },
+];
+
+const PARADIGMS = [
+  { name: "Henry 五典範", rows: [
+    ["1900–1926", "政治與行政二分", "Goodnow、White《公共行政研究導論》；價值中立、經濟效率"],
+    ["1927–1937", "行政原則", "Willoughby、Gulick & Urwick；尋找四海皆準原理"],
+    ["1950–1970", "公共行政即政治學", "Gaus；個案與比較研究、比較行政興起"],
+    ["1956–1970", "公共行政即管理學", "March & Simon、Thompson；組織行為與量化技術"],
+    ["1970–迄今", "公共行政即公共行政", "Waldo 新公共行政、NASPAA；公平正義、學科獨立"],
+  ]},
+  { name: "吳定三時期", rows: [
+    ["1887–1947", "政治與行政分立", "效率運動、科學管理、行政原則追尋"],
+    ["1947–1970", "政治與行政複合", "原則受質疑、二分被否定、政治學者抗拒行政獨立"],
+    ["1970–迄今", "公共行政追尋", "新公共行政提倡、研究規模化"],
+  ]},
+  { name: "Denhardt 四典範", rows: [
+    ["行政控制", "Simon 決策理論", "效率即良善行政；原則是諺語"],
+    ["組織學習", "Golembiewski 組織發展、Harmon 行動理論", "人本、合作共識、道德管理"],
+    ["政治教育", "Waldo 民主行政", "政治行政不可分；倫理與公平為核心"],
+    ["政治結構", "Ostrom 公共選擇", "多元中心、重疊職權、消費者主權"],
+  ]},
+  { name: "Ostrom 傳統 vs 民主典範", rows: [
+    ["傳統典範", "Wilson/Goodnow/Willoughby/White/Gulick/Simon", "權力一元、二分、層級節制、效率追求"],
+    ["民主典範", "Hamilton/Madison/Lindblom/Buchanan/Niskanen", "權威多元、職權重疊、自我管理、回應民眾偏好"],
+  ]},
+];
+
+const ACRONYMS = [
+  { code: "POCCC", who: "Fayol 管理五功能", parts: [["P", "計畫 Plan"], ["O", "組織 Organize"], ["C", "指揮 Command"], ["C", "協調 Coordinate"], ["C", "控制 Control"]], tip: "三個 C 順序：指揮→協調→控制" },
+  { code: "POSDCORB", who: "Gulick 主管七職能", parts: [["P", "計畫"], ["O", "組織"], ["S", "用人"], ["D", "指揮"], ["CO", "協調"], ["R", "報告"], ["B", "預算"]], tip: "CO 是一個音節，別拆成兩個職能" },
+  { code: "OSCAR", who: "Fayol 組織五要素", parts: [["O", "目標 Objective"], ["S", "專業化 Specialization"], ["C", "協調 Coordination"], ["A", "職權 Authority"], ["R", "責任 Responsibility"]], tip: "與 POCCC 同屬 Fayol，勿混淆" },
+  { code: "PAFHRIER", who: "Garson & Overman 1983 公共管理", parts: [["PA", "政策分析"], ["F", "財務管理"], ["HR", "人力資源"], ["I", "資訊管理"], ["ER", "對外關係"]], tip: "POSDCORB 的現代化改版" },
+  { code: "PAMPECO", who: "Graham & Hays 1993 公共管理六功能", parts: [["P", "規劃"], ["A", "分配"], ["M", "市場"], ["P", "生產力"], ["E", "熱忱"], ["CO", "協調"]], tip: "兩個 P：規劃與生產力" },
+  { code: "PERFORM", who: "Blanchard 高績效團隊", parts: [["P", "明確目標"], ["E", "賦能授權"], ["R", "關係溝通"], ["F", "彈性"], ["O", "最佳生產力"], ["R", "認可讚美"], ["M", "士氣"]], tip: "情境領導理論的團隊特質" },
+  { code: "AGIL", who: "Parsons 系統四功能", parts: [["A", "適應"], ["G", "目標達成"], ["I", "整合"], ["L", "模式維持"]], tip: "策略/協調/技術三次級系統對應" },
+  { code: "結技心目管", who: "Kast & Rosenzweig 五次級系統", parts: [["結", "結構"], ["技", "技術"], ["心", "心理社會"], ["目", "目標價值"], ["管", "管理（整合協調）"]], tip: "管理次級系統貫穿全組織" },
+  { code: "15M", who: "張金鑑行政要素", parts: [["15M", "目的、計畫、人員、金錢、物料、組織、方法、領導、激勵、溝通、士氣、協調、時間、改進、空間等"]], tip: "我國行政學之父的招牌口訣" },
+  { code: "5M", who: "Goodsell 公共利益五面向", parts: [["M", "手段 Means"], ["M", "倫理 Morality"], ["M", "民眾 Multitude"], ["M", "市場 Market"], ["M", "任務 Mission"]], tip: "配合公共利益四功能一起背" },
+];
+
+const PUBLICNESS_ROWS = [
+  ["Rosenbloom", "憲政體制、公共利益、市場機制、主權原理", "行政人員是主權信託者，服務全體國民"],
+  ["Rainey", "環境因素、組織與環境互動、組織角色結構過程", "用三組因素分析公共組織特徵"],
+  ["Goodsell", "合法道德、政治回應、政治共識、邏輯、結果、議程察覺", "公共利益是公共對談的基本價值"],
+  ["Frederickson", "憲政體制、德行公民、回應集體與非集體公眾、慈悲大愛", "公共性五模式：多元團體/公共選擇/代議/顧客/公民資格"],
+  ["Jun 全鍾燮", "公共利益八標準（見下）", "民主行政：表達、代表性、開放、超越派閥"],
+  ["Rawls", "無知之幕、均等自由優先於差異原則", "公共利益須符合正義，照顧最不利者"],
+  ["Harmon", "行政類型格道（回應性×自發性）", "前瞻型：高回應高自發，兼顧正義與承諾"],
+];
+const JUN_EIGHT = ["非預期結果分析", "公民權利", "民主程序", "專業知識", "充分開放", "共同（普遍）利益", "倫理道德標準", "輿論民意"];
+const HARMON_GRID = [
+  ["被動型", "低回應×低自發：阻擋外在干擾，守組織生存"],
+  ["專業技術型", "低回應×高自發：以專業知識主導問題界定"],
+  ["理性型", "高回應×低自發：強調行政中立，執行立法政策"],
+  ["前瞻型", "高回應×高自發：回應與自發辯證統一，正義導向"],
+];
+
+const YAMOL_MAP = [
+  ["行政、行政學、傳統/修正/整合理論", "第一章 基本概念"],
+  ["新公共行政與黑堡、現代政府體系", "第一章＋第五章"],
+  ["人事行政", "第三章 人事與財務"],
+  ["組織、非正式組織、組織文化/氣候/發展", "第二章 組織理論"],
+  ["行政溝通、政策溝通、傳播媒體、資訊管理", "第六章 運作管理"],
+  ["倫理、責任、革新、公共關係、府際管理", "第七章倫理＋第五章環境＋第一章革新"],
+  ["財務、激勵、行政法人、參與式預算", "第三章＋第六章＋專題"],
+  ["領導", "第六章 運作管理"],
+];
+
+const ESSAY_TRAINING = [
+  ["學者比較型", "定義→兩位學者主張→比較表（價值/方法/限制）→臺灣案例→批判結論", "Barnard vs Simon、Finer vs Friedrich、正式 vs 非正式組織"],
+  ["典範演進型", "破題典範意義→時期劃分→每期代表人物與價值→轉折原因→現況反思", "Henry 五典範、Denhardt 四典範、Ostrom 兩典範"],
+  ["公共利益型", "定義困境→多學者觀點矩陣→判別標準（Jun 八標準）→情境套用→結論", "公共性、公共利益功能與困境、Rawls 正義"],
+  ["制度流程型", "制度目的→流程分段→法規依據→優缺點→改革建議", "預算循環、人事流程、政策五階段"],
+  ["工具評估型", "工具定義→理論基礎→優缺點對照→適用條件→課責配套", "平衡計分卡、民營化、參與式預算、行政法人"],
+  ["速讀複習法", "一本書主義打底→考古題補缺→申論模板默寫→每週固定複習節奏", "Yamol 筆記序言方法論（97–108 年申論題對照）"],
+];
+
+const LEARNING_PATHS = [
+  { id: 1, title: "行政是什麼", icon: "🧭", desc: "公共性、公共利益、公私差異、研究途徑", units: ["1-1", "1-3", "5-3"], color: "#3f5d4c" },
+  { id: 2, title: "理論演進與人物", icon: "📜", desc: "歷史時間軸、學派、典範、名言、學者圖鑑", units: ["1-2"], color: "#6b5b8c" },
+  { id: 3, title: "組織怎麼設計", icon: "🏗️", desc: "結構、文化、非正式組織、網絡、發展、病象", units: ["2-1", "2-3", "2-4", "2-5", "2-6", "6-6"], color: "#4a7d8c" },
+  { id: 4, title: "人怎麼管理", icon: "👥", desc: "文官制度、領導、激勵、溝通、衝突、績效", units: ["3-1", "6-1", "6-2", "6-3", "6-5", "6-8"], color: "#a85d3f" },
+  { id: 5, title: "錢怎麼用", icon: "💰", desc: "預算、財務、審計、採購、參與式預算", units: ["3-2"], color: "#8c6a3f" },
+  { id: 6, title: "政策怎麼做", icon: "🎯", desc: "議程、規劃、合法化、執行、評估、民意決策", units: ["4-1", "4-2"], color: "#5d7a3a" },
+  { id: 7, title: "政府與社會", icon: "🤝", desc: "府際、跨域、第三部門、公私協力、公關、參與", units: ["5-1", "5-2", "5-4", "5-5", "6-4", "8-4"], color: "#3f6b6b" },
+  { id: 8, title: "倫理與課責", icon: "⚖️", desc: "行政責任、廉政、行政中立、裁量、監督", units: ["7-1", "7-2", "7-3"], color: "#7a4a5d" },
+  { id: 9, title: "臺灣行政體系", icon: "🇹🇼", desc: "中央地方、組織改造、行政法人、法規地圖", units: ["2-2", "6-9", "8-2"], color: "#8c4a3f" },
+  { id: 10, title: "現代治理", icon: "🌐", desc: "再造、治理、數位政府、開放政府、AI、國際", units: ["1-4", "1-5", "5-6", "6-7", "8-1", "8-3"], color: "#3f5d8c" },
+  { id: 11, title: "考試實戰", icon: "🏆", desc: "考古熱點、申論模板、陷阱、閃卡、查證中心", units: [], color: "#c47a4a" },
+];
+
+const RESOURCE_CATS = ["全部", "官方考綱與考古題", "臺灣法規與制度", "學校課程與學術", "考生筆記與模板", "考前重點與陷阱", "國外治理補充"];
+const RESOURCE_MAP = [
+  { title: "考選部考畢試題查詢平臺", url: "https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108090", cat: "官方考綱與考古題", author: "考選部", year: "持續更新", type: "官方平臺", coverage: "歷屆試題與標準答案", use: "考古題原卷練習", trust: "★★★★★ 官方", limit: "範例連結，進站依年度查詢" },
+  { title: "高考三級行政類科命題大綱彙編", url: "https://www.3people.com.tw/%E9%87%8D%E8%A6%81%E8%80%83%E8%A8%8A/%E7%B0%A1%E7%AB%A0/112/gov/%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E6%88%96%E7%89%B9%E8%80%83%E4%B8%89%E7%AD%89%E8%80%83%E8%A9%A6(%E8%A1%8C%E6%94%BF%E9%A1%9E%E7%A7%91)%E9%83%A8%E5%88%86%E6%87%89%E8%A9%A6%E5%B0%88%E6%A5%AD%E7%A7%91%E7%9B%AE%E5%91%BD%E9%A1%8C%E5%A4%A7%E7%B6%B1.pdf", cat: "官方考綱與考古題", author: "考選部大綱（彙編轉載）", year: "112 年彙編", type: "PDF", coverage: "七大命題綱要", use: "確認考試範圍", trust: "★★★★ 轉載官方", limit: "以考選部當年度公告為準" },
+  { title: "全國法規資料庫—公務人員行政中立法", url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=S0110036", cat: "臺灣法規與制度", author: "法務部", year: "現行版", type: "官方法規庫", coverage: "行政中立條文", use: "法規題查證", trust: "★★★★★ 官方", limit: "其他法規請在站內搜尋現行版" },
+  { title: "行政院組織改造資料", url: "https://www.dgpa.gov.tw/Uploads/public/Attachment/48121194610.pdf", cat: "臺灣法規與制度", author: "人事行政總處", year: "組改啟動說明", type: "官方 PDF", coverage: "組改法案與時程", use: "臺灣組改案例", trust: "★★★★★ 官方", limit: "後續調整以最新公告為準" },
+  { title: "數位發展部智慧政府新聞稿", url: "https://moda.gov.tw/press/press-releases/21828", cat: "臺灣法規與制度", author: "數位發展部", year: "近年", type: "官方新聞稿", coverage: "智慧政府、AI 人為覆核", use: "數位治理時事題", trust: "★★★★★ 官方", limit: "政策宣示性質，配法規閱讀" },
+  { title: "臺大行政學課程大綱", url: "https://course.ntu.edu.tw/en/courses/114-1/19893", cat: "學校課程與學術", author: "國立臺灣大學", year: "114-1 學期", type: "課程網頁", coverage: "環境、價值、核心功能", use: "老師重點對照", trust: "★★★★ 大學", limit: "單一課程觀點" },
+  { title: "成大政治學系課程結構", url: "https://www.polsci.ncku.edu.tw/course-university.asp", cat: "學校課程與學術", author: "國立成功大學", year: "現行", type: "課程網頁", coverage: "公共行政領域課程", use: "臺灣脈絡與課程地圖", trust: "★★★★ 大學", limit: "課程名稱非教材內容" },
+  { title: "Scribd《行政學 筆記》", url: USER_RESOURCES[0].url, cat: "考生筆記與模板", author: "未標示作者", year: "未標示", type: "線上筆記 OCR", coverage: "定義觀點、典範、縮寫、學派", use: "速查與口訣", trust: "★★ 筆記", limit: "OCR 錯字多，已校正；不可當定論" },
+  { title: "《行政學（1-48單元）》手寫筆記", url: USER_RESOURCES[1].url, cat: "考生筆記與模板", author: "未標示作者", year: "2013 掃描", type: "手寫掃描 PDF 38 頁", coverage: "48 單元圖表筆記", use: "手寫圖解對照複習", trust: "★★ 筆記", limit: "無文字層、年代舊；本站僅列連結" },
+  { title: "Yamol《行政學書本筆記》27 章", url: USER_RESOURCES[2].url, cat: "考生筆記與模板", author: "Yamol 筆記作者", year: "2019", type: "速讀 PDF 160 頁", coverage: "27 章＋97–108 年申論題", use: "速讀架構、申論模板、複習節奏", trust: "★★★ 筆記", limit: "年代較舊，法規須校正" },
+  { title: "考友社《行政學概要講義》第一回", url: USER_RESOURCES[3].url, cat: "考生筆記與模板", author: "社團法人考友社", year: "2014", type: "講義掃描 PDF 7 頁", coverage: "概要講義第一回", use: "入門對照", trust: "★★ 講義", limit: "無文字層、只見封面資訊；僅列連結" },
+  { title: "SlideShare《行政學筆記》", url: USER_RESOURCES[5].url, cat: "考生筆記與模板", author: "Teresa-Cai", year: "未標示（較舊）", type: "線上筆記文件", coverage: "三大理論、口訣、學者配對", use: "速記與配對練習", trust: "★★ 筆記", limit: "含錯字（NPA 誤植 NPM）已校正" },
+  { title: "《2020 行政學考前重點整理》許遠", url: USER_RESOURCES[4].url, cat: "考前重點與陷阱", author: "許遠（讀家補習班）", year: "2020", type: "考前重點 PDF 215 頁", coverage: "考點、學者比較、題型", use: "考前衝刺、陷阱整理", trust: "★★★ 補教整理", limit: "補習班觀點；2020 後法規另查" },
+  { title: "OpenStax American Government 3e Ch.15", url: "https://openstax.org/books/american-government-3e/pages/15-introduction", cat: "國外治理補充", author: "OpenStax（CC BY）", year: "現行版", type: "免費教科書", coverage: "美國官僚制與文官", use: "國外理論補充", trust: "★★★★ 學術免費", limit: "美國脈絡，與臺灣制度不同" },
+  { title: "OECD Government at a Glance 2023", url: "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/06/government-at-a-glance-2023_da193b0d/3d5c5d31-en.pdf", cat: "國外治理補充", author: "OECD", year: "2023", type: "免費報告 PDF", coverage: "治理、預算、數位、廉政指標", use: "國際比較補充", trust: "★★★★ 國際組織", limit: "指標不可直接取代臺灣法規" },
+];
+
+const CROSS_CHECKS = [
+  ["POSDCORB 七職能", "多源一致", "Scribd、SlideShare、2020 重點、Yamol 皆同：計畫組織用人指揮協調報告預算"],
+  ["Fayol POCCC＋OSCAR", "多源一致", "三份筆記一致；OSCAR 為組織五要素，與 POCCC 五功能分開記"],
+  ["Henry 五典範年代", "說法有別／需注意", "各筆記年份略有出入（典範三 1950–1970 等）；本站並列 Henry／吳定／Denhardt／Ostrom 四套，不混成一套"],
+  ["新公共行政英文縮寫", "已校正", "SlideShare 誤植 NPM；正確為 NPA（New Public Administration），NPM 是新公共管理"],
+  ["Goodnow 國家意志", "已校正", "筆記 OCR「過家意志」為誤；政治是國家意志表現、行政是執行"],
+  ["Weber 三權威與鐵的牢籠", "多源一致", "傳統→奇魅（超人）→法理權威；官僚理想型六特徵各源一致"],
+  ["Jun 公共利益八標準", "多源一致", "Scribd、SlideShare、2020 重點三源一致，口訣「非公民知開利理論」"],
+  ["Harmon 格道與三元責任", "多源一致", "2020 重點與 SlideShare 一致：回應性×自發性；政治/專業/個人責任"],
+  ["Downs 五種官僚人格", "單一來源、已採用", "僅 2020 重點詳述；與學術常識相符，標示來源年份"],
+  ["張金鑑 15M 細項", "說法有別／需注意", "各筆記列舉略有差異；本站只記概念與代表項，不逐字背誦"],
+  ["行政中立法規內容", "官方查證", "以全國法規資料庫現行條文為準，不採用筆記舊數字"],
+  ["組改與智慧政府現況", "官方查證", "以人事行政總處、數位發展部官方資料為準，筆記舊說法降級"],
+  ["無法查證的名言", "刪減不採用", "查不到原文者只標「代表主張」，不捏造成引言"],
+];
+
+const CORRECTIONS = [
+  ["NPM → NPA", "新公共行政是 New Public Administration（NPA）；NPM 是新公共管理"],
+  ["過家意志 → 國家意志", "Goodnow：政治是國家意志的表現，行政是國家意志的執行"],
+  ["譯名統一", "Barnard 巴納德、Simon 賽蒙、Follett 傅麗德、Gulick 古立克、Urwick 尤威克、Rosenbloom 羅聖朋、Frederickson 傅德瑞克生、Jun 全鍾燮"],
+  ["典範年代並列", "Henry、吳定、Denhardt、Ostrom 分法不同，網站並列標示不混用"],
+  ["精華保留原則", "定義一句話＋學者＋圖形關係＋易混淆＋考古問法＋口訣"],
+  ["刪減原則", "重複定義、過長擬答、OCR 亂碼、過時法規、無法查證名言一律刪減或降級標示"],
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="administrative-studies-progress-v1";
+let store={done:{},answers:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)store=Object.assign(store,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+let view={kind:"home"};let query="";let highOnly=false;let resCat="全部";
+let flashIdx=0,flashFlip=false,flashMode="scholar";
+let game={guess:null,guessMsg:"",score:0,match:null,matchMsg:"",order:[],picked:[],orderMsg:"",acro:null,acroMsg:"",acroScore:0};
+const chOf=u=>CHAPTERS.find(c=>c.id===u.ch)||CHAPTERS[0];
+const unitById=id=>UNITS.find(u=>u.id===id);
+const stars=n=>'<span class="stars" aria-label="'+n+' 顆星">'+ "★".repeat(n)+"☆".repeat(5-n)+'</span>';
+const doneCount=()=>UNITS.filter(u=>store.done[u.id]).length;
+const wrongList=()=>{const out=[];UNITS.forEach(u=>u.quiz.forEach((q,i)=>{const a=store.answers[u.id+"-"+i];if(a&&!a.correct)out.push({u,q,i,a});}));return out;};
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function go(v){view=v;render();window.scrollTo(0,0);}
+function navHtml(){
+ const items=[["學習地圖","home"],["學說・人物・名言","history"],["閃卡複習","flash"],["錯題 ("+wrongList().length+")","wrong"],["附錄工具","appendix"],["資源／查證中心","resources"]];
+ const active=view.kind==="unit"||view.kind==="path"||view.kind==="search"?"home":view.kind;
+ return items.map(([label,k])=>'<button type="button" class="'+(active===k?"on":"")+'" data-go="'+k+'">'+esc(label)+'</button>').join("");
+}
+function unitCard(u){
+ const done=store.done[u.id];
+ return '<button type="button" class="unit" data-unit="'+u.id+'"><span class="tag">單元 '+u.id+'</span>'+(done?'<span class="tag good">已完成</span>':"")+(u.stars>=5?'<span class="tag hot">高頻</span>':"")+'<br><b>'+esc(u.title)+'</b> '+stars(u.stars)+'<p>'+esc(u.one)+'</p><span class="tag">考綱：'+esc(chOf(u).title)+'</span></button>';
+}
+function homeHtml(){
+ const pct=Math.round(doneCount()/UNITS.length*100);
+ let h='<section class="hero"><h1>行政學，用圖記住</h1><p>以學習邏輯自由重組的 11 類地圖：'+UNITS.length+' 個圖解單元、'+SCHOLARS.length+' 位學者、'+TIMELINE.length+' 個歷史節點、名言牆與即時測驗。考選部七大命題綱要保留為每個單元的對照標籤；考試資訊以考選部當年度公告為準。學習進度只存在你自己的瀏覽器。</p></section>';
+ h+='<div class="stats"><div class="stat"><b>'+UNITS.length+'</b><span>圖解單元</span></div><div class="stat"><b>'+SCHOLARS.length+'</b><span>學者圖鑑</span></div><div class="stat"><b>'+doneCount()+' / '+UNITS.length+'</b><span>已完成單元（'+pct+'%）</span></div><div class="stat"><b>'+wrongList().length+'</b><span>待複習錯題</span></div></div>';
+ h+='<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>';
+ h+='<section class="card"><h2>價值光譜：一百年理論史</h2><div class="spectrum">'+[["效率","傳統／官僚"],["公平","新公共行政"],["績效","新公共管理"],["公民・公共利益","新公共服務／治理"]].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div><p class="muted small">後一個學派，常是對前一個價值缺口的反省。記住這條線，學者配對就不容易錯置。</p><button class="btn" data-go="history">看時間軸、人物圖鑑與名言牆 →</button></section>';
+ h+='<h2 class="serif">學習地圖（11 類自由重組）</h2><div class="grid">';
+ h+=LEARNING_PATHS.map(p=>{
+   const units=p.units.map(unitById).filter(Boolean);
+   const d=units.filter(u=>store.done[u.id]).length;
+   return '<button type="button" class="path" style="--c:'+p.color+'" data-path="'+p.id+'"><span class="num">第 '+p.id+' 類</span><b>'+esc(p.title)+'</b><p>'+esc(p.desc)+'</p>'+(units.length?'<span class="tag">'+units.length+' 個單元</span><span class="tag good">完成 '+d+'</span>':'<span class="tag hot">閃卡・錯題・申論・查證</span>')+'</button>';
+ }).join("");
+ h+='</div>';
+ h+='<section class="card"><h2>六份筆記資源，分類查證</h2><p class="muted">可讀取的 Scribd、Yamol 27 章速讀、2020 考前重點、SlideShare 筆記已原創整理成交叉比較、典範比較圖、英文縮寫記憶牆、公共利益矩陣與申論訓練庫；《行政學（1-48單元）》掃描檔無文字層、考友社講義只見封面，兩份僅列連結、未萃取內容、不捏造。說法不一處標示「說法有別」，查不到依據者不採用。</p><div class="row"><button class="btn primary" data-go="history">典範圖＋縮寫牆</button><button class="btn" data-go="resources">資源地圖／查證中心</button><button class="btn" data-go="appendix">申論訓練庫</button></div></section>';
+ h+='<section class="card"><h2>考選部七大綱（對照標籤）</h2><div class="chips">'+CHAPTERS.slice(0,7).map(c=>'<span class="tag">'+c.id+'. '+esc(c.title)+'</span>').join("")+'</div><p class="muted small">學習順序不再被大綱綁住；每個單元頁都標示對應考綱，附錄有完整對照表。</p></section>';
+ return h;
+}
+function pathHtml(id){
+ const p=LEARNING_PATHS.find(x=>x.id===id);
+ if(!p)return homeHtml();
+ let h='<button class="btn back" data-go="home">← 回學習地圖</button><h1 class="serif">'+esc(p.title)+'</h1><p class="muted">'+esc(p.desc)+'</p>';
+ if(p.id===11){
+   h+='<div class="grid2">'
+   +'<button class="unit" data-go="flash"><b>速讀閃卡</b><p>學者、單元一句話與口訣翻卡複習</p></button>'
+   +'<button class="unit" data-go="wrong"><b>錯題複習（'+wrongList().length+'）</b><p>答錯的題目自動收集，附解析</p></button>'
+   +'<button class="unit" data-go="appendix"><b>申論模板＋訓練庫</b><p>定義→學者→比較→臺灣案例→批判／結論</p></button>'
+   +'<button class="unit" data-go="resources"><b>資源地圖／查證中心</b><p>可信度、交叉比較與校正紀錄</p></button>'
+   +'<button class="unit" data-high="1"><b>★ 高頻重點</b><p>只看五星單元與學者</p></button>'
+   +'<button class="unit" data-go="history"><b>猜人物／配對／排序</b><p>用小遊戲檢驗記憶</p></button></div>';
+   return h;
+ }
+ const units=p.units.map(unitById).filter(Boolean);
+ h+='<div class="grid2">'+units.map(unitCard).join("")+'</div>';
+ if(p.id===2)h+='<section class="card"><h2>接著看</h2><p class="muted">理論演進的完整時間軸、學者圖鑑、典範比較與縮寫牆都在「學說・人物・名言」。</p><button class="btn primary" data-go="history">前往學說人物 →</button></section>';
+ return h;
+}
+function diagramHtml(u){
+ const cls=u.diagram==="matrix"||u.diagram==="quadrant"?"nodes c4":u.diagram==="compare"||u.diagram==="cards"?"nodes c2":"nodes flow";
+ if(u.diagram==="spectrum")return '<div class="diagram spectrumbar">'+u.nodes.map(n=>'<div class="node"><b>'+esc(n[0])+'</b><span>'+esc(n[1])+'</span></div>').join("")+'</div>';
+ return '<div class="diagram '+cls+'">'+u.nodes.map(n=>'<div class="node"><b>'+esc(n[0])+'</b><span>'+esc(n[1])+'</span></div>').join("")+'</div>';
+}
+function quizHtml(u){
+ return u.quiz.map((q,i)=>{
+  const a=store.answers[u.id+"-"+i];
+  let h='<div class="quiz"><b>測驗 '+(i+1)+'.</b> '+esc(q.q)+'<div class="opts">';
+  h+=q.opts.map((o,j)=>{
+    let cls="opt";if(a){if(j===q.ans)cls+=" right";else if(j===a.chosen)cls+=" wrong";}
+    return '<button type="button" class="'+cls+'" data-quiz="'+u.id+'|'+i+'|'+j+'">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>';
+  }).join("");
+  h+='</div>';
+  if(a)h+='<div class="exp">'+(a.correct?"<b>答對了。</b>":"<b>答錯，已加入錯題複習。</b>")+" "+esc(q.exp)+'</div>';
+  return h+'</div>';
+ }).join("");
+}
+function unitHtml(id){
+ const u=unitById(id);if(!u)return homeHtml();
+ const ch=chOf(u);const idx=UNITS.indexOf(u);const prev=UNITS[idx-1],next=UNITS[idx+1];
+ let h='<button class="btn back" data-go="home">← 回學習地圖</button>';
+ h+='<p class="small muted">單元 '+u.id+' <span class="tag">考綱對照：'+esc(ch.title)+'</span><span class="tag">查證：多源整理・法規以官方為準</span></p>';
+ h+='<h1 class="serif">'+esc(u.title)+' '+stars(u.stars)+'</h1><div class="callout good"><b>一句話：</b>'+esc(u.one)+'</div>';
+ h+='<section class="card"><h2>'+esc(u.diagramTitle)+'</h2>'+diagramHtml(u)+'</section>';
+ h+='<section class="card"><h2>短重點</h2><ul class="tight">'+u.points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>';
+ h+='<h3>延伸子題</h3>'+u.subs.map(s=>'<p><b>'+esc(s[0])+'：</b>'+esc(s[1])+'</p>').join("")+'</section>';
+ h+='<section class="card"><h2>易混淆對照</h2><div class="compare"><div class="node"><b>'+esc(u.confuse[0])+'</b></div><div class="vs">≠</div><div class="node"><b>'+esc(u.confuse[1])+'</b></div></div><p>'+esc(u.confuse[2])+'</p></section>';
+ h+='<div class="callout"><b>口訣：</b>'+esc(u.mnemonic)+'</div>';
+ h+='<div class="callout warn"><b>考古題陷阱：</b>'+esc(u.trap)+'</div>';
+ h+='<section class="card"><h2>老師重點</h2><p>'+esc(u.teacher)+'</p><h3>本章申論骨架</h3><p>'+esc(ch.essay)+'</p><p class="muted small">本章熱點：'+esc(ch.hot)+'</p></section>';
+ h+='<section class="card"><h2>即時測驗（2 題）</h2>'+quizHtml(u)+'</section>';
+ h+='<div class="row"><button class="btn '+(store.done[u.id]?"":"primary")+'" data-done="'+u.id+'">'+(store.done[u.id]?"已完成（點此取消）":"標記完成")+'</button></div>';
+ h+='<div class="row">'+(prev?'<button class="btn" data-unit="'+prev.id+'">← '+esc(prev.title)+'</button>':"<span></span>")+(next?'<button class="btn" data-unit="'+next.id+'">'+esc(next.title)+' →</button>':"<span></span>")+'</div>';
+ return h;
+}
+function scholarCard(s){
+ return '<article class="card" style="margin:0"><span class="tag">'+esc(s.era)+'</span><span class="tag">'+esc(s.school)+'</span><h3 style="margin:6px 0">'+esc(s.name)+'</h3><p class="small muted">'+esc(s.work)+'</p><p>'+esc(s.claim)+'</p><p><span class="tag hot">'+esc(s.keywords)+'</span></p><p class="small"><b>陷阱：</b>'+esc(s.trap)+'<br><b>對照：</b>'+esc(s.contrast)+'</p></article>';
+}
+function newGuess(){const s=SCHOLARS[Math.floor(Math.random()*SCHOLARS.length)];const opts=shuffle([s].concat(shuffle(SCHOLARS.filter(x=>x!==s)).slice(0,3)));game.guess={s,opts};game.guessMsg="";}
+function newMatch(){const s=SCHOLARS[Math.floor(Math.random()*SCHOLARS.length)];const opts=shuffle([s].concat(shuffle(SCHOLARS.filter(x=>x!==s)).slice(0,3)));game.match={s,opts};game.matchMsg="";}
+function newOrder(){const start=Math.floor(Math.random()*(TIMELINE.length-5));const seq=TIMELINE.slice(start,start+5);game.order=seq;game.picked=[];game.orderMsg="依年代先後，依序點選 5 個節點。";}
+function newAcro(){const a=ACRONYMS[Math.floor(Math.random()*ACRONYMS.length)];const opts=shuffle([a].concat(shuffle(ACRONYMS.filter(x=>x!==a)).slice(0,3)));game.acro={a,opts};game.acroMsg="";}
+function gamesHtml(){
+ if(!game.guess)newGuess();if(!game.match)newMatch();if(!game.order.length)newOrder();if(!game.acro)newAcro();
+ let h='<section class="card"><h2>小遊戲檢驗記憶（得分 '+game.score+'）</h2>';
+ h+='<h3>猜人物：這是誰的主張？</h3><p>「'+esc(game.guess.s.claim)+'」</p><div class="opts">'+game.guess.opts.map(o=>'<button class="opt" data-guess="'+esc(o.name)+'">'+esc(o.name)+'</button>').join("")+'</div>'+(game.guessMsg?'<div class="exp">'+esc(game.guessMsg)+'</div>':"")+'<div class="row"><button class="btn" data-newgame="guess">換一題</button></div>';
+ h+='<h3>學者—關鍵字配對：「'+esc(game.match.s.keywords)+'」屬於誰？</h3><div class="opts">'+game.match.opts.map(o=>'<button class="opt" data-match="'+esc(o.name)+'">'+esc(o.name)+'</button>').join("")+'</div>'+(game.matchMsg?'<div class="exp">'+esc(game.matchMsg)+'</div>':"")+'<div class="row"><button class="btn" data-newgame="match">換一題</button></div>';
+ const shuffled=shuffle(game.order);
+ h+='<h3>年代排序</h3><p class="muted small">'+esc(game.orderMsg)+' 已選：'+game.picked.map(x=>esc(x.title)).join(" → ")+'</p><div class="chips">'+shuffled.map(n=>'<button class="chip" data-order="'+esc(n.title)+'" '+(game.picked.includes(n)?"disabled":"")+'>'+esc(n.title)+'</button>').join("")+'</div><div class="row"><button class="btn" data-newgame="order">換一組</button></div>';
+ h+='</section>';
+ return h;
+}
+function acronymHtml(){
+ if(!game.acro)newAcro();
+ let h='<section class="card"><h2>英文縮寫記憶牆</h2><p class="muted">高頻縮寫字母卡：先看字母拆解，再做配對測驗。</p><div class="grid2">';
+ h+=ACRONYMS.map(a=>'<article class="card" style="margin:0"><div class="acro">'+esc(a.code)+'</div><p class="small muted">'+esc(a.who)+'</p><div class="letters">'+a.parts.map(p=>'<span class="letter"><b>'+esc(p[0])+'</b>'+esc(p[1])+'</span>').join("")+'</div><p class="small"><b>記憶提示：</b>'+esc(a.tip)+'</p></article>').join("");
+ h+='</div><h3>縮寫配對測驗（得分 '+game.acroScore+'）：「'+esc(game.acro.a.code)+'」是誰的理論／歸納？</h3><div class="opts">'+game.acro.opts.map(o=>'<button class="opt" data-acro="'+esc(o.code)+'">'+esc(o.who)+'</button>').join("")+'</div>'+(game.acroMsg?'<div class="exp">'+esc(game.acroMsg)+'</div>':"")+'<div class="row"><button class="btn" data-newgame="acro">換一題</button></div></section>';
+ return h;
+}
+function paradigmsHtml(){
+ let h='<section class="card"><h2>典範比較圖（四種劃分對照）</h2><p class="muted">Kuhn 典範：常態→異例→危機→革命。同一段行政學史，不同學者切出不同地圖；申論先點名你用哪種劃分。Henry 五典範、吳定三時期、Denhardt 四典範與 Ostrom 傳統／民主典範並列，不混成一套。</p>';
+ PARADIGMS.forEach(p=>{
+   h+='<h3>'+esc(p.name)+'</h3><div class="tblwrap"><table><thead><tr><th>時期／典範</th><th>名稱</th><th>代表與重點</th></tr></thead><tbody>'+p.rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td></tr>').join("")+'</tbody></table></div>';
+ });
+ return h+'</section>';
+}
+function publicnessHtml(){
+ let h='<section class="card"><h2>公共性／公共利益學者矩陣</h2><div class="tblwrap"><table><thead><tr><th>學者</th><th>判準／模式</th><th>一句話</th></tr></thead><tbody>';
+ h+=PUBLICNESS_ROWS.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join("");
+ h+='</tbody></table></div><h3>Jun 全鍾燮公共利益八標準（口訣：非公民知開利理論）</h3><div class="chips">'+JUN_EIGHT.map((x,i)=>'<span class="tag">'+(i+1)+'. '+esc(x)+'</span>').join("")+'</div>';
+ h+='<h3>Harmon 行政類型格道（回應性 × 自發性）</h3><div class="nodes c4">'+HARMON_GRID.map(g=>'<div class="node"><b>'+esc(g[0])+'</b><span>'+esc(g[1])+'</span></div>').join("")+'</div>';
+ h+='<p class="muted small">中間另有「回應型」（中回應×中自發，戰術性參與政策）。Goodsell 公共利益四功能：凝聚、合法、授權、代表；五面向 5M 見縮寫牆。</p></section>';
+ return h;
+}
+function historyHtml(){
+ let h='<h1 class="serif" style="margin-top:22px">學說・人物・歷史</h1><p class="muted">四欄對照記憶：人物 — 學說 — 名言 — 關鍵字。名言嚴格區分「原文短引」與「代表主張」，無法查證原文者不捏造成引言。</p>';
+ h+='<section class="card"><h2>歷史發展時間軸（'+TIMELINE.length+' 節點）</h2><div class="timeline">'+TIMELINE.map(n=>'<article class="tnode"><span class="yr">'+esc(n.year)+'</span> <b>'+esc(n.title)+'</b><p class="small muted">'+esc(n.person)+'｜價值：'+esc(n.value)+'</p><p><b>解決的問題：</b>'+esc(n.problem)+'<br><b>反省前說：</b>'+esc(n.reflect)+'<br><b>考試問法：</b>'+esc(n.exam)+'</p></article>').join("")+'</div></section>';
+ h+=gamesHtml();
+ h+='<h2 class="serif">學者圖鑑（'+SCHOLARS.length+' 位）</h2><div class="grid2">'+SCHOLARS.map(scholarCard).join("")+'</div>';
+ h+='<section class="card"><h2>名言牆</h2><div class="grid2">'+QUOTES.map(q=>'<article class="card" style="margin:0"><span class="tag '+(q.kind==="原文短引"?"good":"hot")+'">'+esc(q.kind)+'</span><p class="quote">「'+esc(q.text)+'」</p><p class="small muted">'+esc(q.person)+'｜'+esc(q.source)+'</p><p>'+esc(q.plain)+'</p><p class="small"><b>申論用法：</b>'+esc(q.use)+'</p></article>').join("")+'</div></section>';
+ h+=paradigmsHtml()+acronymHtml()+publicnessHtml();
+ return h;
+}
+function flashCards(){
+ if(flashMode==="unit")return UNITS.map(u=>({front:u.title,back:u.one+"｜口訣："+u.mnemonic,sub:"單元 "+u.id}));
+ if(flashMode==="acro")return ACRONYMS.map(a=>({front:a.code,back:a.who+"："+a.parts.map(p=>p[0]+"="+p[1]).join("、"),sub:a.tip}));
+ return SCHOLARS.map(s=>({front:s.name,back:s.claim+"｜關鍵字："+s.keywords,sub:s.era+"・"+s.school+"・"+s.work}));
+}
+function flashHtml(){
+ const cards=flashCards();flashIdx=((flashIdx%cards.length)+cards.length)%cards.length;const c=cards[flashIdx];
+ let h='<h1 class="serif" style="margin-top:22px;text-align:center">閃卡快速複習</h1><div class="chips" style="justify-content:center">'+[["scholar","學者"],["unit","單元口訣"],["acro","縮寫"]].map(m=>'<button class="chip '+(flashMode===m[0]?"on":"")+'" data-flashmode="'+m[0]+'">'+m[1]+'</button>').join("")+'</div>';
+ h+='<p class="muted" style="text-align:center">第 '+(flashIdx+1)+' / '+cards.length+' 張，點卡片翻面</p>';
+ h+='<button type="button" class="flash" data-flip="1" aria-label="閃卡，點此翻面"><span class="tag">'+esc(c.sub)+'</span>'+(flashFlip?'<span>'+esc(c.back)+'</span>':'<span class="front">'+esc(c.front)+'</span><span class="muted">點一下看答案</span>')+'</button>';
+ h+='<div class="row"><button class="btn" data-flashnav="-1">← 上一張</button><button class="btn" data-flashrand="1">隨機</button><button class="btn primary" data-flashnav="1">下一張 →</button></div>';
+ return h;
+}
+function wrongHtml(){
+ const list=wrongList();
+ let h='<h1 class="serif" style="margin-top:22px">錯題複習（'+list.length+'）</h1>';
+ if(!list.length)return h+'<div class="card"><p style="text-align:center" class="muted">目前沒有錯題。去任一單元做測驗，答錯的題目會收集在這裡。</p><div class="row"><button class="btn primary" data-go="home">去學習地圖</button></div></div>';
+ h+=list.map(({u,q,i,a})=>'<article class="card"><span class="tag">單元 '+u.id+' '+esc(u.title)+'</span><p><b>'+esc(q.q)+'</b></p><p>你的答案：<span style="color:var(--bad)">'+esc(q.opts[a.chosen])+'</span><br>正確答案：<span style="color:var(--good)"><b>'+esc(q.opts[q.ans])+'</b></span></p><div class="exp">'+esc(q.exp)+'</div><div class="row"><button class="btn" data-unit="'+u.id+'">回單元重做</button><button class="btn" data-clearwrong="'+u.id+'|'+i+'">已懂，移除</button></div></article>').join("");
+ return h;
+}
+function appendixHtml(){
+ let h='<h1 class="serif" style="margin-top:22px">附錄工具</h1>';
+ h+='<section class="card"><h2>理論比較：傳統行政／新公共管理／新公共服務・治理</h2><div class="tblwrap"><table><thead><tr><th>面向</th><th>傳統公共行政</th><th>新公共管理</th><th>新公共服務／治理</th></tr></thead><tbody>'
+ +[["政府角色","操槳者","領航者","服務者／促成者"],["對象","選民／委託者","顧客","公民"],["核心價值","效率、依法","績效、競爭","公共利益、參與"],["課責","層級","市場與績效","多面向"],["裁量","有限、依法","充分授能","受約束、多面負責"]].map(r=>'<tr>'+r.map((c,i)=>i===0?'<td><b>'+esc(c)+'</b></td>':'<td>'+esc(c)+'</td>').join("")+'</tr>').join("")
+ +'</tbody></table></div></section>';
+ h+='<section class="card"><h2>臺灣法規地圖</h2><div class="grid2">'+LAWS.map(l=>'<div class="node"><b>'+esc(l[0])+'</b><span>'+esc(l[1])+'</span></div>').join("")+'</div><p class="muted small">條文請至全國法規資料庫查現行版（查證日 2026-12-17），勿背過時數字。</p></section>';
+ h+='<section class="card"><h2>考古題高頻關鍵字（點選搜尋）</h2><div class="chips">'+KEYWORDS.map(k=>'<button class="chip" data-keyword="'+esc(k)+'">'+esc(k)+'</button>').join("")+'</div></section>';
+ h+='<section class="card"><h2>申論模板</h2>'+ESSAY_TEMPLATES.map(t=>'<p><b>'+esc(t[0])+'：</b>'+esc(t[1])+'</p>').join("")
+ +'<h3>常見陷阱</h3><ul class="tight"><li>學者配對錯置（Simon↔Lindblom、Waldo↔新公共管理）</li><li>新公共行政（NPA，公平）與新公共管理（NPM，績效）混淆</li><li>把效率當唯一價值，忽略公平、課責與依法行政</li><li>民營化／委外後以為政府責任消失</li><li>背過時法規數字，不查現行官方條文</li></ul></section>';
+ h+='<section class="card"><h2>申論訓練庫（題型 × 骨架）</h2><p class="muted">通用骨架：定義 → 學者 → 比較 → 臺灣案例 → 批判／結論。</p>'+ESSAY_TRAINING.map(t=>'<article class="card" style="margin:10px 0"><b>'+esc(t[0])+'</b><p>'+esc(t[1])+'</p><p class="small muted">例題方向：'+esc(t[2])+'</p></article>').join("")+'</section>';
+ h+=publicnessHtml();
+ h+='<section class="card"><h2>考選部七大綱對照表（附錄）</h2><div class="tblwrap"><table><thead><tr><th>大綱</th><th>範圍</th><th>心智圖</th><th>申論骨架</th></tr></thead><tbody>'
+ +CHAPTERS.map(c=>'<tr><td><b>'+c.id+'. '+esc(c.title)+'</b></td><td>'+esc(c.sub)+'</td><td>'+c.mind.map(esc).join("、")+'</td><td>'+esc(c.essay)+'</td></tr>').join("")
+ +'</tbody></table></div><p class="muted small">第八類「跨章專題」為本站補充（數位／AI／開放政府），非考綱原列。</p></section>';
+ h+='<section class="card"><h2>半年學習路線</h2>'+ROUTE.map(r=>'<p><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</p>').join("")+'</section>';
+ h+='<section class="card"><h2>免費官方與學術資源</h2><ul class="tight">'+RESOURCES.map(r=>'<li><a href="'+esc(r[1])+'" target="_blank" rel="noopener noreferrer">'+esc(r[0])+'</a><br><span class="muted small">'+esc(r[2])+'</span></li>').join("")+'</ul></section>';
+ h+='<p class="muted small">本站內容為原創整理，未整段複製教科書、筆記或補習班講義；國外資源僅作補充，制度脈絡與臺灣不同，不能取代臺灣法規與考綱。來源查證日：2026-12-17。</p>';
+ return h;
+}
+function resourcesHtml(){
+ let h='<h1 class="serif" style="margin-top:22px">資源地圖／查證中心</h1><p class="muted">資源分門別類、交叉比較正確性：多源一致才採用為定論；說法有別並列標示；單一筆記、查不到依據者標示限制或刪減。法規制度以現行官方免費來源校正。其中兩份掃描／封面資源（48 單元手寫筆記、考友社講義）無文字層，僅列連結，未萃取其內容。</p>';
+ h+='<div class="chips">'+RESOURCE_CATS.map(c=>'<button class="chip '+(resCat===c?"on":"")+'" data-rescat="'+esc(c)+'">'+esc(c)+'</button>').join("")+'</div>';
+ const list=RESOURCE_MAP.filter(r=>resCat==="全部"||r.cat===resCat);
+ h+='<div class="grid2">'+list.map(r=>'<article class="card" style="margin:0"><span class="tag">'+esc(r.cat)+'</span><span class="tag hot">'+esc(r.trust)+'</span><h3 style="margin:8px 0"><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a></h3><p class="small muted">'+esc(r.author)+'｜'+esc(r.year)+'｜'+esc(r.type)+'</p><p><b>涵蓋：</b>'+esc(r.coverage)+'<br><b>用法：</b>'+esc(r.use)+'<br><b>限制：</b>'+esc(r.limit)+'</p></article>').join("")+'</div>';
+ h+='<section class="card"><h2>你提供的 6 個資源（原樣連結）</h2>'+USER_RESOURCES.map((r,i)=>'<article class="card" style="margin:10px 0"><span class="tag">資源 '+(i+1)+'</span><h3 style="margin:6px 0"><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a></h3><p class="small muted">'+esc(r.type)+'</p><p><b>本站用法：</b>'+esc(r.use)+'<br><b>查證狀態：</b>'+esc(r.status)+'<br><b>注意：</b>'+esc(r.note)+'</p></article>').join("")+'</section>';
+ h+='<section class="card"><h2>交叉比較結果</h2>'+CROSS_CHECKS.map(c=>{
+   const cls=c[1]==="多源一致"?"good":c[1]==="官方查證"?"good":"hot";
+   return '<p><span class="tag '+cls+'">'+esc(c[1])+'</span> <b>'+esc(c[0])+'</b><br><span class="muted small">'+esc(c[2])+'</span></p>';
+ }).join("")+'</section>';
+ h+='<section class="card"><h2>校正紀錄</h2>'+CORRECTIONS.map(c=>'<p><b>'+esc(c[0])+'</b><br><span class="muted small">'+esc(c[1])+'</span></p>').join("")+'</section>';
+ h+='<section class="card"><h2>Yamol 27 章對照本站分類</h2><div class="tblwrap"><table><thead><tr><th>筆記章節主題</th><th>本站歸類</th></tr></thead><tbody>'+YAMOL_MAP.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join("")+'</tbody></table></div></section>';
+ return h;
+}
+function searchHtml(){
+ const q=query.trim().toLowerCase();
+ let units=UNITS.filter(u=>!highOnly||u.stars>=5);
+ let scholars=SCHOLARS.slice();
+ if(q){
+   units=units.filter(u=>(u.title+u.one+u.points.join("")+u.mnemonic+chOf(u).title).toLowerCase().includes(q));
+   scholars=scholars.filter(s=>(s.name+s.school+s.claim+s.keywords+s.work).toLowerCase().includes(q));
+ }
+ let h='<h1 class="serif" style="margin-top:22px">'+(highOnly?"★ 高頻重點":"搜尋結果")+(query?'：「'+esc(query)+'」':"")+'</h1>';
+ h+='<h2 class="serif">單元（'+units.length+'）</h2>'+(units.length?'<div class="grid2">'+units.map(unitCard).join("")+'</div>':'<p class="muted">沒有符合的單元，換個關鍵字試試。</p>');
+ h+='<h2 class="serif">學者（'+scholars.length+'）</h2>'+(scholars.length?'<div class="grid2">'+scholars.map(scholarCard).join("")+'</div>':'<p class="muted">沒有符合的學者。</p>');
+ return h;
+}
+function render(){
+ $("#nav").innerHTML=navHtml();
+ $("#highBtn").className="btn"+(highOnly?" on":"");
+ let h="";
+ if(view.kind==="home")h=homeHtml();
+ else if(view.kind==="path")h=pathHtml(view.id);
+ else if(view.kind==="unit")h=unitHtml(view.id);
+ else if(view.kind==="history")h=historyHtml();
+ else if(view.kind==="flash")h=flashHtml();
+ else if(view.kind==="wrong")h=wrongHtml();
+ else if(view.kind==="appendix")h=appendixHtml();
+ else if(view.kind==="resources")h=resourcesHtml();
+ else if(view.kind==="search")h=searchHtml();
+ h+='<footer>行政學學習網站（公開分享版）・內容為原創整理，法規與考試資訊以考選部、全國法規資料庫等官方來源為準・進度與答題只存在你自己的瀏覽器，不上傳、不共用。</footer>';
+ $("#app").innerHTML=h;
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-go],[data-unit],[data-path],[data-quiz],[data-done],[data-flip],[data-flashnav],[data-flashrand],[data-flashmode],[data-clearwrong],[data-keyword],[data-rescat],[data-guess],[data-match],[data-order],[data-acro],[data-newgame],[data-high]");
+ if(!t)return;
+ const d=t.dataset;
+ if(d.go)go({kind:d.go});
+ else if(d.unit)go({kind:"unit",id:d.unit});
+ else if(d.path)go({kind:"path",id:Number(d.path)});
+ else if(d.high){highOnly=true;go({kind:"search"});}
+ else if(d.keyword){query=d.keyword;$("#q").value=query;highOnly=false;go({kind:"search"});}
+ else if(d.rescat){resCat=d.rescat;render();}
+ else if(d.done){store.done[d.done]=!store.done[d.done];if(!store.done[d.done])delete store.done[d.done];save();render();}
+ else if(d.quiz){const [uid,i,j]=d.quiz.split("|");const u=unitById(uid);const q=u.quiz[Number(i)];store.answers[uid+"-"+i]={chosen:Number(j),correct:Number(j)===q.ans};save();render();}
+ else if(d.clearwrong){const [uid,i]=d.clearwrong.split("|");delete store.answers[uid+"-"+i];save();render();}
+ else if(d.flip){flashFlip=!flashFlip;render();}
+ else if(d.flashnav){flashIdx+=Number(d.flashnav);flashFlip=false;render();}
+ else if(d.flashrand){flashIdx=Math.floor(Math.random()*flashCards().length);flashFlip=false;render();}
+ else if(d.flashmode){flashMode=d.flashmode;flashIdx=0;flashFlip=false;render();}
+ else if(d.newgame){if(d.newgame==="guess")newGuess();if(d.newgame==="match")newMatch();if(d.newgame==="order")newOrder();if(d.newgame==="acro")newAcro();render();}
+ else if(d.guess){if(d.guess===game.guess.s.name){game.score++;game.guessMsg="答對："+game.guess.s.name+"（"+game.guess.s.school+"）";}else game.guessMsg="答錯，正確是 "+game.guess.s.name+"。";render();}
+ else if(d.match){if(d.match===game.match.s.name){game.score++;game.matchMsg="答對："+game.match.s.name+"。";}else game.matchMsg="答錯，正確是 "+game.match.s.name+"。";render();}
+ else if(d.acro){if(d.acro===game.acro.a.code){game.acroScore++;game.acroMsg="答對："+game.acro.a.code+" — "+game.acro.a.who+"。";}else game.acroMsg="答錯，正確是「"+game.acro.a.who+"」。";render();}
+ else if(d.order){
+   const node=game.order.find(n=>n.title===d.order);
+   if(node&&!game.picked.includes(node)){
+     const expected=game.order[game.picked.length];
+     if(node===expected){game.picked.push(node);game.orderMsg=game.picked.length===game.order.length?"全部正確，年代順序記住了。":"正確，繼續下一個。";if(game.picked.length===game.order.length)game.score++;}
+     else game.orderMsg="順序不對：下一個應是「"+expected.title+"」（"+expected.year+"）。已選進度保留。";
+   }
+   render();
+ }
+});
+let searchTimer=null;
+$("#q").addEventListener("input",e=>{query=e.target.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>{if(query.trim())go({kind:"search"});else if(view.kind==="search")go({kind:"home"});},250);});
+$("#highBtn").addEventListener("click",()=>{highOnly=!highOnly;go({kind:highOnly?"search":"home"});});
+render();
+
+</script>
+</body>
+</html>
