@@ -178,14 +178,82 @@ section{padding:52px 0 8px}
 footer{margin-top:70px;background:var(--ink);color:#cfe0da;padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 footer h3{color:#fff;margin:0 0 8px;font-size:24px}
 footer p,footer li{font-size:15px}
+/* ---- 頁籤 ---- */
+.tabs{display:flex;gap:6px;background:var(--teal-soft);border-radius:999px;padding:4px;flex:none}
+.tabs button{font:inherit;font-weight:900;font-size:14.5px;border:none;background:transparent;color:var(--pine);border-radius:999px;padding:8px 18px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--pine);color:#fff;box-shadow:0 4px 12px rgba(18,67,63,.25)}
+.tabs button.on.novel-tab{background:var(--coral)}
+body[data-view="novel"] .navlinks{display:none}
+body[data-view="novel"] #view-study{display:none}
+body[data-view="study"] #view-novel{display:none}
+#read-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--amber),var(--coral));z-index:80;transition:width .15s}
+body[data-view="study"] #read-progress{display:none}
+/* ---- 歷史小說 ---- */
+.novel-hero{background:var(--pine);color:#eaf3f0;padding:56px 0 46px;position:relative;overflow:hidden}
+.novel-hero::after{content:"1887";position:absolute;right:-10px;bottom:-46px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:190px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none}
+.novel-hero .eyebrow{color:var(--amber)}
+.novel-hero h1{font-size:clamp(36px,6vw,58px);margin:12px 0 14px;max-width:14em}
+.novel-hero p{max-width:40em;color:#cfe0da;font-size:17px;margin:0 0 24px;position:relative;z-index:1}
+.novel-hero .btn.solid{background:var(--coral);border-color:var(--coral)}
+.novel-hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+.novel-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;position:relative;z-index:1}
+.novel-meta div b{display:block;font-size:28px;font-family:"Noto Serif TC",serif;color:#fff}
+.novel-meta div span{font-size:13px;color:#a9c4bb;font-weight:700}
+.volumes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.volume{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.volume i{font-style:normal;font-weight:900;color:var(--coral);font-size:12px;letter-spacing:.1em}
+.volume b{display:block;font-family:"Noto Serif TC",serif;font-size:17px;margin:4px 0}
+.volume span{font-size:13px;color:var(--muted)}
+.volume.current{border:2px solid var(--coral);background:var(--coral-soft)}
+.toc-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:16px}
+.toc-cell{border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;background:var(--card);color:var(--muted);font-size:12px;font-weight:700}
+.toc-cell b{display:block;font-family:"Noto Serif TC",serif;font-size:17px;color:var(--pine)}
+.toc-cell.done{background:var(--pine);border-color:var(--pine);color:#ffd9cf;cursor:pointer}
+.toc-cell.done b{color:#fff}
+.book{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 24px 60px rgba(18,67,63,.16),inset 4px 0 0 var(--teal-soft);padding:clamp(30px,6vw,64px) clamp(22px,7vw,72px)}
+.book .kicker{text-align:center;font-weight:900;letter-spacing:.3em;font-size:13px;color:var(--coral)}
+.book h2.ch-title{text-align:center;font-size:clamp(28px,5vw,40px);margin:14px 0 6px}
+.book .ch-sub{text-align:center;color:var(--muted);font-size:14.5px;margin:0}
+.ornament{display:flex;align-items:center;gap:14px;margin:26px auto;max-width:320px;color:var(--amber)}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:var(--line)}
+.ornament span{font-size:15px;letter-spacing:.4em}
+.epigraph{max-width:30em;margin:0 auto 34px;text-align:center;font-family:"Noto Serif TC",serif;font-size:17.5px;color:var(--pine);line-height:1.9}
+.epigraph small{display:block;margin-top:8px;font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.book h3.scene{font-size:21px;margin:44px 0 18px;display:flex;align-items:baseline;gap:12px}
+.book h3.scene i{font-style:normal;color:var(--coral);font-size:14px;letter-spacing:.2em;white-space:nowrap}
+.book p.prose{font-family:"Noto Serif TC",serif;font-size:18px;line-height:2.05;text-indent:2em;margin:0 0 1.1em;color:#1d2b27;text-align:justify}
+.book p.prose.no-indent{text-indent:0}
+.book p.prose.dialogue{text-indent:0;padding-left:2em}
+.book p.prose.first::first-letter{font-size:3.1em;font-weight:900;color:var(--pine);float:left;line-height:1;padding:6px 12px 0 0}
+.scene-break{text-align:center;color:var(--amber);letter-spacing:1em;margin:34px 0;font-size:14px}
+.book .end-note{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;font-size:14.5px;color:var(--muted)}
+.book .end-note b{color:var(--pine)}
+.next-preview{max-width:780px;margin:22px auto 0;background:var(--ink);color:#cfe0da;border-radius:20px;padding:28px 30px}
+.next-preview h3{color:#fff;margin:0 0 10px;font-size:23px}
+.next-preview p{margin:0 0 8px;font-size:15.5px}
+.next-preview .foreshadow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.next-preview .foreshadow span{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700}
+.reader-bar{max-width:780px;margin:0 auto 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.reader-bar .spacer{flex:1}
+.reader-bar button{font:inherit;font-weight:900;font-size:14px;border:1.5px solid var(--pine);background:transparent;color:var(--pine);border-radius:999px;padding:9px 18px;cursor:pointer}
+.reader-bar button.solid{background:var(--pine);color:#fff}
+.reader-bar .pct{font-weight:900;color:var(--coral);font-size:14px}
+@media(max-width:900px){.volumes{grid-template-columns:repeat(2,1fr)}.toc-grid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){.tabs button{padding:8px 13px;font-size:13.5px}.book p.prose{font-size:17px;line-height:1.95}.volumes{grid-template-columns:1fr}.novel-hero::after{font-size:120px}}
 @media(max-width:900px){.hero-grid,.core-wrap{grid-template-columns:1fr}.topics,.grid3,.flash-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr 1fr}.evo,.stages{grid-template-columns:1fr 1fr}.evo .step::after{display:none}.images5{grid-template-columns:repeat(2,1fr)}.spines{flex-wrap:wrap}.spine{min-height:104px;flex:1 1 26%}}
 @media(max-width:560px){.topics,.grid3,.grid2,.quad,.flash-grid,.opts,.evo,.stages,.images5,.timeline{grid-template-columns:1fr}.brand{display:none}.hero{padding-top:34px}.flash{height:185px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
+<body data-view="study">
+<div id="read-progress"></div>
 <nav><div class="wrap"><div class="brand">行政學<b>圖像</b>地圖</div>
+<div class="tabs" role="tablist" aria-label="頁籤">
+<button type="button" role="tab" id="tab-study" class="on" aria-selected="true">學習地圖</button>
+<button type="button" role="tab" id="tab-novel" class="novel-tab" aria-selected="false">歷史小說</button>
+</div>
 <div class="navlinks"><a href="#shelf">主題清單</a><a href="#wilson">Wilson</a><a href="#core">三核心</a><a href="#views">四觀點</a><a href="#defs">四界說</a><a href="#images">五意象</a><a href="#stages">理論階段</a><a href="#flash">閃卡</a><a href="#quiz">測驗</a><a href="#sources">來源</a></div></div></nav>
+<div id="view-study">
 
 <header class="hero"><div class="wrap hero-grid">
 <div><div class="eyebrow">第一章 · 行政學導論 · 老師解析版</div>
@@ -380,6 +448,154 @@ footer p,footer li{font-size:15px}
 <li>字看得清楚即可，不必追求完美角度。</li></ol>
 <p style="opacity:.75;font-size:13.5px">本頁內容為原創整理與解析，學習進度保存在你自己的瀏覽器。</p>
 </div></footer>
+</div><!-- /view-study -->
+
+<div id="view-novel">
+<header class="novel-hero"><div class="wrap">
+<div class="eyebrow">歷史小說 · 一百章長篇</div>
+<h1>僕人的世紀</h1>
+<p>一部把行政學寫成故事的長篇小說：從一八八一年華盛頓火車站的一聲槍響，寫到一個年輕教授提出叛逆的主張，再一路寫過機器、人心、決策與價值的百年爭論。每一章，都是一代人對同一個問題的回答——行政，究竟只是僕人，還是有自己的靈魂？</p>
+<div class="hero-cta">
+<button class="btn solid" type="button" id="novel-start" style="cursor:pointer;font:inherit">開始讀第一章</button>
+<button class="btn ghost" type="button" id="novel-resume" style="cursor:pointer;font:inherit;display:none">繼續上次進度</button>
+</div>
+<div class="novel-meta">
+<div><b>100</b><span>章 · 十卷規劃</span></div>
+<div><b>1</b><span>章已完成</span></div>
+<div><b id="novel-pct">0%</b><span>你的閱讀進度</span></div>
+</div>
+</div></header>
+
+<main class="wrap">
+<section id="novel-toc">
+<div class="sec-head"><div class="no">目錄 · 十卷一百章</div>
+<h2>這部小說打算這樣寫</h2>
+<p>第一章已完成，點開就能讀；其餘九十九章是規劃中的伏筆，會隨著你的學習進度一章一章長出來。</p></div>
+<div class="volumes">
+<div class="volume current"><i>卷一 · 第 1–10 章</i><b>僕人的誕生</b><span>威爾遜與古德諾：政治與行政分家</span></div>
+<div class="volume"><i>卷二 · 第 11–20 章</i><b>機器時代</b><span>泰勒的碼錶、費堯與古立克的原則、韋伯的官僚</span></div>
+<div class="volume"><i>卷三 · 第 21–30 章</i><b>人心覺醒</b><span>梅奧的工廠實驗，發現人不是零件</span></div>
+<div class="volume"><i>卷四 · 第 31–40 章</i><b>決策者</b><span>西蒙的有限理性：組織每天都在選擇</span></div>
+<div class="volume"><i>卷五 · 第 41–50 章</i><b>價值的叛亂</b><span>1968 明諾布魯克：公平站上舞台</span></div>
+<div class="volume"><i>卷六 · 第 51–60 章</i><b>政府再造</b><span>市場與績效席捲政府，黑堡學者守夜</span></div>
+<div class="volume"><i>卷七 · 第 61–70 章</i><b>服務而非掌舵</b><span>新公共服務、治理網絡與公民</span></div>
+<div class="volume"><i>卷八 · 第 71–80 章</i><b>數位與數據</b><span>電子政府、演算法與看不見的櫃檯</span></div>
+<div class="volume"><i>卷九 · 第 81–90 章</i><b>危機與韌性</b><span>疫情、氣候與戰爭中的行政</span></div>
+<div class="volume"><i>卷十 · 第 91–100 章</i><b>未完的問題</b><span>回到第一章：僕人，還是主人？</span></div>
+</div>
+<div class="toc-grid" id="toc-grid" aria-label="一百章目錄"></div>
+</section>
+
+<section id="novel-ch1" style="padding-top:30px">
+<div class="reader-bar">
+<span class="pct" id="reader-pct">尚未開始</span>
+<span class="spacer"></span>
+<button type="button" id="font-down">字級 −</button>
+<button type="button" id="font-up">字級 ＋</button>
+<button type="button" class="solid" id="bookmark-btn">回到書籤</button>
+</div>
+
+<article class="book" id="book">
+<div class="kicker">卷一 · 僕人的誕生</div>
+<h2 class="ch-title">第一章　政治是主人，行政是僕人</h2>
+<p class="ch-sub">一八八一至一八八七年 · 華盛頓與賓夕法尼亞</p>
+<div class="ornament"><span>✦ ✦ ✦</span></div>
+<div class="epigraph">「經營一部憲法，已經比制定一部憲法更困難了。」<small>—— 伍德羅・威爾遜，〈行政的研究〉，一八八七年</small></div>
+
+<h3 class="scene"><i>其一</i>火車站的槍聲</h3>
+<p class="prose first">一八八一年七月二日的清晨，華盛頓熱得像一口悶鍋。巴爾的摩與波多馬克鐵路車站裡，煤氣燈還沒完全熄滅，空氣中浮著煤煙、汗水和皮革行李箱的味道。報童在月台邊扯著嗓子叫賣，頭條是總統即將啟程前往新英格蘭避暑——這本該是再平常不過的一天。</p>
+<p class="prose">詹姆斯・加菲爾總統走進候車室時，身邊只有國務卿布萊恩和幾名隨員。那個年代的美國總統出門，和普通旅客相差無幾：沒有森嚴的警衛，沒有封鎖的月台。一個總統，不過是走在人群中間的一個高大男人。</p>
+<p class="prose">沒有人注意到角落裡那個留著鬍鬚、神情亢奮的男人。他叫查爾斯・吉托，一個四處碰壁的律師、演說家和求職者。幾個月來，他幾乎天天到白宮和國務院報到，遞名片、寫信、攔人陳情，只求一個職位：駐法國領事。他堅信自己在競選期間寫過一篇演說稿，總統欠他一個官位——在那個年代，這不是妄想，這是人人皆知的遊戲規則。</p>
+<p class="prose">吉托等了又等，得到的只有敷衍和冷眼。布萊恩甚至當面告訴他，不要再來了。於是，一個求官不得的人，做出了他自以為是「受上帝啟示」的決定。</p>
+<p class="prose">兩聲槍響，撕裂了候車室的悶熱。</p>
+<p class="prose">加菲爾倒在地上，布萊恩扶住他，鮮血迅速染紅了總統的衣衫。人群尖叫著散開又聚攏，吉托被當場抓住，他沒有逃跑，反而高聲喊道：「我是一名『堅定派』中的堅定派！阿瑟將成為總統！」</p>
+<p class="prose">這句話，是理解這個故事的鑰匙。吉托殺人，不只是為了洩憤——他相信換一個總統，就會換一批官員，而他，終於能在新一輪的分配裡分到一杯羹。在他的腦袋裡，官位從來不是用來做事的，官位是戰利品，是獎賞，是貨幣。</p>
+<p class="prose">加菲爾在病床上掙扎了八十天。醫生們用未消毒的手指探查傷口，全國的報紙每天刊登他的體溫，人們在教堂裡為他祈禱。九月十九日，總統逝世。他是第二位被暗殺的美國總統，而兇手的動機，說穿了只有兩個字：求官。</p>
+<p class="prose">一個國家，竟然因為「官位該給誰」而失去它的總統。這一槍打中的不只是加菲爾，它打中了一整個制度。</p>
+
+<div class="scene-break">✦ ✦ ✦</div>
+
+<h3 class="scene"><i>其二</i>戰利品的國度</h3>
+<p class="prose">要理解那一槍，必須先走進十九世紀美國的政府大樓，看看它真正的模樣。</p>
+<p class="prose">每逢總統換屆，華盛頓就像被蝗蟲過境。成千上萬的求職者湧進首都，住進廉價旅館，每天清晨到白宮門外排隊，手裡攥著議員的推薦信。他們要的不是薪水——或者說，不只是薪水——他們要的是郵局局長、海關職員、稅務員、領事這些職位。這些職位是選舉勝利的酬勞，是政黨機器用來獎賞忠誠、懲罰異己的籌碼。</p>
+<p class="prose">這套制度有個毫不掩飾的名字：分贓制度。半世紀前，一位參議員在國會裡說出了它的信條——「戰利品，屬於勝利者。」說這話時，他甚至不覺得羞恥。在他們看來，政府不過是選舉的延伸，贏了選舉，自然有權把政府換成自己人。</p>
+<p class="prose">於是，政府成了這樣一幅景象：一個幹了二十年的郵局職員，可能因為總統換人而在一夜之間失業；一個從沒摸過帳本的競選功臣，可能明天就坐上海關的辦公桌。沒人問你會不會做事，只問你站對邊沒有。行政經驗無法累積，專業無從談起，因為辦公室裡的人，隨時準備被下一場選舉的浪潮沖走。</p>
+<p class="prose">更糟的是，這套制度養出了一條食物鏈。政黨領袖分配官位，官員從薪俸中回捐一部分給政黨，政黨再用這筆錢打下一場選舉。政府的每一個職位，都是這台機器上的一顆螺絲——而螺絲的用途，不是讓政府運轉，而是讓機器本身活下去。</p>
+<p class="prose">改革者們多年來疾呼要廢除這一切，卻總是被既得利益者擋下。直到吉托扣下扳機。</p>
+<p class="prose">總統的血，終於讓這個國家無法再假裝看不見：一套把官位當戰利品的制度，遲早會要人命。</p>
+<div class="scene-break">✦ ✦ ✦</div>
+
+<h3 class="scene"><i>其三</i>意外的改革者</h3>
+<p class="prose">命運有時愛開最諷刺的玩笑。加菲爾死後繼任的副總統切斯特・阿瑟，正是分贓制度最典型的產物——他曾是紐約海關的關長，那是全國油水最豐厚的職位之一，他本人就是政黨機器一手栽培的「自己人」。改革者們聽到他繼任的消息，幾乎絕望：讓一個分贓制度的受益者來終結分贓制度？</p>
+<p class="prose">然而，阿瑟讓所有人跌破眼鏡。</p>
+<p class="prose">或許是總統之死震撼了他，或許是他深知自己若不改革，將永遠背負「靠刺客上台」的污名。一八八三年一月十六日，阿瑟簽署了《潘德頓法案》——以推動法案的參議員喬治・潘德頓命名。這部法律做了一件在當時堪稱革命的事：聯邦政府的一部分職位，從此不再靠推薦信和忠誠分配，而是靠公開的競爭考試。考得上的人留下，考不上的人，總統的親戚也沒用。法案還設立了一個文官委員會，專門守護這條界線，禁止官員被迫向政黨回捐薪俸。</p>
+<p class="prose">當然，革命只走了一小步。法案最初涵蓋的，不過是聯邦職位的約一成。分贓制度的龐大身軀還在，政黨領袖們冷笑著，覺得這不過是做給憤怒民眾看的一場戲。</p>
+<p class="prose">但歷史的轉折往往就是這樣：門只開了一道縫，光就進來了。一個全新的想法，第一次被寫進了法律——<span class="hl">做官，應該憑本事，而不是憑關係。</span></p>
+<p class="prose">只是，法律解決了「誰能進政府」的問題，卻沒有回答一個更深的問題：進了政府之後，他們到底在做什麼？這件事，值得被當成一門學問來研究嗎？</p>
+<p class="prose">這個問題，正在賓夕法尼亞州一所女子學院的書房裡，等待一個年輕人。</p>
+
+<div class="scene-break">✦ ✦ ✦</div>
+
+<h3 class="scene"><i>其四</i>書房裡的叛逆者</h3>
+<p class="prose">伍德羅・威爾遜這一年三十歲，戴著眼鏡，面容清瘦，講話帶著南方人的溫文。他在布林莫爾學院教歷史與政治學，學生全是年輕女子，課堂之外，他埋首於書堆，寫他的博士論文，研究國會的運作。</p>
+<p class="prose">他是個奇特的人：體弱多病，卻野心勃勃；出身牧師家庭，談吐像佈道，腦子裡裝的卻全是權力如何運作的冷靜算計。他年輕時就立志要做一番事業，而他選擇的武器，不是槍，不是選票，是文章。</p>
+<p class="prose">一八八六年十一月，威爾遜受邀到康乃爾大學演講，題目是〈行政的研究〉。他站在講台上，說出了一個在當時聽來近乎叛逆的觀察：這個國家花了上百年爭論「政府應該由誰來組成、憲法應該怎麼寫」，卻幾乎沒有人認真研究過「政府每天究竟如何運作」。政治學者們忙著研究主權、憲法與選舉，對稅務局如何收稅、郵局如何送信、城市如何鋪路這些「瑣事」，不屑一顧。</p>
+<p class="prose">可是威爾遜說，時代變了。工業革命把城市塞滿了人，鐵路把大陸連成一體，政府要管的事情一天比一天多、一天比一天複雜。「經營一部憲法，已經比制定一部憲法更困難了。」他說。制憲是一次性的偉業，經營政府，卻是每天都要面對的難題——而這門學問，在美國幾乎還不存在。</p>
+<p class="prose">演講之後，他把講稿擴充成論文，寄給了新創刊的《政治學季刊》。一八八七年六月，文章刊出。那一年，距離吉托的槍聲，不過六年。</p>
+<p class="prose">文章裡，他提出了一個主張，後世稱之為「政治行政二分」。這個主張如此簡單，又如此激進，以至於往後一百多年，人們還在為它爭吵。</p>
+<div class="scene-break">✦ ✦ ✦</div>
+
+<h3 class="scene"><i>其五</i>菜單與廚房</h3>
+<p class="prose">多年以後，有人問威爾遜，他的主張到底是什麼意思。我們不妨想像，他是這樣回答的——</p>
+<p class="prose">想像一家餐廳。</p>
+<p class="prose">餐廳的老闆決定菜單：賣什麼菜、定什麼價、要服務什麼樣的客人。這是方向，是意志，是「要做什麼」。在國家裡，這個角色屬於政治——選民、議會、總統，決定國家往哪裡走，錢花在哪裡。</p>
+<p class="prose">可是菜單定好之後，廚房裡的事，就是另一回事了。火候怎麼掌握、食材怎麼採買、廚師怎麼分工、出菜怎麼不亂——這些是技術，是專業，是「如何把事情做好」。在國家裡，這屬於行政。</p>
+<p class="prose dialogue">「現在的問題是，」威爾遜說，「客人衝進了廚房。」</p>
+<p class="prose">政黨領袖衝進廚房，指著主廚說：你下台，換我表弟來。議員衝進廚房，塞進一個不會拿刀的自己人。每一場選舉，廚房就被洗劫一次，菜還沒學會做，人已經換了三輪。這樣的餐廳，怎麼可能端出一盤好菜？</p>
+<p class="prose">所以威爾遜說：<span class="hl">行政的領域，是事務的領域，應該獨立於政治的紛爭之外。</span>行政問題不是政治問題。政治為行政設定任務，但不應該操縱行政的日常運作。廚師應該憑手藝進廚房，憑手藝留下來，而不是憑他表哥是誰。</p>
+<p class="prose">他還說了幾件在當時同樣大膽的事。政府應該向企業學習效率——企業為了生存，把流程、成本、績效研究到了極致，政府憑什麼可以浪費？美國應該向法國和德國學習行政的經驗，那些國家的官僚體系運作了幾百年，自有其長處——但學來之後，必須加以改造，變成適合美國土壤的東西，不能整株移植。輿論應該監督政府，但監督要有分寸，不能綁住專業的手腳，讓政府什麼都不敢做。</p>
+<p class="prose">而最讓人玩味的，是他對權力的看法。他說，權力並不可怕，可怕的是不負責任的權力。與其把行政人員綁得死死的、事事請示，不如給他們足夠的裁量權，讓他們放手做事——同時課以明確的責任，做不好就追究。權力越大，人反而越會小心翼翼；權力越小、責任越模糊，人越容易推諉塞責。</p>
+<p class="prose">這一切，在一八八七年的美國，聽起來像天方夜譚。一個政治學者，竟然說政府運作是一門可以研究的科學，說官員應該是專業人士而不是政黨的僕役——哦，不，等等。</p>
+<p class="prose">他說的恰恰是：行政是僕人。</p>
+<p class="prose">在威爾遜的藍圖裡，政治是主人，決定方向；行政是僕人，忠實執行。僕人不該有自己的意志，不該越界，不該反過來指揮主人。正是因為僕人忠誠而專業，主人才可以放心地把廚房交給他。這是代議政治最基本的約定：人民的意志透過政治表達，行政的雙手負責把它變成現實。</p>
+<p class="prose">聽起來天衣無縫。可是，故事到這裡，才正要開始。</p>
+
+<div class="scene-break">✦ ✦ ✦</div>
+
+<h3 class="scene"><i>其六</i>沒有人讀的文章</h3>
+<p class="prose">〈行政的研究〉刊出之後，幾乎沒有激起任何漣漪。</p>
+<p class="prose">學界忙著別的事，政界更不會去讀一篇年輕教授的論文。威爾遜自己很快也轉向了別的戰場——他去了普林斯頓大學，後來當上校長，再後來，命運把這個寫文章談「行政應該遠離政治」的人，一步步推向了政治的最高峰：一九一三年，他成為美國第二十八任總統。那是後話了，而且是充滿諷刺的後話——主張僕人不該越界的人，自己坐上了主人的位置，親身體會了主人與僕人之間那條界線，畫起來容易，守起來有多難。</p>
+<p class="prose">那篇文章沉睡了半個多世紀。直到一九四一年，《政治學季刊》將它重新刊載，學者們才驚覺：原來早在一八八七年，就有人為一門還不存在的學科，寫下了開山之作。後世尊威爾遜為「行政學之父」，把一八八七年定為行政學的誕生之年。</p>
+<p class="prose">可是，請注意這個故事裡埋下的那顆種子。</p>
+<p class="prose">威爾遜說行政是僕人，應該忠實、專業、不越界。可是他同時又說，行政是一門專業，需要科學知識，需要裁量權，需要向企業和外國學習——換句話說，僕人必須有真本事。而一個有真本事的僕人，遲早會開始思考：主人的命令如果錯了，我該照做嗎？主人根本不懂廚房，我為什麼不能自己決定菜單？我的忠誠，到底是對主人，還是對這家餐廳、對來吃飯的人民？</p>
+<p class="prose">這個問題，威爾遜沒有回答，或者說，他以為自己回答了。</p>
+<p class="prose">往後的一百多年裡，每一代人都會重新走進這間廚房，重新爭吵同一個問題。有人會拿著碼錶進來，說僕人應該像機器一樣精準；有人會在工廠的燈光下發現，僕人原來有感情、有士氣；有人會說僕人每天都在做決策，根本不是單純的執行者；還有人會站出來，說僕人應該守護公共利益，甚至在主人犯錯時，挺身而出。</p>
+<p class="prose">而這一切的起點，是華盛頓火車站裡的那兩聲槍響，是一個求官不得的人，和一個在書房裡寫文章的年輕教授。</p>
+<p class="prose">政治是主人，行政是僕人。</p>
+<p class="prose">這句話聽起來像一句結論。其實，它是整部小說的第一個謎。</p>
+
+<div class="ornament"><span>✦ ✦ ✦</span></div>
+<p class="prose no-indent" style="text-align:center;font-weight:900">第一章　完</p>
+<p class="prose no-indent" style="text-align:center">欲知僕人如何先被當成機器、又如何被發現是人，<br>且聽下回分解。</p>
+
+<div class="end-note"><b>史實說明：</b>本章重大史實依公開史料——一八八一年加菲爾總統遭求職者吉托暗殺、一八八三年《潘德頓法案》建立功績制、一八八七年威爾遜於《政治學季刊》發表〈行政的研究〉、一九四一年該文重刊。人物對話與餐廳比喻為文學加工，威爾遜原文主張的是行政應獨立於黨派政治之外，並非不受民意監督。</div>
+</article>
+
+<div class="next-preview">
+<h3>後續伏筆 · 這一百章將回答的問題</h3>
+<p>泰勒會拿著碼錶走進工廠，說僕人是一台可以調校的機器；梅奧會在燈光明滅之間，發現僕人有感情；西蒙會指出僕人每天都在決策；一九六八年的一群年輕學者會質問：僕人服務的，到底是誰的利益？而黑堡的學者們，將為僕人爭取一個守護公共利益的位置。</p>
+<div class="foreshadow"><span>泰勒 · 機器</span><span>梅奧 · 感情</span><span>西蒙 · 決策</span><span>明諾布魯克 · 公平</span><span>黑堡 · 公共利益</span></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<h3>僕人的世紀 · 連載中</h3>
+<p>第一章已完成。之後每學完一個主題，就多寫一章——小說的進度，就是你的學習進度。閱讀進度保存在你自己的瀏覽器，下次打開可以接著讀。</p>
+</div></footer>
+</article>
+</section>
+</main>
+</div><!-- /view-novel -->
 
 <script>
 var CHAPTERS=[
@@ -528,6 +744,86 @@ el("quiz-box").addEventListener("click",function(e){var b=e.target.closest("butt
  }});
 el("quiz-reset").addEventListener("click",renderQuiz);
 renderQuiz();
+
+/* ---- 頁籤切換與小說閱讀進度 ---- */
+var tabStudy=el("tab-study"),tabNovel=el("tab-novel");
+function setView(v,scrollTop){
+ document.body.setAttribute("data-view",v);
+ tabStudy.classList.toggle("on",v==="study");
+ tabNovel.classList.toggle("on",v==="novel");
+ tabStudy.setAttribute("aria-selected",v==="study"?"true":"false");
+ tabNovel.setAttribute("aria-selected",v==="novel"?"true":"false");
+ if(scrollTop!==false)window.scrollTo(0,0);
+ try{history.replaceState(null,"",v==="novel"?"#novel":"#study")}catch(e){}
+ updateNovelProgress();
+}
+tabStudy.addEventListener("click",function(){setView("study")});
+tabNovel.addEventListener("click",function(){setView("novel")});
+var navAnchors=document.querySelectorAll(".navlinks a");
+for(var i=0;i<navAnchors.length;i++)navAnchors[i].addEventListener("click",function(){if(document.body.getAttribute("data-view")!=="study")setView("study",false)});
+
+var tocHtml="";
+for(var n=1;n<=100;n++){
+ tocHtml+= n===1
+  ? '<div class="toc-cell done" id="toc-1" role="button" tabindex="0" aria-label="第一章 政治是主人，行政是僕人，點按閱讀"><b>1</b>已完成</div>'
+  : '<div class="toc-cell"><b>'+n+'</b>待續</div>';
+}
+el("toc-grid").innerHTML=tocHtml;
+function goChapter(){el("novel-ch1").scrollIntoView({behavior:"smooth"})}
+el("toc-1").addEventListener("click",goChapter);
+el("toc-1").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();goChapter()}});
+el("novel-start").addEventListener("click",goChapter);
+
+function novelProgress(){
+ var book=el("book");if(!book)return 0;
+ var rect=book.getBoundingClientRect();
+ var total=book.offsetHeight-window.innerHeight;
+ if(total<=0)return 100;
+ var read=-rect.top;
+ var pct=Math.round(Math.max(0,Math.min(1,read/total))*100);
+ return pct;
+}
+function updateNovelProgress(){
+ var p=loadProgress();
+ var savedPct=p.novelPct||0;
+ el("novel-pct").textContent=savedPct+"%";
+ el("reader-pct").textContent=savedPct>=100?"第一章已讀完":savedPct>0?"已讀 "+savedPct+"%":"尚未開始";
+ if(savedPct>0&&savedPct<100)el("novel-resume").style.display="";
+ else el("novel-resume").style.display="none";
+ el("read-progress").style.width=savedPct+"%";
+}
+var saveTimer=null;
+window.addEventListener("scroll",function(){
+ if(document.body.getAttribute("data-view")!=="novel")return;
+ var pct=novelProgress();
+ el("read-progress").style.width=pct+"%";
+ el("reader-pct").textContent=pct>=100?"第一章已讀完":pct>0?"已讀 "+pct+"%":"尚未開始";
+ el("novel-pct").textContent=pct+"%";
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(function(){
+  var p=loadProgress();
+  if(pct>(p.novelPct||0)||pct>=100){p.novelPct=pct;p.novelY=window.scrollY;p.novelAt=new Date().toISOString();saveProgress(p);updateNovelProgress()}
+ },250);
+},{passive:true});
+function resumeNovel(){
+ var p=loadProgress();
+ if(p.novelY)window.scrollTo({top:p.novelY,behavior:"smooth"});
+ else goChapter();
+}
+el("novel-resume").addEventListener("click",resumeNovel);
+el("bookmark-btn").addEventListener("click",resumeNovel);
+
+var fontScale=(loadProgress().novelFont)||0;
+function applyFont(){
+ var size=18+fontScale;
+ var paras=document.querySelectorAll(".book p.prose");
+ for(var j=0;j<paras.length;j++)paras[j].style.fontSize=size+"px";
+}
+el("font-up").addEventListener("click",function(){if(fontScale<4){fontScale++;applyFont();var p=loadProgress();p.novelFont=fontScale;saveProgress(p)}});
+el("font-down").addEventListener("click",function(){if(fontScale>-3){fontScale--;applyFont();var p=loadProgress();p.novelFont=fontScale;saveProgress(p)}});
+applyFont();
+updateNovelProgress();
+if(location.hash==="#novel")setView("novel");
 </script>
 </body>
 </html>
