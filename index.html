@@ -17,46 +17,61 @@ main{width:100%;max-width:none;padding:20px clamp(12px,3vw,40px) 48px}
 .bar{height:12px;background:#e2efea;border-radius:99px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;background:#0f766e;transition:.3s}
 .q{font-size:clamp(20px,3.4vw,30px);font-weight:900;line-height:1.5;margin:18px 0}
 .opt{display:block;width:100%;text-align:left;font:inherit;font-size:18px;padding:16px 18px;margin:10px 0;border-radius:14px;border:2px solid #d7e8e2;background:#fbfefd;cursor:pointer}
-.opt.right{background:#dcf2e9;border-color:#0d7a5f}.opt.wrong{background:#fdeae5;border-color:#c23a22}
+.opt.sel{background:#d9f0e8;border-color:#0f766e;font-weight:800}.paper{background:#fffdf4}.paperhead{text-align:center;border-bottom:3px double #0f766e;padding-bottom:16px;margin-bottom:8px}.school{letter-spacing:.3em;color:#0f766e;font-weight:900}.paperhead h2{font-size:clamp(24px,4vw,36px);margin:8px 0}.meta{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;color:#43564f;margin:6px 0}.pq{border-bottom:1px dashed #cfddd6;padding:18px 0}.qno{color:#0f766e}.flag{font:inherit;font-size:14px;border:1px solid #d7e8e2;background:#fff;border-radius:99px;padding:4px 12px;cursor:pointer;vertical-align:middle}.submitbar{position:sticky;bottom:0;background:#fffdf4;padding:14px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:2px solid #0f766e}.btn.big{font-size:20px;padding:16px 36px}.ok{color:#0d7a5f}.no{color:#c23a22}.opt.right{background:#dcf2e9;border-color:#0d7a5f}.opt.wrong{background:#fdeae5;border-color:#c23a22}
 .why{background:#fff7e0;border-left:6px solid #f59e0b;padding:14px 16px;border-radius:10px;line-height:1.7}
 .btn{font:inherit;font-weight:900;padding:14px 22px;border-radius:14px;border:0;background:#0f766e;color:#fff;cursor:pointer;margin:8px 8px 0 0}
 .btn.alt{background:#e2efea;color:#12312c}.score{font-size:56px;font-weight:900;color:#0f766e}
 a{color:#0f766e;font-weight:800}.muted{color:#5b726c}
 @media(prefers-color-scheme:dark){body{background:#0b1f1c;color:#e6f4f0}.card,.panel{background:#12312c;border-color:#1f4a43;color:#e6f4f0}.opt{background:#0f2a26;color:#e6f4f0;border-color:#1f4a43}.why{background:#3a2f10}}
 </style></head><body>
-<header><div class="logo">學</div><div><h1>行政歷史小說｜測驗站</h1><p>讀完一章，馬上測驗。每 8 章小考 50 題、每 40 章段考 100 題、每 200 章模擬考 100 題。目前已刊 8 章。</p></div></header>
+<header><div class="logo">學</div><div><h1>行政歷史小說｜測驗站</h1><p>讀完一章，馬上測驗。每 8 章小考 50 題、每 40 章段考 100 題、每 200 章模擬考 100 題。考卷形式，整張寫完才批改。目前已刊 8 章。</p></div></header>
 <main id="app"></main>
 <script>
 // 題庫三層架構：每8章小考50題、每40章段考100題、每200章模擬考100題。每週打包追加新章題目；章數達40/200時對應層級自動開放，段考/模擬考自累積題庫抽100題。
 const CHAPTERS=[{"n": 1, "title": "國王的帳本，沒人肯簽名", "qs": [{"q": "第1章的核心觀念是什麼？", "opts": ["財政危機即正當性危機", "軍隊決定一切", "宗教高於法律", "貿易自由萬能"], "a": 0, "why": "當國家說不清「誰有權向誰收錢」，赤字就變成統治權危機。"}, {"q": "舊制度下，教士與貴族在稅負上有什麼特點？", "opts": ["繳最多稅", "享有許多免稅特權", "完全不用繳任何費用給任何人", "只繳鹽稅"], "a": 1, "why": "不到3%人口握有大量土地財富，卻享免稅特權，稅負壓在第三等級。"}, {"q": "內克爾受歡迎的重要原因之一是？", "opts": ["公布王室帳目、主張改革", "主張加重農民稅", "解散三級會議", "廢除人權宣言"], "a": 0, "why": "他肯把帳本攤開，被巴黎人看作自己人在宮廷的代表。"}, {"q": "法國財政危機的支出壓力包括？", "opts": ["利息吃掉近半歲入", "沒有任何債務", "軍費為零", "稅收過剩"], "a": 0, "why": "七年戰爭與援助美國獨立戰爭留下巨債，利息沉重。"}, {"q": "「特權」在舊制度的意思接近？", "opts": ["人人生來平等的權利", "證明你和別人不一樣的證書", "投票權", "出版自由"], "a": 1, "why": "免稅、壟斷、買官世襲都是特權證書拼成的秩序。"}, {"q": "三級會議上次召開距1789年已多久，顯示舊制度僵化？", "opts": ["約175年（1614年後未開）", "10年", "每年都開", "從未開過"], "a": 0, "why": "1614年後未再召開，1789年被迫重開。"}, {"q": "包稅制對財政的問題是？", "opts": ["收一百進國庫只剩一部分", "太有效率", "農民太輕鬆", "國王收入過多"], "a": 0, "why": "層層抽成，國家收不上來錢。"}]}, {"n": 2, "title": "第三等級是什麼？", "qs": [{"q": "《第三等級是什麼？》作者是？", "opts": ["米拉波", "西耶士", "拉法葉", "塔列朗"], "a": 1, "why": "西耶士神父1789年1月發表小冊子。"}, {"q": "西耶士說第三等級是？", "opts": ["什麼都不是", "完整的國民、一切", "國王的僕人", "外國人"], "a": 1, "why": "「第三等級是一個完整的國民。」"}, {"q": "代表制爭論的核心是？", "opts": ["按等級表決還是按人頭表決", "國王住哪裡", "軍服顏色", "稅率小數點"], "a": 0, "why": "按等級第三等級永遠1比2落敗；按人頭則占多數。"}, {"q": "西耶士稱特權階級為？", "opts": ["國民之中的外國人", "國家的棟樑", "第三等級領袖", "共和國公民"], "a": 0, "why": "因享有與共同法不同的權利，被排除在國民之外。"}, {"q": "三個等級中，第三等級指？", "opts": ["教士", "貴族", "教士貴族以外的平民", "王室"], "a": 2, "why": "種田做工經商交稅者統稱第三等級。"}, {"q": "陳情書（cahiers）的作用是？", "opts": ["各地把訴求寫下帶到三級會議", "國王命令", "稅單", "軍令"], "a": 0, "why": "廢封建、稅負平等訴求早寫在陳情書。"}]}, {"n": 3, "title": "網球場裡的誓言", "qs": [{"q": "1789年6月17日第三等級自稱為？", "opts": ["國民議會", "三級會議", "市政廳", "制憲法院"], "a": 0, "why": "西耶士提議，490票對90票通過。"}, {"q": "網球場誓言的內容是？", "opts": ["永不分離直到憲法建立", "擁護國王絕對權力", "解散議會", "加重稅負"], "a": 0, "why": "6月20日宣誓不分離，直到王國憲法建立。"}, {"q": "本章核心概念「制憲權」意思是？", "opts": ["國王先於人民", "人民先於憲法存在", "法官制定憲法", "軍隊制定憲法"], "a": 1, "why": "誰有權制定根本規則，答案是國民。"}, {"q": "按等級表決對第三等級不利是因為？", "opts": ["人數太少", "教士貴族各一票，永遠1比2", "國王不投票", "沒有會場"], "a": 1, "why": "表決方式決定權力分配。"}, {"q": "誓言之後的難題是？", "opts": ["誰來執行", "誓詞太長", "網球場太小", "沒有紙"], "a": 0, "why": "宣示之後需要行政與執行機關落地。"}, {"q": "米拉波在議會的角色接近？", "opts": ["強力演說、捍衛議會", "反對改革", "國王密使", "教會代表"], "a": 0, "why": "以演說力量著稱。"}]}, {"n": 4, "title": "巴士底監獄倒下那天，誰在管巴黎？", "qs": [{"q": "引爆巴黎的直接事件之一是？", "opts": ["內克爾被免職", "人權宣言通過", "國王遷都", "教會土地國有化"], "a": 0, "why": "7月11日內克爾被免職，巴黎視為宮廷宣戰。"}, {"q": "7月12日在羅亞爾宮號召拿起武器的是？", "opts": ["德穆蘭", "西耶士", "塔列朗", "巴伊"], "a": 0, "why": "卡米耶·德穆蘭跳上桌子號召市民。"}, {"q": "巴士底監獄倒下的日期是？", "opts": ["1789年7月14日", "1789年8月4日", "1789年10月6日", "1790年1月1日"], "a": 0, "why": "7月14日攻陷巴士底。"}, {"q": "本章核心問題是行政真空：舊秩序倒了，誰來？", "opts": ["收稅、巡邏、供糧", "寫詩", "蓋宮殿", "辦宴會"], "a": 0, "why": "新秩序必須即興發明日常治理。"}, {"q": "巴黎人燒稅關柵欄，反映最恨的是？", "opts": ["每天伸手要錢的徵稅關卡", "教堂鐘聲", "市場攤位", "橋樑"], "a": 0, "why": "進城貨物繳稅的柵欄是日常壓迫象徵。"}, {"q": "巴伊成為巴黎什麼職位？", "opts": ["市長", "國王", "財政大臣", "主教"], "a": 0, "why": "革命後巴黎市長，拉法葉任國民衛隊司令。"}, {"q": "國民衛隊司令是？", "opts": ["拉法葉", "內克爾", "德穆蘭", "塔列朗"], "a": 0, "why": "拉法葉組織秩序。"}]}, {"n": 5, "title": "一夜之間，特權成了舊聞", "qs": [{"q": "1789年夏鄉村恐慌稱為？", "opts": ["大恐慌", "白色恐怖", "糧食戰爭", "鴿舍之亂"], "a": 0, "why": "Grande Peur席捲大半法國鄉村。"}, {"q": "農民燒地籍冊（terriers）是因為？", "opts": ["文書記載封建義務，燒掉便無從追索", "紙太貴", "取暖", "慶祝"], "a": 0, "why": "領主權利一半在檔案裡。"}, {"q": "8月4日夜議會做了什麼？", "opts": ["廢除封建特權", "恢復特權", "解散議會", "加稅"], "a": 0, "why": "一夜之間特權成了舊聞。"}, {"q": "本章提醒：廢除權利後關鍵是？", "opts": ["誰付代價、由誰認定、靠什麼落地", "慶祝方式", "宣言字體", "議會座位"], "a": 0, "why": "宣言易、執行難，補償與執行決定解放或欠條。"}, {"q": "什一稅是繳給誰的？", "opts": ["教會", "國王軍隊", "領主磨坊", "市政廳"], "a": 0, "why": "約收成十分之一繳教會，各地比例不同。"}, {"q": "諾阿耶子爵在8月4日做了什麼？", "opts": ["提議廢除封建特權", "恢復特權", "解散議會", "加稅"], "a": 0, "why": "貴族自己提議放棄特權引發連鎖。"}]}, {"n": 6, "title": "人權寫在紙上，誰來執行？", "qs": [{"q": "《人權宣言》通過日期是？", "opts": ["1789年8月26日", "1789年7月14日", "1789年6月20日", "1789年10月6日"], "a": 0, "why": "8月26日通過。"}, {"q": "提出權利宣言草案、受美國經驗影響的是？", "opts": ["拉法葉", "塔列朗", "內克爾", "德穆蘭"], "a": 0, "why": "拉法葉7月11日提出草案，與傑斐遜交往。"}, {"q": "宣言的內在張力包括？", "opts": ["權利清單、主權在民與財產神聖之間", "紙張與墨水", "法文與英文", "議會與市場"], "a": 0, "why": "權利越普遍，執行時越要回答誰的權利、對抗誰。"}, {"q": "洛克的權利觀接近？", "opts": ["個人先於政府，政府保護自然權利", "公意即一切", "國王授予權利", "權利不存在"], "a": 0, "why": "生命自由財產，政府來自同意。"}, {"q": "盧梭留下的危險問題是？", "opts": ["公意由誰認定", "麵包價格", "稅率", "軍隊編制"], "a": 0, "why": "自稱代表人民者可能壟斷正當性。"}, {"q": "宣言第十一條保障？", "opts": ["思想與意見自由傳播", "免稅", "買官", "狩獵權"], "a": 0, "why": "出版自由。"}]}, {"n": 7, "title": "麵包把國王帶回巴黎", "qs": [{"q": "1789年10月5–6日事件是？", "opts": ["婦女遊行到凡爾賽，國王遷回巴黎", "巴士底倒下", "網球場宣誓", "人權宣言通過"], "a": 0, "why": "麵包把國王帶回巴黎杜樂麗宮。"}, {"q": "本章核心觀念是？", "opts": ["糧食政策即政治", "外交即政治", "宗教即政治", "藝術即政治"], "a": 0, "why": "首都吃不到麵包，統治正當性就動搖。"}, {"q": "國王拖延批准的是？", "opts": ["八月法令與人權宣言", "新稅制全案", "遷都令", "解散議會令"], "a": 0, "why": "只挑著答應一部分，議會天天催。"}, {"q": "巴黎糧食供給困難的原因包括？", "opts": ["地方攔糧、囤積、限價恐懼層層疊加", "巴黎不吃麵包", "糧食過剩", "沒有市場"], "a": 0, "why": "每一環有理由，合起來是長隊。"}, {"q": "宮廷離首都遠的問題是？", "opts": ["命令像外國人的話，權力地理疏離", "交通太方便", "麵包太便宜", "議會太近"], "a": 0, "why": "凡爾賽與巴黎的距離是政治距離。"}, {"q": "國王遷入杜樂麗宮後被形容為？", "opts": ["巴黎的囚徒", "自由君主", "共和國總統", "流亡者"], "a": 0, "why": "權力地理改變，伏筆勾瓦倫逃亡。"}]}, {"n": 8, "title": "教堂的土地，國家的債", "qs": [{"q": "提議教會財產國有化的主教是？", "opts": ["塔列朗", "西耶士", "莫里神父", "巴伊"], "a": 0, "why": "奧坦主教塔列朗10月10日提出。"}, {"q": "革命此時的問題從權利變成？", "opts": ["現金：錢從哪裡來", "詩歌", "外交禮儀", "王室服裝"], "a": 0, "why": "資產抵債、貨幣周轉、地方地圖是同一件事。"}, {"q": "教會財富特點是？", "opts": ["土地約占耕地一成上下、帳目完整", "一無所有", "只有教堂建築", "全給農民"], "a": 0, "why": "最富有最有組織的機構，頭重腳輕。"}, {"q": "與教會財產衝突的宣言條文是？", "opts": ["第十七條財產神聖不可侵犯", "第一條生而自由", "第三條主權在民", "第十一條出版自由"], "a": 0, "why": "教會財產算不算那種財產，議會吵翻天。"}, {"q": "西耶士對廢什一稅的警告是？", "opts": ["沒有替代來源，國家要接手供養神職", "教會會更富有", "農民會反對減稅", "國王會高興"], "a": 0, "why": "廢稅等於拿走收入卻沒安排替代。"}, {"q": "指券（assignats）是？", "opts": ["以教會土地為擔保的紙幣/債券", "稅單", "軍票", "教會捐獻收據"], "a": 0, "why": "資產抵債與貨幣周轉結合。"}]}];
 const NOVEL="https://sj1113qwe-art.github.io/interpreting-history/#read/chronicle/";
 const app=document.getElementById('app');
-let quiz=null,idx=0,score=0,wrong=[],answered=false;
+
+let quiz=null,answers={},flags=new Set();
 const best=()=>JSON.parse(localStorage.getItem('quiz-best')||'{}');
 function saveBest(k,s,t){const b=best();if(!b[k]||s>b[k].s){b[k]={s,t};localStorage.setItem('quiz-best',JSON.stringify(b));}}
 function home(){const b=best();app.innerHTML=`<div class="grid">
-<button class="card mix" onclick="start('mix')"><span class="tag">小考（每8章50題）</span><b>第 1–8 章小考全部 ${CHAPTERS.reduce((n,c)=>n+c.qs.length,0)} 題</b><span>隨機順序 · 50題題庫</span>${b.mix?`<div class="best">最佳 ${b.mix.s}/${b.mix.t}</div>`:''}</button>
-${CHAPTERS.map(c=>`<button class="card" onclick="start(${c.n})"><span class="tag">第 ${c.n} 章</span><b>${c.title}</b><span>${c.qs.length} 題</span>${b[c.n]?`<div class="best">最佳 ${b[c.n].s}/${b[c.n].t}</div>`:''}</button>`).join('')}
+<button class="card mix" onclick="start('mix')"><span class="tag">小考（每8章50題）</span><b>第 1–8 章小考全部 50 題</b><span>考卷形式 · 整張寫完才批改</span>${b.mix?`<div class="best">最佳 ${b.mix.s}/${b.mix.t}</div>`:''}</button>
+${CHAPTERS.map(c=>`<button class="card" onclick="start(${c.n})"><span class="tag">第 ${c.n} 章練習卷</span><b>${c.title}</b><span>${c.qs.length} 題 · 考卷形式</span>${b[c.n]?`<div class="best">最佳 ${b[c.n].s}/${b[c.n].t}</div>`:''}</button>`).join('')}
 <button class="card" disabled style="opacity:.55;cursor:not-allowed"><span class="tag">段考（每40章100題）</span><b>第 1–40 章段考</b><span>已刊 8 / 40 章，寫滿40章自動開放</span></button>
 <button class="card" disabled style="opacity:.55;cursor:not-allowed"><span class="tag">模擬考（每200章100題）</span><b>第 1–200 章大範圍模擬考</b><span>已刊 8 / 200 章，寫滿200章自動開放</span></button>
-</div><p class="muted">答完即時看解析，錯題可以馬上重練。成績存在這台裝置。</p>`;}
-function start(k){let qs=[];if(k==='mix'){CHAPTERS.forEach(c=>c.qs.forEach(q=>qs.push({...q,ch:c.n,title:c.title})));qs.sort(()=>Math.random()-.5);}
-else{const c=CHAPTERS.find(x=>x.n===k);qs=c.qs.map(q=>({...q,ch:c.n,title:c.title}));}
-quiz={k,qs};idx=0;score=0;wrong=[];show();}
-function show(){answered=false;const q=quiz.qs[idx];
-app.innerHTML=`<div class="panel"><div class="muted">第 ${idx+1} / ${quiz.qs.length} 題 · 出自第 ${q.ch} 章〈${q.title}〉· 目前 ${score} 分</div>
-<div class="bar"><i style="width:${idx/quiz.qs.length*100}%"></i></div><div class="q">${q.q}</div>
-${q.opts.map((o,i)=>`<button class="opt" onclick="pick(${i},this)">${'ABCD'[i]}. ${o}</button>`).join('')}<div id="fb"></div></div>`;}
-function pick(i,el){if(answered)return;answered=true;const q=quiz.qs[idx];const ok=i===q.a;if(ok)score++;else wrong.push(q);
-document.querySelectorAll('.opt').forEach((b,j)=>{if(j===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong');b.disabled=true;});
-document.getElementById('fb').innerHTML=`<div class="why"><b>${ok?'答對了！':'答錯了。'}</b> ${q.why}<br><a href="${NOVEL}${q.ch}" target="_blank" rel="noopener">回小說站讀第 ${q.ch} 章〈${q.title}〉</a></div>
-<button class="btn" onclick="next()">${idx+1<quiz.qs.length?'下一題':'看成績'}</button>`;}
-function next(){idx++;idx<quiz.qs.length?show():result();}
-function result(){saveBest(quiz.k,score,quiz.qs.length);
-app.innerHTML=`<div class="panel" style="text-align:center"><div class="muted">測驗完成</div><div class="score">${score} / ${quiz.qs.length}</div>
-<p>${score===quiz.qs.length?'全對，這批章節吸收得很好！':wrong.length?'錯題重練一次，馬上補起來。':'完成！'}</p>
-${wrong.length?`<button class="btn" onclick="retry()">錯題重練（${wrong.length} 題）</button>`:''}
-<button class="btn alt" onclick="start('${quiz.k}')">再測一次</button><button class="btn alt" onclick="home()">回章節列表</button></div>`;}
-function retry(){quiz={k:quiz.k,qs:wrong};idx=0;score=0;wrong=[];show();}
+</div><p class="muted">考卷形式：整張寫完按交卷才批改，作答中不顯示對錯。可標記檢查、未答會提醒。成績存在這台裝置。</p>`;}
+function start(k){let qs=[],name='',range='';
+if(k==='mix'){CHAPTERS.forEach(c=>c.qs.forEach(q=>qs.push({...q,ch:c.n,title:c.title})));qs.sort(()=>Math.random()-.5);name='第 1–8 章小考';range='《行政歷史小說》第 1–8 章';}
+else{const c=CHAPTERS.find(x=>x.n===k);qs=c.qs.map(q=>({...q,ch:c.n,title:c.title}));name=`第 ${c.n} 章練習卷`;range=`〈${c.title}〉`;}
+quiz={k,qs,name,range};answers={};flags=new Set();paper();}
+function paper(){const today=new Date().toLocaleDateString('zh-TW');
+app.innerHTML=`<div class="panel paper">
+<div class="paperhead"><div class="school">行政歷史小說測驗站</div><h2>${quiz.name}</h2>
+<div class="meta"><span>範圍：${quiz.range}</span><span>題數：${quiz.qs.length} 題</span><span>每題 ${Math.round(100/quiz.qs.length*10)/10} 分</span></div>
+<div class="meta"><span>姓名：＿＿＿＿＿＿</span><span>日期：${today}</span><span id="prog"></span></div></div>
+${quiz.qs.map((q,i)=>`<div class="pq" id="pq${i}"><div class="q"><span class="qno">${i+1}.</span> ${q.q} <button class="flag" onclick="flag(${i},this)">${flags.has(i)?'★ 已標記':'☆ 標記檢查'}</button></div>
+${q.opts.map((o,j)=>`<button class="opt ${answers[i]===j?'sel':''}" onclick="pick(${i},${j})">${'ABCD'[j]}. ${o}</button>`).join('')}</div>`).join('')}
+<div class="submitbar"><span id="unans"></span><button class="btn big" onclick="submitPaper()">交卷</button><button class="btn alt" onclick="home()">放棄回列表</button></div></div>`;
+upd();}
+function upd(){const done=Object.keys(answers).length;const p=document.getElementById('prog'),u=document.getElementById('unans');
+if(p)p.textContent=`已作答 ${done} / ${quiz.qs.length} 題`;if(u)u.textContent=done<quiz.qs.length?`尚有 ${quiz.qs.length-done} 題未答`:'全部作答完成';}
+function pick(i,j){answers[i]=j;const box=document.getElementById('pq'+i);box.querySelectorAll('.opt').forEach((b,k)=>b.classList.toggle('sel',k===j));upd();}
+function flag(i,el){flags.has(i)?flags.delete(i):flags.add(i);el.textContent=flags.has(i)?'★ 已標記':'☆ 標記檢查';}
+function submitPaper(){const un=quiz.qs.map((q,i)=>i).filter(i=>answers[i]===undefined);
+if(un.length&&!confirm(`還有 ${un.length} 題未答（第 ${un.map(i=>i+1).join('、')} 題），確定交卷嗎？`)){document.getElementById('pq'+un[0]).scrollIntoView({behavior:'smooth'});return;}
+grade();}
+function grade(){let score=0;const wrong=[];
+quiz.qs.forEach((q,i)=>{if(answers[i]===q.a)score++;else wrong.push(q);});
+saveBest(quiz.k,score,quiz.qs.length);const pts=Math.round(score/quiz.qs.length*100);
+app.innerHTML=`<div class="panel paper"><div class="paperhead"><div class="school">行政歷史小說測驗站 · 批改完成</div><h2>${quiz.name}</h2>
+<div class="score">${pts} 分</div><p>答對 ${score} / ${quiz.qs.length} 題${wrong.length?`，錯 ${wrong.length} 題`:''}</p></div>
+${quiz.qs.map((q,i)=>{const ok=answers[i]===q.a;return `<div class="pq"><div class="q"><span class="qno">${i+1}.</span> ${q.q} <span class="${ok?'ok':'no'}">${ok?'✓ 答對':'✗ 答錯'}</span></div>
+${q.opts.map((o,j)=>`<div class="opt ${j===q.a?'right':(j===answers[i]?'wrong':'')}" style="cursor:default">${'ABCD'[j]}. ${o}${j===q.a?' ← 正確解答':(j===answers[i]?' ← 你的答案':'')}</div>`).join('')}
+<div class="why">${q.why}<br><a href="${NOVEL}${q.ch}" target="_blank" rel="noopener">回小說站讀第 ${q.ch} 章〈${q.title}〉</a></div></div>`;}).join('')}
+<div class="submitbar">${wrong.length?`<button class="btn big" onclick="retry()">錯題重練卷（${wrong.length} 題）</button>`:''}
+<button class="btn alt" onclick="start('${quiz.k}')">再考一次</button><button class="btn alt" onclick="home()">回章節列表</button></div></div>`;
+window.scrollTo(0,0);quiz.wrong=wrong;}
+function retry(){quiz={k:quiz.k,qs:quiz.wrong,name:quiz.name+' · 錯題重練卷',range:quiz.range};answers={};flags=new Set();paper();window.scrollTo(0,0);}
 home();
 </script></body></html>
