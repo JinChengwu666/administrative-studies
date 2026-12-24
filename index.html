@@ -3,536 +3,857 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<title>行政學圖像記憶地圖｜第一章 老師解析版</title>
+<meta name="color-scheme" content="light dark">
+<title>行政歷史小說｜吸收學習站</title>
+<meta name="description" content="確保完全吸收《行政歷史小說》：每章學習路徑、主動回想閃卡、測驗檢核、錯題複習與間隔複習。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230F766E%22%2F%3E%3Cpath%20d%3D%22M14%2018c6-3%2012-3%2018%201%206-4%2012-4%2018-1v30c-6-3-12-3-18%201-6-4-12-4-18-1z%22%20fill%3D%22none%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M32%2019v30%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2240%22%20font-size%3D%2220%22%20font-family%3D%22Noto%20Serif%20TC%2Cserif%22%20font-weight%3D%22700%22%20fill%3D%22%23ECFDF5%22%20text-anchor%3D%22middle%22%3E%E5%AD%B8%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#142e2b;--pine:#12433f;--pine2:#1b5e57;--paper:#eef4f1;--card:#fbfdfc;--coral:#e4573d;--coral-soft:#fde9e3;--amber:#d99a2b;--amber-soft:#fdf3dd;--teal-soft:#dcebe6;--line:#c9d8d2;--muted:#5b6f6a;--radius:20px;--shadow:0 10px 30px rgba(18,67,63,.10)}
+:root{
+ --ink:#17233b;--ink2:#43506b;--muted:#6b7690;--bg:#edf0f6;--card:#fff;--line:#d8deeb;
+ --navy:#131e36;--navy2:#1d2c4e;--coral:#e8502f;--coral-soft:#fdeae5;
+ --mint:#0d7a5f;--mint-soft:#dcf2e9;--gold:#b7791f;--gold-soft:#fdf0d3;
+ --bad:#c23a22;--bad-soft:#fdeae5;--shadow:0 10px 28px rgba(19,30,54,.10);--r:18px;
+}
+@media(prefers-color-scheme:dark){:root{
+ --ink:#e8ecf6;--ink2:#b9c2d8;--muted:#8d99b5;--bg:#0c1222;--card:#16203a;--line:#2a3757;
+ --navy:#0a1020;--navy2:#16203a;--coral:#ff7a57;--coral-soft:#3d2018;
+ --mint:#3ecfa5;--mint-soft:#10362c;--gold:#e5b95c;--gold-soft:#38300f;
+ --bad:#ff8a70;--bad-soft:#3d2018;--shadow:0 10px 28px rgba(0,0,0,.4);
+}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.7;background-image:radial-gradient(rgba(18,67,63,.07) 1px,transparent 1px);background-size:22px 22px}
-a{color:inherit}.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-h1,h2,h3,.serif{font-family:"Noto Serif TC",serif;line-height:1.25}
-.hl{background:linear-gradient(transparent 58%,rgba(228,87,61,.38) 58%);padding:0 .1em}
-.tag{display:inline-flex;font-size:12px;font-weight:900;letter-spacing:.08em;background:var(--ink);color:#fff;border-radius:999px;padding:4px 11px}
-.tag.coral{background:var(--coral)}
-.verify{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;vertical-align:middle}
-.verify.ok{background:#e2f2e6;color:#14532d;border:1px solid #9fd3ae}
-.verify.diff{background:var(--amber-soft);color:#7a5200;border:1px solid var(--amber)}
-.teacher{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:16px;font-size:15.5px}
-.teacher b{color:var(--coral)}
-.teacher::before{content:"老師解析 · ";font-weight:900;color:var(--pine)}
-nav{position:sticky;top:0;z-index:50;background:rgba(238,244,241,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
-.brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;white-space:nowrap}.brand b{color:var(--coral)}
-.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
-.navlinks::-webkit-scrollbar{display:none}
-.navlinks a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;color:var(--muted)}
-.navlinks a:hover{background:var(--teal-soft);color:var(--pine)}
-.hero{padding:52px 0 34px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-.eyebrow{font-weight:900;letter-spacing:.18em;font-size:13px;color:var(--coral)}
-.hero h1{font-size:clamp(38px,6vw,62px);margin:12px 0 14px}
-.hero p.lead{font-size:18px;color:#33473f;max-width:34em;margin:0 0 22px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;text-decoration:none;font-weight:900;border-radius:999px;padding:13px 24px;border:2px solid var(--pine)}
-.btn.solid{background:var(--pine);color:#fff}.btn.ghost{color:var(--pine);background:transparent;cursor:pointer;font:inherit}
-.hero-stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
-.hero-stats div b{display:block;font-size:30px;font-family:"Noto Serif TC",serif;color:var(--pine)}
-.hero-stats div span{font-size:13px;color:var(--muted);font-weight:700}
-.map{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:24px;position:relative;overflow:hidden}
-.map::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--teal-soft) 1px,transparent 1px),linear-gradient(90deg,var(--teal-soft) 1px,transparent 1px);background-size:34px 34px;opacity:.45}
-.map>*{position:relative}
-.map-center{text-align:center;margin:6px auto 18px;background:var(--pine);color:#fff;border-radius:18px;padding:16px 12px;max-width:320px}
-.map-center b{font-family:"Noto Serif TC",serif;font-size:24px;display:block}
-.map-center span{font-size:13px;opacity:.85}
-.map-nodes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.node{background:#fff;border:2px solid var(--line);border-radius:16px;padding:13px 14px;text-decoration:none}
-.node:hover{border-color:var(--coral)}
-.node b{display:block;font-size:16px}.node span{font-size:13px;color:var(--muted)}
-.node i{font-style:normal;font-weight:900;color:var(--coral);font-size:12px;letter-spacing:.1em}
-section{padding:52px 0 8px}
-.sec-head{max-width:800px;margin-bottom:26px}
-.sec-head .no{font-family:"Noto Serif TC",serif;font-size:15px;font-weight:900;color:var(--coral);letter-spacing:.15em}
-.sec-head h2{font-size:clamp(28px,4.4vw,40px);margin:6px 0 8px}
-.sec-head p{color:#3d544c;margin:0;font-size:16.5px}
-.shelf{background:var(--pine);color:#eaf3f0;border-radius:26px;padding:30px;box-shadow:var(--shadow)}
-.shelf-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end}
-.shelf h3{margin:0;font-size:26px}.shelf .sub{opacity:.85;font-size:14.5px;margin-top:6px;max-width:38em}
-.progress-num{font-family:"Noto Serif TC",serif;font-size:44px;font-weight:900;line-height:1}
-.progress-num small{font-size:16px;opacity:.8}
-.bar{height:14px;background:rgba(255,255,255,.18);border-radius:999px;margin:20px 0 8px;overflow:hidden}
-.bar i{display:block;height:100%;width:2.5%;min-width:14px;background:linear-gradient(90deg,var(--amber),var(--coral));border-radius:999px}
-.bar-label{display:flex;justify-content:space-between;font-size:13px;opacity:.85;font-weight:700;flex-wrap:wrap;gap:8px}
-.spines{display:flex;gap:10px;margin-top:26px}
-.spine{flex:1;border-radius:12px 12px 6px 6px;padding:16px 10px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.08);border:1.5px dashed rgba(255,255,255,.35);color:#cfe0da;text-align:center}
-.spine b{writing-mode:vertical-rl;margin:0 auto;font-family:"Noto Serif TC",serif;letter-spacing:.2em;font-size:16px}
-.spine span{font-size:11.5px;font-weight:900;letter-spacing:.08em}
-.spine.done{background:var(--coral);border:1.5px solid var(--coral);color:#fff;box-shadow:0 12px 24px rgba(228,87,61,.35)}
-.spine.next{background:rgba(217,154,43,.16);border-color:var(--amber);color:#f3d9a4}
-.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-.topic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px}
-.topic i{font-style:normal;font-weight:900;color:var(--coral);font-size:12px;letter-spacing:.08em}
-.topic b{display:block;margin:4px 0 2px}.topic span{font-size:13px;color:var(--muted)}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr)}
-.tl{padding:0 16px 26px 0;position:relative}
-.tl::before{content:"";position:absolute;top:9px;left:0;right:0;height:3px;background:var(--line)}
-.tl::after{content:"";position:absolute;top:2px;left:0;width:17px;height:17px;border-radius:50%;background:var(--card);border:4px solid var(--coral)}
-.tl:nth-child(even)::after{border-color:var(--amber)}
-.tl .yr{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;color:var(--pine);margin-top:34px}
-.tl b{display:block}.tl p{margin:4px 0 0;font-size:14px;color:var(--muted)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 4px 16px rgba(18,67,63,.05)}
-.card .big-no{font-family:"Noto Serif TC",serif;font-size:40px;font-weight:900;color:var(--teal-soft);line-height:1;-webkit-text-stroke:1.5px var(--pine2)}
-.card h3{margin:10px 0 6px;font-size:20px}
-.card p{margin:0;color:#3d544c;font-size:15px}
-.card .mem{margin-top:12px;background:var(--coral-soft);border-radius:12px;padding:10px 13px;font-size:14px;font-weight:700}
-.card .mem::before{content:"記法 · ";color:var(--coral);font-weight:900}
-.mnemonic{background:var(--ink);color:#fff;border-radius:var(--radius);padding:26px 28px;margin-top:16px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.mnemonic .phrase{font-family:"Noto Serif TC",serif;font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:.06em}
-.mnemonic .phrase em{font-style:normal;color:var(--amber)}
-.mnemonic p{margin:0;opacity:.85;max-width:32em;font-size:15px}
-.scholar{display:flex;gap:16px;align-items:flex-start}
-.avatar{flex:0 0 58px;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#fff;font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;background:var(--pine2)}
-.scholar:nth-child(3n+2) .avatar{background:var(--coral)}
-.scholar:nth-child(3n) .avatar{background:var(--amber);color:#2b1d00}
-.scholar h3{margin:0;font-size:18px}.scholar .yr{font-size:12.5px;font-weight:900;color:var(--coral)}
-.scholar p{font-size:14.5px}
-.core-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
-.core-svg{width:100%;height:auto;display:block}
-.core-list{display:grid;gap:12px}
-.core-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px}
-.core-item .dot{flex:0 0 16px;width:16px;height:16px;border-radius:50%;margin-top:6px}
-.core-item b{font-size:18px}.core-item p{margin:2px 0 0;font-size:14.5px;color:#3d544c}
-.evo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.evo .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
-.evo .step:not(:last-child)::after{content:"›";position:absolute;right:-16px;top:38%;font-size:30px;font-weight:900;color:var(--coral);z-index:2}
-.evo .step i{font-style:normal;font-weight:900;color:var(--coral);letter-spacing:.12em;font-size:12px}
-.evo h3{margin:6px 0;font-size:22px}.evo p{margin:0;font-size:14px;color:#3d544c}
-.evo .who{margin-top:10px;font-size:13px;font-weight:900;color:var(--pine2)}
-.posd{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
-.letters{display:flex;gap:8px;flex-wrap:wrap}
-.letters button{flex:1;min-width:64px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 6px;cursor:pointer;font:inherit}
-.letters button b{display:block;font-family:"Noto Serif TC",serif;font-size:26px;color:var(--pine)}
-.letters button span{font-size:13px;font-weight:900;color:var(--muted)}
-.letters button.on{background:var(--coral);border-color:var(--coral)}
-.letters button.on b,.letters button.on span{color:#fff}
-.posd-detail{margin-top:20px;background:var(--paper);border-radius:16px;padding:20px 22px;min-height:104px}
-.posd-detail h3{margin:0 0 4px;font-size:22px}.posd-detail p{margin:0;color:#3d544c}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
-.chip b{color:var(--coral)}
-.quad{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.quad .card{border-top:6px solid var(--pine2)}
-.quad .card:nth-child(2){border-top-color:var(--coral)}
-.quad .card:nth-child(3){border-top-color:var(--amber)}
-.quad .card:nth-child(4){border-top-color:var(--ink)}
-.quad ul{margin:10px 0 0;padding-left:1.2em;color:#3d544c;font-size:15px}
-.story{margin-top:14px;border:1.5px dashed var(--coral);background:var(--coral-soft);border-radius:14px;padding:13px 15px;font-size:14.5px}
-.story b{color:var(--coral)}
-.images5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.img-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center}
-.img-card svg{width:64px;height:64px;margin:0 auto 8px;display:block}
-.img-card h3{margin:4px 0 6px;font-size:18px}
-.img-card p{margin:0;font-size:13.5px;color:#3d544c;text-align:left}
-.img-card .key{margin-top:10px;font-weight:900;font-size:13px;color:var(--coral)}
-.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stage{border-radius:20px;padding:22px;color:#fff;background:var(--pine)}
-.stage:nth-child(2){background:var(--pine2)}.stage:nth-child(3){background:#8a5d07}.stage:nth-child(4){background:#3d544c}
-.stage .yr{font-weight:900;letter-spacing:.08em;font-size:13px;opacity:.85}
-.stage h3{margin:6px 0;font-size:21px}.stage p{margin:0;font-size:14px;opacity:.92}
-.stage .kw{font-family:"Noto Serif TC",serif;font-size:34px;font-weight:900;display:block;margin-top:12px}
-.flash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.flash{perspective:800px;height:200px;cursor:pointer;background:none;border:none;padding:0;font:inherit;text-align:left}
-.flash-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;display:block}
-.flash.flipped .flash-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:18px;display:flex;flex-direction:column}
-.face.front{background:var(--pine);color:#fff}
-.face.back{background:var(--amber-soft);border:1.5px solid var(--amber);transform:rotateY(180deg)}
-.face small{font-weight:900;letter-spacing:.12em;opacity:.75;font-size:11.5px}
-.face b{font-family:"Noto Serif TC",serif;font-size:18px;line-height:1.45;margin-top:8px}
-.face p{margin:6px 0 0;font-size:14px}
-.face .tap{margin-top:auto;font-size:12px;font-weight:900;opacity:.7}
-.quiz{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
-.q{padding:18px 0;border-bottom:1px dashed var(--line)}
-.q b.qtext{display:block;font-size:16.5px;margin-bottom:10px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.7}
+a{color:inherit}button{font:inherit;cursor:pointer}
+h1,h2,h3,.kai{font-family:"LXGW WenKai TC","Noto Sans TC",serif;line-height:1.35}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+/* ---- side rail ---- */
+.rail{background:var(--navy);color:#dbe3f5;padding:26px 16px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.rail .mark{display:flex;align-items:center;gap:11px;padding:2px 8px 18px}
+.rail .mark .glyph{flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#0f766e;color:#ecfdf5;display:grid;place-items:center;font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:22px;box-shadow:inset 0 0 0 2px rgba(245,158,11,.65)}
+.rail .mark b{display:block;color:#fff;font-size:15.5px;line-height:1.35}
+.rail .mark span{font-size:12px;color:#93a3c4}
+.rail nav{display:grid;gap:3px}
+.rail nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;color:#c3cee6;font-weight:700;font-size:15px;padding:10px 12px;border-radius:12px}
+.rail nav button svg{flex:0 0 19px}
+.rail nav button:hover{background:var(--navy2);color:#fff}
+.rail nav button.on{background:var(--coral);color:#fff}
+.rail nav button .pill{margin-left:auto;background:#f59e0b;color:#231600;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 8px}
+.rail .foot{margin-top:auto;padding:14px 10px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#93a3c4;line-height:1.6}
+.rail .foot a{color:#fcd34d;font-weight:900;text-decoration:none}
+/* ---- main ---- */
+main{padding:28px clamp(18px,2.6vw,44px) 90px;width:100%;min-width:0}
+.concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.concept-grid .concept{margin-bottom:0}
+@media(min-width:1500px){
+ .concept-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .people{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .discs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .batch-chapters{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .detail{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .flash-list{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .dash{grid-template-columns:360px minmax(0,1fr)}
+}
+@media(max-width:1100px){.concept-grid{grid-template-columns:1fr}}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.eyebrow{font-size:13px;font-weight:900;letter-spacing:.14em;color:var(--coral)}
+h1{font-size:clamp(30px,4.6vw,44px);margin:6px 0 8px}
+.lead{color:var(--ink2);font-size:16.5px;max-width:42em;margin:0 0 26px}
+h2.sec{font-size:clamp(23px,3.4vw,31px);margin:34px 0 6px}
+.sec-sub{color:var(--muted);margin:0 0 18px;font-size:15px;max-width:44em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:10px 20px;font-weight:900;font-size:14.5px;border:2px solid var(--ink);background:var(--card);color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink2)}
+.btn.small{padding:6px 14px;font-size:13.5px}
+.btn.done{background:var(--mint-soft);border-color:var(--mint);color:var(--mint)}
+.btn:disabled{opacity:.45;cursor:default}
+.tag{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;background:var(--bg);color:var(--ink2);border:1px solid var(--line)}
+.tag.coral{background:var(--coral-soft);color:var(--coral);border-color:transparent}
+.tag.mint{background:var(--mint-soft);color:var(--mint);border-color:transparent}
+.tag.gold{background:var(--gold-soft);color:var(--gold);border-color:transparent}
+.bar{height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mint);border-radius:999px;transition:width .5s ease}
+/* dashboard */
+.dash{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px}
+.gauge-card{padding:24px;text-align:center}
+.gauge-card h3{margin:0 0 4px;font-size:17px}
+.gauge-card p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.ring{position:relative;width:168px;height:168px;margin:14px auto 6px}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .val b{font-family:"LXGW WenKai TC",serif;font-size:42px;line-height:1}
+.ring .val span{font-size:12.5px;color:var(--muted);font-weight:700}
+.today{padding:24px}
+.today h3{margin:0 0 4px;font-size:20px}
+.today .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.queue{display:grid;gap:10px}
+.queue .row{display:flex;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px 16px;flex-wrap:wrap}
+.queue .row .n{font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:27px;min-width:44px;text-align:center;color:var(--coral)}
+.queue .row .n.ok{color:var(--mint)}
+.queue .row div{flex:1;min-width:170px}
+.queue .row b{display:block;font-size:15.5px}
+.queue .row span{font-size:13.5px;color:var(--muted)}
+.next-step{margin-top:16px;border:2px dashed var(--coral);background:var(--coral-soft);border-radius:14px;padding:15px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.next-step div{flex:1;min-width:200px}
+.next-step b{display:block;font-size:16px}
+.next-step span{font-size:14px;color:var(--ink2)}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.stat{padding:18px;text-align:center}
+.stat b{display:block;font-family:"LXGW WenKai TC",serif;font-size:32px;line-height:1.15}
+.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.batch{padding:22px 24px;margin-top:16px}
+.batch-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.batch-head h3{margin:0;font-size:19px}
+.batch-head .pct{font-family:"LXGW WenKai TC",serif;font-size:26px;font-weight:700;color:var(--mint)}
+.batch .bar{margin:12px 0 16px;height:14px}
+.batch-chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bch{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:11px 13px;text-align:left;color:var(--ink);width:100%}
+.bch b{font-size:13.5px;display:block;line-height:1.45;min-height:2.6em}
+.bch .dots{display:flex;gap:4px;margin:8px 0 6px}
+.bch .dots i{width:16px;height:6px;border-radius:99px;background:var(--line)}
+.bch .dots i.on{background:var(--mint)}
+.bch span{font-size:12px;color:var(--muted);font-weight:700}
+/* learning path */
+.path-card{padding:22px 24px;margin-bottom:14px}
+.path-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.path-head .chno{flex:0 0 54px;width:54px;height:54px;border-radius:16px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:24px}
+.path-head h3{margin:0;font-size:20px}
+.path-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.path-head .pct{margin-left:auto;text-align:right}
+.path-head .pct b{font-family:"LXGW WenKai TC",serif;font-size:27px;color:var(--mint)}
+.path-head .pct span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:20px;position:relative}
+.steps::before{content:"";position:absolute;left:10%;right:10%;top:21px;border-top:3px dotted var(--line)}
+.step{position:relative;text-align:center;padding:0 7px}
+.step .dot{width:44px;height:44px;margin:0 auto;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:16px;color:var(--muted);position:relative;z-index:1}
+.step.done .dot{background:var(--mint);border-color:var(--mint);color:#fff}
+.step.now .dot{border-color:var(--coral);color:var(--coral);box-shadow:0 0 0 5px var(--coral-soft)}
+.step b{display:block;margin-top:9px;font-size:14.5px}
+.step span{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;min-height:3em}
+.step .acts{display:grid;gap:6px;justify-items:center;margin-top:8px}
+.step .acts .btn{padding:5px 12px;font-size:12.5px}
+/* concepts */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{font-weight:900;font-size:14px;border:2px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:7px 17px}
+.filters button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.concept{padding:24px;margin-bottom:14px}
+.concept-top{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.concept-top h3{margin:0;font-size:22px}
+.concept-top .meta{margin-left:auto;text-align:right}
+.mastery{font-size:13px;font-weight:900}
+.mastery.yes{color:var(--mint)}.mastery.mid{color:var(--gold)}.mastery.no{color:var(--muted)}
+.concept .bar{margin:14px 0 4px}
+.recall{margin-top:16px;background:var(--gold-soft);border-radius:14px;padding:15px 18px}
+.recall b.q{display:block;font-size:15.5px}
+.recall .hint{font-size:13px;color:var(--ink2)}
+.recall .ans{display:none;margin-top:10px;font-size:15px}
+.recall.show .ans{display:block}
+.recall button{margin-top:10px}
+.def{font-size:16.5px;margin:16px 0 0}.def b{color:var(--coral)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.detail div{background:var(--bg);border-radius:13px;padding:14px 16px}
+.detail h4{margin:0 0 3px;font-size:13.5px;letter-spacing:.08em;color:var(--coral)}
+.detail p{margin:0;font-size:14.5px}
+.scene{margin-top:12px;border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 13px 13px 0;padding:13px 17px;font-size:14.5px}
+.xlinks{margin-top:16px;display:grid;gap:9px;font-size:14px}
+.xlinks .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.xlinks .lab{font-weight:900;color:var(--muted);font-size:13px;min-width:64px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 13px;font-size:13.5px;font-weight:700;text-decoration:none}
+.chip:hover{border-color:var(--coral);color:var(--coral)}
+.concept-acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+/* people / timeline / disciplines */
+.people{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.person{padding:21px;display:flex;gap:15px}
+.person.flash-hi{outline:3px solid var(--coral);outline-offset:2px}
+.avatar{flex:0 0 56px;width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:23px}
+.person:nth-child(even) .avatar{background:var(--coral)}
+.person h3{margin:0;font-size:19px}
+.person .yr{font-size:12.5px;font-weight:900;color:var(--gold)}
+.person p{margin:5px 0 0;font-size:14.5px;color:var(--ink2)}
+.person blockquote{margin:11px 0 0;padding:9px 14px;background:var(--bg);border-radius:11px;font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:14.5px}
+.person .xlinks{margin-top:12px}
+.timeline{border-left:3px solid var(--line);margin-left:9px;padding-left:28px;display:grid;gap:20px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-38px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--card);border:4px solid var(--coral)}
+.tl .date{font-family:"LXGW WenKai TC",serif;font-weight:700;color:var(--coral);font-size:16.5px}
+.tl b{display:block;font-size:16.5px}
+.tl p{margin:2px 0 8px;color:var(--ink2);font-size:14.5px;max-width:44em}
+.tl .row{display:flex;gap:7px;flex-wrap:wrap}
+.discs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.disc{padding:21px}
+.disc-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.disc h3{margin:0;font-size:20px}
+.disc .pct{font-family:"LXGW WenKai TC",serif;font-size:24px;font-weight:700;color:var(--mint)}
+.disc p{margin:3px 0 12px;color:var(--muted);font-size:14px}
+.node{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;color:var(--ink)}
+.node i{flex:0 0 13px;width:13px;height:13px;border-radius:50%;background:var(--line)}
+.node.yes i{background:var(--mint)}.node.mid i{background:var(--gold)}
+.node b{flex:1;font-size:14.5px}
+.node span{font-size:12.5px;font-weight:900;color:var(--muted)}
+.node.yes span{color:var(--mint)}.node.mid span{color:var(--gold)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);margin-bottom:16px;font-weight:700}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* flashcards */
+.session{padding:26px}
+.session-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:16px}
+.session-head h3{margin:0;font-size:20px}
+.session-head span{color:var(--muted);font-size:14px;font-weight:700}
+.bigcard{perspective:900px;height:280px;cursor:pointer;background:none;border:none;padding:0;width:100%;text-align:left}
+.bigcard-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;display:block}
+.bigcard.flipped .bigcard-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:28px;display:flex;flex-direction:column;overflow-y:auto}
+.face.front{background:var(--navy);color:#eef2fc}
+.face.back{background:var(--mint-soft);border:2px solid var(--mint);transform:rotateY(180deg)}
+.face small{font-weight:900;letter-spacing:.13em;opacity:.7;font-size:12px}
+.face b{font-family:"LXGW WenKai TC",serif;font-size:clamp(21px,3.4vw,28px);line-height:1.55;margin-top:14px}
+.face p{font-size:17px;margin:14px 0 0}
+.face .tap{margin-top:auto;font-size:13px;font-weight:900;opacity:.65}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px}
+.grades button{border-radius:15px;padding:15px 10px;font-weight:900;font-size:16px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.grades button span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.grades button.forgot{border-color:var(--bad);color:var(--bad)}
+.grades button.fuzzy{border-color:var(--gold);color:var(--gold)}
+.grades button.know{border-color:var(--mint);color:var(--mint)}
+.grades button:disabled{opacity:.4;cursor:default}
+.flash-list{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:16px}
+.fitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink);width:100%}
+.fitem b{display:block;font-size:14px;line-height:1.5;min-height:3em}
+.fitem span{font-size:12.5px;font-weight:900}
+.fitem .due{color:var(--coral)}.fitem .later{color:var(--mint)}.fitem .new{color:var(--gold)}
+.srs-note{padding:18px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.srs-note b{color:var(--ink)}
+/* quiz */
+.quiz-card{padding:24px;margin-bottom:14px}
+.q{padding:17px 0;border-bottom:1px dashed var(--line)}
+.q:first-child{padding-top:2px}.q:last-child{border-bottom:none;padding-bottom:2px}
+.q b.qtext{display:block;font-size:16px;margin-bottom:11px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.opts button{text-align:left;font:inherit;font-size:14.5px;font-weight:700;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer}
-.opts button.right{background:#e2f2e6;border-color:#2e7d4f;color:#14532d}
-.opts button.wrong{background:var(--coral-soft);border-color:var(--coral);color:#7c2413}
-.q .why{display:none;margin-top:10px;font-size:14px;background:var(--paper);border-radius:12px;padding:11px 14px}
+.opts button{text-align:left;font-size:14.5px;font-weight:700;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px}
+.opts button.right{background:var(--mint-soft);border-color:var(--mint);color:var(--mint)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q .why{display:none;margin-top:11px;font-size:14px;background:var(--bg);border-radius:12px;padding:11px 15px}
 .q.answered .why{display:block}
-.scorebar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
-.scorebar .score{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;color:var(--pine)}
-.cheat{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
-.cheat table{width:100%;border-collapse:collapse;font-size:15px}
-.cheat th{background:var(--pine);color:#fff;text-align:left;padding:13px 16px;font-family:"Noto Serif TC",serif}
-.cheat td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
-.cheat td:first-child{font-weight:900;color:var(--pine);width:26%}
-.sources{display:grid;gap:10px}
-.source{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px}
-.source a{color:var(--pine2);font-weight:900;word-break:break-all}
-.source span{color:var(--muted);display:block}
-footer{margin-top:70px;background:var(--ink);color:#cfe0da;padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-footer h3{color:#fff;margin:0 0 8px;font-size:24px}
-footer p,footer li{font-size:15px}
-@media(max-width:900px){.hero-grid,.core-wrap{grid-template-columns:1fr}.topics,.grid3,.flash-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr 1fr}.evo,.stages{grid-template-columns:1fr 1fr}.evo .step::after{display:none}.images5{grid-template-columns:repeat(2,1fr)}.spines{flex-wrap:wrap}.spine{min-height:104px;flex:1 1 26%}}
-@media(max-width:560px){.topics,.grid3,.grid2,.quad,.flash-grid,.opts,.evo,.stages,.images5,.timeline{grid-template-columns:1fr}.brand{display:none}.hero{padding-top:34px}.flash{height:185px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.q .qacts{display:none;gap:8px;flex-wrap:wrap;margin-top:11px}
+.q.answered .qacts{display:flex}
+.wrongbook{padding:24px;border:2px solid var(--bad)}
+.wrongbook h3{margin:0 0 4px;font-size:20px;color:var(--bad)}
+.wrongbook .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.witem{background:var(--bad-soft);border-radius:13px;padding:14px 17px;margin-bottom:10px}
+.witem b{display:block;font-size:15px}
+.witem p{margin:4px 0 10px;font-size:14px;color:var(--ink2)}
+.witem .row{display:flex;gap:8px;flex-wrap:wrap}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:15px}
+.empty b{display:block;font-family:"LXGW WenKai TC",serif;font-size:21px;color:var(--mint);margin-bottom:4px}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--coral);font-weight:900}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .rail{position:sticky;top:0;height:auto;z-index:50;padding:12px 14px 10px}
+ .rail .mark{padding:0 2px 10px}.rail .mark .glyph{flex-basis:36px;width:36px;height:36px;font-size:19px}
+ .rail nav{display:flex;flex-wrap:wrap;gap:5px}
+ .rail nav button{width:auto;padding:7px 12px;font-size:13.5px;border-radius:999px}
+ .rail nav button svg{display:none}
+ .rail nav button .pill{margin-left:2px}
+ .rail .foot{display:none}
+ main{padding:22px 16px 70px}
+ .dash{grid-template-columns:1fr}
+ .stat-strip{grid-template-columns:repeat(2,1fr)}
+ .batch-chapters{grid-template-columns:repeat(2,1fr)}
+ .people,.discs,.detail,.opts{grid-template-columns:1fr}
+ .flash-list{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:1fr;gap:14px}
+ .steps::before{display:none}
+ .step{display:grid;grid-template-columns:44px 1fr;column-gap:14px;text-align:left;align-items:start}
+ .step .dot{margin:0}
+ .step b{margin-top:2px}
+ .step span{min-height:0}
+ .step .acts{justify-items:start;grid-auto-flow:column;justify-content:start}
+ .bigcard{height:250px}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><div class="brand">行政學<b>圖像</b>地圖</div>
-<div class="navlinks"><a href="#shelf">主題清單</a><a href="#wilson">Wilson</a><a href="#core">三核心</a><a href="#views">四觀點</a><a href="#defs">四界說</a><a href="#images">五意象</a><a href="#stages">理論階段</a><a href="#flash">閃卡</a><a href="#quiz">測驗</a><a href="#concepts">概念卡</a><a href="#sources">來源</a></div></div></nav>
-<header class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow">第一章 · 行政學導論 · 老師解析版</div>
-<h1>不背課本，<br>先<span class="hl">想通</span>再記住。</h1>
-<p class="lead">你拍的照片只告訴我「要學哪些主題」；下面的講法是我查了公開資料、交叉核對後，用自己的話重新組織的。像老師上課一樣：先給比喻，再講道理，最後給口訣。課本說法與多數來源不一致的地方，我會直接標出來。</p>
-<div class="hero-cta"><a class="btn solid" href="#wilson">從 Wilson 開始聽</a><a class="btn ghost" href="#flash">直接閃卡複習</a></div>
-<div class="hero-stats"><div><b>8</b><span>個主題（來自你的照片）</span></div><div><b>8</b><span>份公開來源交叉查證</span></div><div><b id="stat-score">—</b><span>上次測驗成績</span></div></div></div>
-<div class="map"><div class="map-center"><span>本章核心問題</span><b>行政，到底是什麼？</b><span>從哪裡來 · 追求什麼 · 怎麼看它</span></div>
-<div class="map-nodes">
-<a class="node" href="#wilson"><i>源起</i><b>Wilson 的主張</b><span>1887，行政學獨立</span></a>
-<a class="node" href="#core"><i>追求</i><b>行政三核心</b><span>效率 · 回應 · 前瞻</span></a>
-<a class="node" href="#views"><i>看法</i><b>意涵四觀點</b><span>政治→管理→政策→公共性</span></a>
-<a class="node" href="#defs"><i>界定</i><b>四界說＋典故</b><span>米老鼠、國王的恩典…</span></a>
-<a class="node" href="#images"><i>比喻</i><b>行政五意象</b><span>公僕、水利、軍事…</span></a>
-<a class="node" href="#stages"><i>演變</i><b>理論發展</b><span>機器→人性→整合→價值</span></a>
-</div></div></div></header>
-
-<main class="wrap">
-<section id="shelf"><div class="shelf">
-<div class="shelf-top"><div><h3>全書書架 · 兩千頁，一批一批長出來</h3>
-<p class="sub">每傳一批照片，我只取主題清單，再自己查資料、重新講一遍。書架點亮一章，你永遠知道讀到哪、還剩多少。</p></div>
-<div class="progress-num">1<small> 章完成</small></div></div>
-<div class="bar"><i></i></div><div class="bar-label"><span>第一章已完成解析</span><span>下一批照片進來就長第二章</span></div>
-<div class="spines" id="spines"></div></div>
-<div class="topics" id="topics"></div>
-<div class="teacher">上面八格就是從你八張照片抽出的<b>主題清單</b>，不是課文。照片的價值在於告訴我考試範圍與你的螢光筆重點；內容本身，我用公開來源重新查、重新講。這樣你學到的是理解，不是背誦別人的句子。</div>
-</section>
-
-<section><div class="sec-head"><div class="no">時間軸 · 先有骨架</div>
-<h2>一百年，八個年份 <span class="verify ok">✓ 多源一致</span></h2>
-<p>年份不用死背：把事件掛在時間軸上，看到年份想起人，看到人想起主張。</p></div>
-<div class="timeline" id="timeline"></div></section>
-
-<section id="wilson"><div class="sec-head"><div class="no">模組一 · 源起</div>
-<h2>Wilson：為什麼行政要「獨立」？ <span class="verify ok">✓ 多源一致</span></h2>
-<p>先想一個畫面：19 世紀的美國，政府職位像選舉獎品，贏家把官位分給自己人——這叫分贓制。換一個總統，辦公室就換一批人，專業無從累積。Wilson 看不下去，1887 年寫了一篇文章，說了一句改變學科命運的話：<span class="hl">管政府這件事，值得當成一門學問來研究，而且要跟黨派政治切開。</span></p></div>
-<div class="teacher">用餐廳比喻：<b>政治決定菜單</b>（人民要什麼、預算給多少），<b>行政負責把菜做好端上桌</b>（流程、人員、品質）。Wilson 反對的不是政治本身，而是廚房裡塞滿老闆的親戚、菜還沒做好就被換掉。後世把這叫「政治行政二分」，但要注意：<b>他從沒說行政可以不理民意</b>——學者重讀原文後普遍認為，他要切開的是「黨派分贓」，不是「民主監督」。考試答二分，理解要記這一層。</div>
-<div class="grid3" id="wilson-grid" style="margin-top:18px"></div>
-<div class="mnemonic"><div class="phrase">分 · 行 · 實 · 效 · 功<br>借 · 輿 · <em>權</em> · 冷</div>
-<p><b>九重點口訣：</b>政治行政<b>分</b>立、<b>行</b>憲比制憲難、重<b>實</b>務細節、<b>效</b>率師法企業、廢分贓行<b>功</b>績、<b>借</b>鏡法德本土化、<b>輿</b>論適當監督、強化<b>權</b>責、當時受<b>冷</b>落。背景補充：美國 1883 年已通過潘德頓法（文官法），用考試取代分贓任命，Wilson 的文章正是這股改革浪潮的理論宣言。</p></div>
-<div class="card" style="margin-top:16px"><span class="tag coral">命題焦點</span> <span class="verify ok">✓ 多源一致</span>
-<h3>1926 White：第一本教科書，把學科「蓋成房子」</h3>
-<p>Wilson 只是喊出方向，真正把行政學寫成一門課的是芝加哥大學的 Leonard D. White。他的《公共行政研究導論》（1926）被公認為美國第一本公共行政教科書。他在序言立了四個前提，其中最關鍵的一句話用白話講是：<b>研究行政，要從「管理」出發，不要從「法律條文」出發</b>——先看事情怎麼運作，再看法條怎麼寫。這正是行政學跟法學分家的宣言。記法：<b>Wilson 開門（1887），White 蓋房子（1926）。</b></p></div>
-</section>
-
-<section id="scholars"><div class="sec-head"><div class="no">學者卡 · 認人比背定義快</div>
-<h2>八位學者，一人一個標籤</h2><p>考試最常問「誰主張什麼」。每張卡只留一個標籤和一個畫面，看到名字就彈出關鍵字。</p></div>
-<div class="grid2" id="scholar-grid"></div></section>
-
-<section id="core"><div class="sec-head"><div class="no">模組二 · 追求</div>
-<h2>行政三核心：快、聽、遠 <span class="verify diff">△ 教科書歸納</span></h2>
-<p>先說清楚：「三核心」不是某位學者一次提出的理論，而是後來教科書把三個年代的三種追求拼成的三角形。理解這點，你就不會誤以為三者同時出現——它們其實是行政學價值觀的演化史。</p></div>
-<div class="core-wrap">
-<svg class="core-svg" viewBox="0 0 420 340" role="img" aria-label="行政三核心三角形：效率、回應性、前瞻性">
-<polygon points="210,36 56,292 364,292" fill="#dcebe6" stroke="#12433f" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="210" cy="36" r="44" fill="#e4573d"/><text x="210" y="32" text-anchor="middle" fill="#fff" font-size="21" font-weight="900">效率</text><text x="210" y="54" text-anchor="middle" fill="#fff" font-size="12">Simon 1947</text>
-<circle cx="56" cy="292" r="44" fill="#1b5e57"/><text x="56" y="288" text-anchor="middle" fill="#fff" font-size="21" font-weight="900">回應</text><text x="56" y="310" text-anchor="middle" fill="#fff" font-size="12">1984</text>
-<circle cx="364" cy="292" r="44" fill="#d99a2b"/><text x="364" y="288" text-anchor="middle" fill="#2b1d00" font-size="21" font-weight="900">前瞻</text><text x="364" y="310" text-anchor="middle" fill="#2b1d00" font-size="12">Jun 1986</text>
-<text x="210" y="196" text-anchor="middle" fill="#12433f" font-size="19" font-weight="900">行政三核心</text>
-<text x="210" y="220" text-anchor="middle" fill="#5b6f6a" font-size="13">做得快 · 聽得進 · 看得遠</text>
-</svg>
-<div class="core-list">
-<div class="core-item"><span class="dot" style="background:#e4573d"></span><div><b>效率 — 賽蒙 Simon（1947）</b><p>Simon 真正的貢獻是把「決策」放進行政研究中心：組織每天都在做選擇，而人只能做到有限理性下的滿意解。教科書把他濃縮成「效率」一詞，考試這樣答，但心裡要知道他談的是決策品質。</p></div></div>
-<div class="core-item"><span class="dot" style="background:#1b5e57"></span><div><b>回應性 — 歐斯洞與丹哈特（1984）</b><p>1980 年代的反思：政府做得再快，如果不聽人民要什麼，快也沒用。行政要在民主社會裡回應需求——像餐廳不只出菜快，還要聽客人說太鹹。</p></div></div>
-<div class="core-item"><span class="dot" style="background:#d99a2b"></span><div><b>前瞻性 — 全鍾燮 Jun（1986）</b><p>再往前一步：行政不該只是接單執行，還要能預見社會變遷、主動設計未來。從「把事做對」升級到「做對的事」。</p></div></div>
-<div class="core-item"><span class="dot" style="background:#142e2b"></span><div><b>另外兩種定義，別混淆</b><p><b>奈格羅父子</b>從範圍下定義：行政橫跨行政、立法、司法三個部門，是合作的公共團體，跟企業最大的不同是它參與政治過程。<b>羅聖朋</b>則說：別選邊站，管理、政治、法律三副眼鏡要同時戴（詳見四界說）。</p></div></div>
-</div></div></section>
-
-<section id="views"><div class="sec-head"><div class="no">模組三 · 看法</div>
-<h2>意涵四觀點：一部「眼鏡演化史」 <span class="verify ok">✓ 多源一致</span></h2>
-<p>同一個行政，不同年代戴不同眼鏡看。順序本身就是考點：<span class="hl">政治 → 管理 → 公共政策 → 公共性</span>。理解的鑰匙是：每一副新眼鏡，都是在補上一副的盲點。</p></div>
-<div class="evo">
-<div class="step"><i>觀點一</i><h3>政治觀點</h3><p>最早的看法：行政就是政府機關在管的事，靠三權分立劃界。盲點：只說「誰在管」，沒說「怎麼管好」。</p><div class="who">Willoughby（三權分立）<br>Goodnow：政治表達意志，行政執行意志</div></div>
-<div class="step"><i>觀點二</i><h3>管理觀點</h3><p>科學管理運動後，政府羨慕企業的效率，把管理技術整套搬進來。盲點：把政府當工廠，忘了人民不是產品。</p><div class="who">Gulick POSDCORB · Fayol 五功能<br>White · Urwick · 張金鑑 15M</div></div>
-<div class="step"><i>觀點三</i><h3>公共政策觀點</h3><p>視角拉高：行政就是政策從形成到落地的全過程，連「決定不做」都算。盲點：範圍大到幾乎等於全部政府活動。</p><div class="who">Dye：政策是政府選擇作為或不作為</div></div>
-<div class="step"><i>觀點四</i><h3>公共性觀點</h3><p>1968 年新公共行政運動後的主流：行政的正當性來自服務公共利益、回應人民。效率只是手段，公益才是目的。</p><div class="who">1968 NPA（明諾布魯克會議）<br>效率＋回應＋前瞻並重</div></div>
+<div class="app">
+<aside class="rail">
+ <div class="mark"><span class="glyph">學</span><span><b>行政歷史小說</b><span>吸收學習站</span></span></div>
+ <nav id="rail-nav" aria-label="學習站導覽"></nav>
+ <div class="foot">進度存在這台裝置，換裝置不會跟著走。<br>回小說站：<a href="https://sj1113qwe-art.github.io/interpreting-history/" target="_blank" rel="noopener">《行政歷史小說》</a></div>
+</aside>
+<main id="main"></main>
 </div>
-<div class="teacher">張潤書教授的「綜合觀點」可以這樣理解：他把四副眼鏡疊在一起，說行政同時是<b>處理公眾事務、涉及組織人員、走完政策循環、用管理方法、以法律為基礎、以公益為目的</b>。考試若問綜合觀點，答這六個面向；理解上記一句話就好——<b>行政是「依法、用管理方法、為公益、處理公眾事務」的活動。</b></div>
-
-<div class="posd" style="margin-top:22px">
-<span class="tag coral">命題焦點 · 傳統行政七字箴言</span> <span class="verify ok">✓ 多源一致</span>
-<h3 class="serif" style="font-size:28px;margin:12px 0 6px">POSDCORB — 主管的一天</h3>
-<p style="margin:0 0 18px;color:#3d544c">1937 年古立克（Luther Gulick）在與尤偉克合編的《行政科學論文集》中問了一個問題：「一個機關首長，到底在忙什麼？」答案就是這七個動作。點每個字母，用主管的一天來記。</p>
-<div class="letters" id="posd-letters"></div>
-<div class="posd-detail" id="posd-detail"></div>
-</div>
-
-<div class="grid2" style="margin-top:16px">
-<div class="card"><span class="tag">命題焦點</span> <span class="verify diff">△ 年份說法有別</span><h3>費堯 Fayol 五功能（POCCC）</h3>
-<p>法國礦業公司總經理費堯把管理拆成五件事：計畫、組織、指揮、協調、控制。他的書法文版 1916 年出版（有些資料寫 1915 年連載），英文版譯作《一般與工業管理》。跟 POSDCORB 對照記：<b>費堯是源頭（五項），古立克把它政府化、擴充成七項</b>，多了用人、報告、預算——因為政府首長還要管人事、向議會報告、編預算。尤偉克補一句：行政既是藝術也是技術；懷特則強調指揮、協調、控制許多人完成目的。</p></div>
-<div class="card"><span class="tag">我國行政學之父</span> <span class="verify diff">△ 出版年說法有別</span><h3>張金鑑 15M</h3>
-<p>張金鑑（1902–1988）被尊為我國行政學鼻祖，代表作《行政學之理論與實際》是我國第一本行政學教科書——出版年多數資料寫民國 24 年（1935），國家教育研究院的生平介紹寫 1934 年，考試以課本的 1935 為準，心裡知道有此出入即可。15M 是他從管理角度列的十五個要素，<b>注意：不是每個都 M 開頭</b>（Aim、Harmony、Room 就不是），「15M」是方便記憶的包裝：</p>
-<div class="chips" id="m15"></div>
-<p style="margin-top:12px">記法分三組：<b>方向組</b>（目標、計畫、領導、溝通、協調）、<b>資源組</b>（人員、金錢、物材、組織、方法、時間、空間）、<b>人心組</b>（激勵、士氣、改善）。</p></div>
-</div></section>
-
-<section id="defs"><div class="sec-head"><div class="no">模組四 · 界定</div>
-<h2>四界說：四副眼鏡，一次戴齊 <span class="verify diff">△ 歸屬需釐清</span></h2>
-<p>先釐清歸屬，這是課本容易糊在一起的地方：<b>羅聖朋（Rosenbloom）提出的是三副眼鏡——管理、政治、法律</b>（1983 年論文、1986 年教科書成形），主張三者要同時看、互相拉扯；<b>夏福利茲與羅素（Shafritz &amp; Russell）再加上第四副「職業」眼鏡</b>，才成為四界說。每副眼鏡都藏著一個典故，典故就是記憶的鉤子。</p></div>
-<div class="quad">
-<div class="card"><span class="tag">界說一</span><h3>政治界說：行政活在政治裡</h3><p>核心想法：行政不可能真空運作，它服務的對象、預算、方向都由政治決定，這正是它跟企業最大的不同——企業對股東負責，行政對全民負責。</p>
-<ul><li>政府的作為涵蓋各部門，不只行政機關</li>
-<li>服務有直接（公立學校）也有間接（委託民間拖吊、政府監督）——1980 年代民營化後，政府角色從「操槳」轉向「領航」</li>
-<li>行政是政策循環的一環，目的是公共利益與公共財</li></ul>
-<div class="story"><b>典故 · 李普曼的公共利益：</b>新聞人李普曼說，若一個人能看得清楚、理性思考、公正仁慈地行動，他的選擇就符合公共利益。公共利益雖模糊，卻是行政的哲學核心。</div></div>
-
-<div class="card"><span class="tag coral">界說二</span><h3>管理界說：行政是一門專業手藝</h3><p>核心想法：把法案變成現實，需要真本事。實際推動日常運作的，往往是中層管理者——他們把高層的政策翻譯成可執行的步驟。</p>
-<ul><li>行政部門的價值在「有效地把事情辦成」</li>
-<li>它同時需要科學知識與藝術天分：只懂理論不懂人情，或只靠經驗不懂方法，都做不好</li></ul>
-<div class="story"><b>典故 · 米老鼠（Mickey Mouse）：</b>1930 年代的米老鼠給人「忙了半天、一事無成」的印象。行政若只剩官樣文章（red tape），就是米老鼠戲碼——雷根總統曾抱怨政府預算政策像「最不負責任的米老鼠戲碼」。</div></div>
-
-<div class="card"><span class="tag">界說三</span><h3>法律界說：沒有授權，就沒有行政</h3><p>核心想法：行政的每一步都要能追溯到法律授權。企業可以做法律沒禁止的事，政府只能做法律允許的事——這是兩者最根本的差別。</p>
-<ul><li>行政是法律的運作：執行公法、受法律規範</li>
-<li>行政也是管制：告訴人民什麼該做、什麼不該做（酒測、安全帽、食安）</li></ul>
-<div class="story"><b>典故 · 國王的恩典與盜竊：</b>最早的行政是國王恩賜財貨與榮譽，現代福利制度與主管的「特別照顧」都帶著這層影子。反過來，自由派認為政府重分配資源是把一人的錢給另一人，形同「盜竊」，主張政府管得越少越好。管制的老祖宗是《漢摩拉比法典》：房子倒塌壓死人，蓋房的泥水匠處死。</div></div>
-
-<div class="card"><span class="tag">界說四</span><h3>職業界說：行政是一種人生志業</h3><p>核心想法：從「人」的角度看行政——它是一群人的職業、一個學術領域，也是一種專業活動。</p>
-<ul><li>行動中的理想主義：借組織的力量完成個人志業、服務社會</li>
-<li>專業六特質：全職、倫理典則、專業組織、教育訓練與鑑定、服務導向、決策自主但須負責</li></ul>
-<div class="story"><b>典故 · 文稿競賽（An Essay Contest）：</b>在科層體系裡，公文寫得好不好，往往決定升遷順不順——行政生涯像一場作文比賽。這句話半是玩笑，半是提醒：溝通能力是行政專業的一部分。</div></div>
-</div>
-<div class="teacher">四界說一句話收尾（林鍾沂教授的歸納，用我的話講）：行政<b>孕育於政治、落實於管理、奠基於法治、成就於職業理想</b>。考試問哪一界說，就想它在回答哪個問題：為誰做（政治）、怎麼做（管理）、憑什麼做（法律）、誰來做（職業）。</div>
-</section>
-
-<section id="images"><div class="sec-head"><div class="no">模組五 · 比喻</div>
-<h2>行政五意象：五個畫面，五種想像 <span class="verify diff">△ 學者歸納詮釋</span></h2>
-<p>意象不是定義，是比喻——是林鍾沂教授整理出的五種看待行政的方式。把每個比喻在腦中演一幕，比背定義快十倍。</p></div>
-<div class="images5">
-<div class="img-card"><svg viewBox="0 0 64 64" fill="none" stroke="#1b5e57" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="20" r="9"/><path d="M14 54c2-11 9-16 18-16s16 5 18 16"/><path d="M24 40l8 7 8-7" stroke="#e4573d"/></svg>
-<h3>一 · 公僕意象</h3><p>政治是主人、行政是僕人：行政在授權與監督下行事，界線不能逾越。這是代議政治對行政最基本的期待。</p><div class="key">關鍵字：主人與僕人</div></div>
-<div class="img-card"><svg viewBox="0 0 64 64" fill="none" stroke="#1b5e57" stroke-width="3" stroke-linecap="round"><path d="M6 22c7-6 13 4 20-2s13 4 20-2 8 2 12 0"/><path d="M6 36c7-6 13 4 20-2s13 4 20-2 8 2 12 0" stroke="#e4573d"/><path d="M6 50c7-6 13 4 20-2s13 4 20-2 8 2 12 0"/></svg>
-<h3>二 · 水利工程的延伸</h3><p>人類傍水而居，農業文明靠灌溉系統運轉；誰來建水壩、分配水、維修渠道？最早的行政，就從管水開始。</p><div class="key">關鍵字：灌溉與文明</div></div>
-<div class="img-card"><svg viewBox="0 0 64 64" fill="none" stroke="#1b5e57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l20 8v16c0 14-9 23-20 28C21 53 12 44 12 30V14z"/><path d="M32 18v22M22 28h20" stroke="#e4573d"/></svg>
-<h3>三 · 軍事組織的縮影</h3><p>養一支訓練有素的軍隊，需要糧餉、編制、紀律、後勤——整套都是行政。軍事與行政自古如影隨形。</p><div class="key">關鍵字：軍隊與制度</div></div>
-<div class="img-card"><svg viewBox="0 0 64 64" fill="none" stroke="#1b5e57" stroke-width="3" stroke-linecap="round"><path d="M10 56V28M24 56V18M38 56V28M52 56V10"/><path d="M6 56h52" stroke="#e4573d"/><circle cx="52" cy="10" r="4" fill="#e4573d" stroke="none"/></svg>
-<h3>四 · 政府的第四部門</h3><p>1983 年黑堡宣言主張：常任文官憑專業與憲法忠誠，能在立法、行政、司法之外扮演平衡與守護公益的「第四權」角色。</p><div class="key">關鍵字：黑堡宣言 1983</div></div>
-<div class="img-card"><svg viewBox="0 0 64 64" fill="none" stroke="#1b5e57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54S12 40 12 25a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 29-20 29z"/><path d="M22 30h20" stroke="#e4573d"/></svg>
-<h3>五 · 文官志業與官僚輪迴</h3><p>「官僚」一詞源自 18 世紀法國，原本中性。對公職有熱情，行政是志業；熱情熄了，就變成民眾罵的官僚。</p><div class="key">關鍵字：熱情決定志業或官僚</div></div>
-</div>
-<div class="mnemonic"><div class="phrase">僕 · 水 · 軍 · 四 · 志</div>
-<p><b>五意象口訣：</b>公<b>僕</b>、<b>水</b>利、<b>軍</b>事、第<b>四</b>部門、文官<b>志</b>業。小提醒：「官僚」一詞的起源年代，課本寫 14 世紀，多數詞源資料認為是 18 世紀法國經濟學家 de Gournay 造的詞（bureau＋-cratie）——考試照課本，理解以詞源為準。</p></div>
-</section>
-
-<section id="stages"><div class="sec-head"><div class="no">演變 · 理論發展</div>
-<h2>理論階段：從機器，到人，到價值 <span class="verify diff">△ 分期說法有別</span></h2>
-<p>你的照片寫「四階段」但只講到第三階段開頭。查證結果：<b>多數教材分三期</b>（傳統→修正→整合），1968 年之後的新發展（新公共行政、新公共管理、新公共服務）常被另列為後續演進。我把第四格補上並標明，這樣你兩種分法都答得出來。</p></div>
-<div class="stages">
-<div class="stage"><span class="yr">階段一 · 1887–1930</span><h3>傳統理論：組織是機器</h3><p>工業革命的思維：找最佳原則、嚴密監督、集權控制，效率至上。代表：Taylor、Fayol、Gulick、Weber。盲點：把人當零件。</p><span class="kw">機器</span></div>
-<div class="stage"><span class="yr">階段二 · 1930–1960</span><h3>修正理論：人是中心</h3><p>人群關係學派用實驗證明：士氣、團體、心理因素才是生產力的關鍵。代表：Mayo、Maslow、Barnard、Simon。盲點：太重人際和諧，忽略結構與環境。</p><span class="kw">人性</span></div>
-<div class="stage"><span class="yr">階段三 · 1960 年代起</span><h3>整合理論：組織是系統</h3><p>把組織放回環境裡看：開放系統、生態、權變——沒有放諸四海皆準的原則，要看情境調整。代表：Kast 與 Rosenzweig。</p><span class="kw">整合</span></div>
-<div class="stage"><span class="yr">後續演進 · 1968 起</span><h3>價值與治理的轉向</h3><p>1968 新公共行政談公平正義，1980 年代新公共管理談市場與績效，之後新公共服務談公民與服務。順序記：生態→新管理→新服務。</p><span class="kw">價值</span></div>
-</div>
-<div class="teacher">一句話記三期：<b>傳統看架構、修正看人心、整合看環境</b>；學科基礎依序是管理學→行為科學→系統理論。年代是概略分界，不是某一年舊理論突然消失——考試判斷歸屬，要看理論內涵，不只看年份。</div>
-</section>
-
-<section id="flash"><div class="sec-head"><div class="no">複習 · 閃卡</div>
-<h2>翻卡回想：先想答案，再翻面</h2><p>看到問題先在心裡回答，翻面對照。想不起來的，就是還沒記住的——回去看對應模組。</p></div>
-<div class="flash-grid" id="flash-grid"></div></section>
-
-<section id="quiz"><div class="sec-head"><div class="no">驗收 · 小測驗</div>
-<h2>八題，檢查這一章記住沒</h2><p>題目取自本章主題，解析用老師講法。答完保存成績，下次打開看得到進步。</p></div>
-<div class="quiz"><div id="quiz-box"></div>
-<div class="scorebar"><span class="score" id="score">尚未作答</span>
-<button class="btn ghost" id="quiz-reset" type="button">重新作答</button></div></div></section>
-
-<section id="cheat"><div class="sec-head"><div class="no">考前 · 一頁速記</div>
-<h2>整章濃縮成一張表</h2><p>考前五分鐘只看這張：左邊是問題，右邊是答案骨架，含查證提醒。</p></div>
-<div class="cheat"><table>
-<tr><th>考點</th><th>一句話答案</th></tr>
-<tr><td>行政學源起</td><td>1887 Wilson〈行政的研究〉政治行政二分（切開的是黨派分贓）；1926 White 第一本教科書，主張從管理出發研究行政</td></tr>
-<tr><td>Wilson 口訣</td><td>分、行、實、效、功、借、輿、權、冷（九重點）；背景：1883 潘德頓文官法</td></tr>
-<tr><td>行政三核心</td><td>效率 Simon 1947 · 回應性 1984 · 前瞻性 Jun 1986（教科書歸納，非單一理論）</td></tr>
-<tr><td>意涵四觀點</td><td>政治→管理→公共政策（Dye）→公共性（1968 NPA）</td></tr>
-<tr><td>POSDCORB / POCCC</td><td>古立克 1937 七項：計畫組織用人領導協調報告預算；費堯 1916 五項是源頭</td></tr>
-<tr><td>張金鑑 15M</td><td>我國第一本行政學教科書（1935，另有 1934 說）；15M 非全 M 開頭，分方向／資源／人心三組記</td></tr>
-<tr><td>四界說</td><td>羅聖朋三眼鏡（管理、政治、法律）＋夏福利茲與羅素加職業；典故：米老鼠（管理）、國王恩典（法律）、文稿競賽（職業）</td></tr>
-<tr><td>五意象</td><td>僕、水、軍、四、志；第四部門＝1983 黑堡宣言</td></tr>
-<tr><td>理論階段</td><td>傳統機器（1887–1930）→修正人性（1930–1960）→整合系統（1960 起）；1968 後價值轉向</td></tr>
-</table></div></section>
-
-<section id="concepts"><div class="sec-head"><div class="no">概念對照 · 《行政歷史小說》同步</div>
-<h2>本批概念卡：1789 年的八個現場</h2>
-<p>小說每批發布，核心概念同步做成概念卡：先在這裡想通定義，再去小說看它在歷史現場如何發生。已有概念之後只補章號，不重複建卡。</p></div>
-<div class="map-nodes" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><article class="node" style="display:block"><i>公共政策／政治學</i><b>財政危機即正當性危機</b><span style="display:block;margin:6px 0">當國家說不清「誰有權向誰收錢」，赤字就從帳面問題變成統治權問題。</span><span style="display:block">歷史現場：1788–89 法國：特權免稅、內克爾公開帳目、三級會議重開。</span><a href="https://sj1113qwe-art.github.io/interpreting-history/#read/chronicle/1" target="_blank" rel="noopener" style="font-weight:900;color:var(--coral)">《行政歷史小說》第1章〈國王的帳本，沒人肯簽名〉→</a></article><article class="node" style="display:block"><i>政治學／行政法</i><b>代表制：按等級還是按人頭</b><span style="display:block;margin:6px 0">代表的單位決定權力歸屬——按身分團體表決，或按公民人數表決。</span><span style="display:block">歷史現場：1789 西耶士《第三等級是什麼？》與表決方式僵局。</span><a href="https://sj1113qwe-art.github.io/interpreting-history/#read/chronicle/2" target="_blank" rel="noopener" style="font-weight:900;color:var(--coral)">《行政歷史小說》第2章〈第三等級是什麼？〉→</a></article><article class="node" style="display:block"><i>政治學／行政學</i><b>制憲權</b><span style="display:block;margin:6px 0">人民先於憲法存在，有權制定憲法；但宣示之後仍須回答誰來執行。</span><span style="display:block">歷史現場：1789.6.20 網球場誓言與行政真空。</span><a href="https://sj1113qwe-art.github.io/interpreting-history/#read/chronicle/3" target="_blank" rel="noopener" style="font-weight:900;color:var(--coral)">《行政歷史小說》第3章〈網球場裡的誓言〉→</a></article><article class="node" style="display:block"><i>行政學／公共政策</i><b>行政真空與秩序即興發明</b><span style="display:block;margin:6px 0">舊權威崩塌時，收稅、巡邏、供糧等日常行政必須立刻有人接手。</span><span style="display:block">歷史現場：1789.7 巴士底陷落前後巴黎市政與國民自衛軍的誕生。</span><a href="https://sj1113qwe-art.github.io/interpreting-history/#read/chronicle/4" target="_blank" rel="noopener" style="font-weight:900;color:var(--coral)">《行政歷史小說》第4章〈巴士底監獄倒下那天，誰在管巴黎？〉→</a></article><article class="node" style="display:block"><i>公共政策／行政法</i><b>宣言易、執行難</b><span style="display:block;margin:6px 0">廢除權利或特權的宣示，落地取決於補償、認定與執行機關。</span><span style="display:block">歷史現場：1789.8.4 夜廢除封建特權與八月法令。</span><a href="https://sj1113qwe-art.github.io/interpreting-history/#read/chronicle/5" target="_blank" rel="noopener" style="font-weight:900;color:var(--coral)">《行政歷史小說》第5章〈一夜之間，特權成了舊聞〉→</a></article><article class="node" style="display:block"><i>政治學／行政法</i><b>權利、主權與財產的張力</b><span style="display:block;margin:6px 0">權利清單越普遍，越要回答誰的權利、對抗誰、經何程序實現。</span><span style="display:block">歷史現場：1789.8.26《人權與公民權利宣言》。</span><a href="https://sj1113qwe-art.github.io/interpreting-history/#read/chronicle/6" target="_blank" rel="noopener" style="font-weight:900;color:var(--coral)">《行政歷史小說》第6章〈人權寫在紙上，誰來執行？〉→</a></article><article class="node" style="display:block"><i>公共政策／行政學</i><b>糧食政策即政治</b><span style="display:block;margin:6px 0">首都的麵包供應決定人民是否承認政府有權統治。</span><span style="display:block">歷史現場：1789.10.5–6 婦女進軍凡爾賽，國王遷回巴黎。</span><a href="https://sj1113qwe-art.github.io/interpreting-history/#read/chronicle/7" target="_blank" rel="noopener" style="font-weight:900;color:var(--coral)">《行政歷史小說》第7章〈麵包把國王帶回巴黎〉→</a></article><article class="node" style="display:block"><i>行政學／公共政策</i><b>財政國家重建：資產、指券、省制</b><span style="display:block;margin:6px 0">以國有資產抵債、發行紙幣周轉、重畫地方行政地圖，是同一件事的三面。</span><span style="display:block">歷史現場：1789.11 教會財產國有化、指券與省制辯論。</span><a href="https://sj1113qwe-art.github.io/interpreting-history/#read/chronicle/8" target="_blank" rel="noopener" style="font-weight:900;color:var(--coral)">《行政歷史小說》第8章〈教堂的土地，國家的債〉→</a></article></div></section>
-
-<section id="sources"><div class="sec-head"><div class="no">查證 · 公開來源</div>
-<h2>這一章，我查了這些資料</h2>
-<p>全部是免費公開來源。標「多源一致」的內容，至少兩個獨立來源說法相同；標「說法有別」的，我把出入寫在該段落裡，考試以你的課本為準。</p></div>
-<div class="sources" id="source-list"></div></section>
-</main>
-
-<footer><div class="wrap">
-<h3>下一批照片，照這樣拍就好</h3>
-<p>照片只當主題清單：我抽出主題與你的螢光筆重點，自己查公開資料交叉核對，再用老師講法重新組織——不沿用課本句子。</p>
-<ol><li>照章節順序拍，頁碼盡量連續，跳頁我會提醒你補拍。</li>
-<li>螢光筆與星號照常畫——那是我判斷命題焦點的依據。</li>
-<li>字看得清楚即可，不必追求完美角度。</li></ol>
-<p style="opacity:.75;font-size:13.5px">本頁內容為原創整理與解析，學習進度保存在你自己的瀏覽器。</p>
-</div></footer>
 <script>
+/* ===== 模組化資料區：每週打包在此追加 =====
+   新章節加進 CHAPTERS、新概念加進 CONCEPTS（已有概念只在 chapters 補章號）、
+   新人物加進 PEOPLE、新事件加進 TIMELINE、新閃卡/題目加進 FLASH/QUIZ，
+   並在 FLASH/QUIZ 標 concept id、PEOPLE 標 concepts、TIMELINE 標 concept，交叉連結自動生成。 */
+var NOVEL="https://sj1113qwe-art.github.io/interpreting-history/#read/chronicle/";
+var BATCH={name:"第一批",range:"第 1–8 章 · 1789 年"};
 var CHAPTERS=[
- {name:"第一章 行政學導論",state:"done",label:"已完成"},
- {name:"第二章",state:"next",label:"下一批"},
- {name:"第三章",state:"wait",label:"待上傳"},
- {name:"第四章",state:"wait",label:"待上傳"},
- {name:"第五章",state:"wait",label:"待上傳"},
- {name:"後續章節",state:"wait",label:"待上傳"}
+ {n:1,title:"國王的帳本，沒人肯簽名",concept:"財政危機即正當性危機"},
+ {n:2,title:"第三等級是什麼？",concept:"代表制：按等級還是按人頭"},
+ {n:3,title:"網球場裡的誓言",concept:"制憲權"},
+ {n:4,title:"巴士底監獄倒下那天，誰在管巴黎？",concept:"行政真空與秩序即興發明"},
+ {n:5,title:"一夜之間，特權成了舊聞",concept:"宣言易、執行難"},
+ {n:6,title:"人權寫在紙上，誰來執行？",concept:"權利／主權／財產的張力"},
+ {n:7,title:"麵包把國王帶回巴黎",concept:"糧食政策即政治"},
+ {n:8,title:"教堂的土地，國家的債",concept:"財政國家重建"}
 ];
-var TOPICS=[
- ["主題 1","行政學的源起","Wilson 的主張與時代背景"],
- ["主題 2","White 與三核心登場","第一本教科書、效率／回應／前瞻"],
- ["主題 3","學者定義與四觀點","Nigro、Rosenbloom、POSDCORB"],
- ["主題 4","五功能、15M、公共性","Fayol、張金鑑、Dye、1968 NPA"],
- ["主題 5","綜合觀點與政治界說","張潤書、操槳轉領航"],
- ["主題 6","管理／法律界說與典故","米老鼠、漢摩拉比、國王的恩典"],
- ["主題 7","職業界說與五意象開場","文稿競賽、專業六特質、公僕"],
- ["主題 8","五意象與理論階段","水利、軍事、第四部門、志業"]
+var CONCEPTS=[
+{id:"fiscal-legitimacy",title:"財政危機即正當性危機",disc:["公共政策","政治學"],chapters:[1],
+ def:"當國家說不清<b>「誰有權向誰收錢」</b>，赤字就不再是帳面問題，而是統治權問題：人民拒絕的不是稅額，是課稅的資格。",
+ origin:"源於近代財政國家的形成：常備軍與官僚體系使支出固定化，稅收必須常態化，於是「經同意才課稅」成為正當性的試金石。",
+ develop:"從英格蘭《大憲章》、議會批准稅收到現代預算政治，財政透明與代表同意逐步綁在一起；財政部長公開帳目，本身就是政治宣示。",
+ dispute:"危機究竟源於特權免稅的不公，還是王室揮霍與戰爭債務？史家多認為結構性免稅與舉債依賴才是主因，揮霍是催化劑。",
+ exam:"考點：財政（預算）政治與正當性、租稅法定主義、代表同意原則。看到「無代表，不納稅」就要聯想到本概念。",
+ scene:"1788–89 年法國：特權階級免稅、國庫見底，內克爾公開《財政報告》，三級會議被迫重開——帳本一攤開，王權就被放上審判台。"},
+{id:"representation",title:"代表制：按等級還是按人頭",disc:["政治學","行政法"],chapters:[2],
+ def:"代表的<b>計算單位</b>決定權力歸屬：按身分團體表決，特權階級以少勝多；按公民人數表決，第三等級才有機會成為多數。",
+ origin:"中世紀等級會議以團體為單位；啟蒙思想把政治主體換成個人，代表制問題因此從「誰出席」變成「怎麼算票」。",
+ develop:"一人一票、選區劃分、比例代表制都是同一問題的後續版本：代表的單位與權重，永遠是制度設計的核心戰場。",
+ dispute:"西耶斯主張第三等級即完整國民；反對者認為身分團體是社會的有機組成。爭議本質是：社會由團體構成，還是由個人構成？",
+ exam:"考點：代表制類型、國民主權、選舉制度的政治效果。答題先問：代表單位是什麼？",
+ scene:"1789 年春，西耶斯《第三等級是什麼？》三問三答；三級會議開幕即卡在表決方式——程序之爭，其實是主權之爭。"},
+{id:"constituent-power",title:"制憲權",disc:["政治學","行政學"],chapters:[3],
+ def:"<b>人民先於憲法存在</b>，有權制定憲法；憲法之下的機關只有被授予的權力，不能反過來限制制憲者。",
+ origin:"西耶斯在《第三等級是什麼？》中系統提出：國民意志先於一切實定法，制憲權與憲法權力必須分開。",
+ develop:"從法國革命、美國制憲會議到現代修憲界限論爭，制憲權理論不斷被用來回答「誰能改規則、改到什麼程度」。",
+ dispute:"制憲權若不受限制，會不會成為推翻一切秩序的藉口？後世以程序、權利清單與憲法法院加以馴化，但張力從未消失。",
+ exam:"考點：制憲權與修憲權之別、國民主權、憲法優位。關鍵句：被授予的權力不能修改授權本身。",
+ scene:"1789 年 6 月 20 日網球場誓言：第三等級自稱國民議會，宣示不制憲不解散——舊制度的合法性在那一刻被繞過。"},
+{id:"admin-vacuum",title:"行政真空與秩序即興發明",disc:["行政學","公共政策"],chapters:[4],
+ def:"舊權威崩塌時，<b>收稅、巡邏、供糧</b>這些日常行政不會跟著消失；誰立刻接手，誰就取得新秩序的實際權力。",
+ origin:"革命史反覆出現的模式：合法性真空與行政真空同時發生，地方委員會、民兵與市政機關在幾天內被即興發明出來。",
+ develop:"後世的緊急狀態法、地方自治與社區治安，都是把「即興發明」制度化：先有秩序，再補授權與程序。",
+ dispute:"即興秩序是人民自治的證明，還是暴民政治的溫床？巴黎市政與國民自衛軍的成立，兩種讀法至今並存。",
+ exam:"考點：行政連續性、地方自治、緊急權力。記住：革命推翻的是政權，行政一天都不能停。",
+ scene:"1789 年 7 月巴士底陷落前後：巴伊出任巴黎市長、拉法葉指揮國民自衛軍，首都的秩序在王權缺席下被重新拼裝。"},
+{id:"declaration-execution",title:"宣言易、執行難",disc:["公共政策","行政法"],chapters:[5],
+ def:"廢除特權或宣示權利只是一句話；<b>補償怎麼算、資格怎麼認定、誰來執行</b>，才決定宣示是改革還是空話。",
+ origin:"政策執行研究的核心命題：立法意圖與基層結果之間隔著機關能力、誘因與資訊，宣示越宏大，落差越明顯。",
+ develop:"從八月法令到現代福利與環保政策，「政策落差」催生了執行評估、績效管理與政策設計思維。",
+ dispute:"八月四日廢除封建權利，有償贖回與無償廢除之爭拖了數年；激進者說不徹底，溫和者說財產權不可侵犯。",
+ exam:"考點：政策執行、政策落差、補償原則。答題骨架：宣示→認定→補償→執行機關→監督。",
+ scene:"1789 年 8 月 4 日夜，貴族競相放棄特權；天亮之後，領主權利哪些廢除、哪些贖回，成了接下來幾年的行政難題。"},
+{id:"rights-sovereignty-property",title:"權利／主權／財產的張力",disc:["政治學","行政法"],chapters:[6],
+ def:"權利清單越普遍，越要回答三個問題：<b>誰的權利、對抗誰、經何程序實現</b>；主權與財產，正是這三問的交會點。",
+ origin:"自然權利思想把權利放在國家之前；但權利要落地，必須靠國家機器保護，於是權利與主權互相需要又互相提防。",
+ develop:"從《人權宣言》到現代憲法基本權、財產徵收補償與社會權，張力被制度化為比例原則與正當程序。",
+ dispute:"財產是「神聖不可侵犯」的權利，還是可由國民重新分配的制度？宣言第十七條的但書，預告了下一個概念的戰場。",
+ exam:"考點：基本權利、主權在民、財產權保障與限制。看到「公共需要」與「公正補償」要想到本概念。",
+ scene:"1789 年 8 月 26 日《人權與公民權利宣言》：自由、財產、安全、反抗壓迫並列——紙上寫完，執行問題才開始。"},
+{id:"food-politics",title:"糧食政策即政治",disc:["公共政策","行政學"],chapters:[7],
+ def:"首都的<b>麵包供應</b>決定人民是否承認政府有權統治；糧食價格與流通，是最古老也最直接的績效指標。",
+ origin:"舊制度的「道德經濟」觀念：統治者有義務保證平價糧食，失職即失去服從的理由，糧食騷動因此具有政治語言。",
+ develop:"從糧食管制、價格上限到現代糧食安全與補貼政策，供應穩定始終是政權合法性的日常考驗。",
+ dispute:"婦女進軍凡爾賽是飢餓驅動的自發行動，還是政治勢力的操弄？史家傾向認為飢餓是真實的，政治效果也是真實的。",
+ exam:"考點：政策合法性、民生政策與政權穩定、價格管制的副作用。記住：人民先用肚子投票。",
+ scene:"1789 年 10 月 5–6 日，巴黎婦女為麵包進軍凡爾賽，國王被帶回巴黎——糧食政策失敗，王權的地理位置都被改寫。"},
+{id:"fiscal-reconstruction",title:"財政國家重建：資產、指券、省制",disc:["行政學","公共政策"],chapters:[8],
+ def:"以<b>國有資產抵債、發行紙幣周轉、重畫地方行政地圖</b>，是同一件事的三面：新政權要重新建立「收得到錢、管得到地」的國家。",
+ origin:"教會土地約佔法國土地一成上下，是革命政府唯一能立刻動員的大宗資產；塔列朗主張國有化償債，引爆政教關係重組。",
+ develop:"指券從土地抵押債券演變為強制紙幣，超發導致貶值——近代貨幣財政的第一次大型實驗與教訓；省制則成為法國地方行政的長久骨架。",
+ dispute:"國有化是必要的財政自救，還是對財產權宣言的背叛？指券貶值的責任在制度設計，還是戰爭與反革命壓力？",
+ exam:"考點：財政重建、貨幣發行紀律、行政區劃改革。三面一起答，才是完整的財政國家概念。",
+ scene:"1789 年 11 月教會財產國有化、指券發行、省制辯論：教堂的土地，變成國家的債，也變成新地圖的起點。"}
+];
+var PEOPLE=[
+{name:"路易十六",fr:"Louis XVI",years:"1754–1793",initial:"路",chapters:[1,3,7],concepts:["fiscal-legitimacy","constituent-power","food-politics"],
+ bio:"法國國王，1774 年即位。面對財政危機，他先後啟用改革派大臣，又在特權階級壓力下退縮。",
+ role:"角色：舊制度的合法性中心。他的猶豫使每個改革窗口逐一關閉，王權從仲裁者變成被審判者。",
+ quote:"「這是叛亂嗎？」——「不，陛下，這是革命。」（傳世對話，意譯）"},
+{name:"內克爾",fr:"Jacques Necker",years:"1732–1804",initial:"內",chapters:[1,4],concepts:["fiscal-legitimacy","admin-vacuum"],
+ bio:"日內瓦銀行家出身的財政大臣，1781 年公開《財政報告》，把王室帳目攤在公眾面前，聲望極高。",
+ role:"學說／角色：財政透明的先驅。他的公開帳目證明：資訊公開本身就是政治權力，也使他成為民眾心中的改革象徵。",
+ quote:"公開帳目，是讓公眾成為財政的監督者。（意譯）"},
+{name:"西耶斯",fr:"Emmanuel-Joseph Sieyès",years:"1748–1836",initial:"西",chapters:[2,3,6],concepts:["representation","constituent-power","rights-sovereignty-property"],
+ bio:"神父出身的政治理論家，1789 年發表《第三等級是什麼？》，一舉成為革命的理論旗手。",
+ role:"學說：國民主權與制憲權。第三等級即完整國民，特權階級反而是國民之外的寄生者。",
+ quote:"「第三等級是什麼？一切。它至今在政治秩序中是什麼？什麼都不是。」"},
+{name:"米拉波",fr:"Comte de Mirabeau",years:"1749–1791",initial:"米",chapters:[2,3],concepts:["representation","constituent-power"],
+ bio:"貴族出身卻代表第三等級當選，演說家與政治操盤手，革命初期議會中最具影響力的人物之一。",
+ role:"角色：議會政治的實踐者。在王權與革命之間尋找君主立憲的落點，是他短暫而關鍵的事業。",
+ quote:"「我們是依人民意志來到這裡，除非被刺刀驅散，絕不離開。」（意譯）"},
+{name:"拉法葉",fr:"Marquis de Lafayette",years:"1757–1834",initial:"拉",chapters:[4,6,7],concepts:["admin-vacuum","rights-sovereignty-property","food-politics"],
+ bio:"參加過美國獨立戰爭的貴族軍官，1789 年出任巴黎國民自衛軍司令，試圖在自由與秩序之間走鋼索。",
+ role:"角色：秩序即興發明的執行者。民兵制度讓革命有了武裝，也讓「誰指揮槍」成為新問題。",
+ quote:"自由若沒有秩序守護，很快就會被恐懼吞沒。（意譯）"},
+{name:"巴伊",fr:"Jean-Sylvain Bailly",years:"1736–1793",initial:"巴",chapters:[3,4],concepts:["constituent-power","admin-vacuum"],
+ bio:"天文學家出身，1789 年主持網球場誓言，巴士底陷落後出任巴黎首任市長。",
+ role:"角色：行政真空中的接手者。市政機關從零拼裝，供糧、治安、稅收全要在幾天內有人負責。",
+ quote:"城市不能一天沒有管理者。（意譯）"},
+{name:"塔列朗",fr:"Charles-Maurice de Talleyrand",years:"1754–1838",initial:"塔",chapters:[8],concepts:["fiscal-reconstruction"],
+ bio:"主教出身的外交家，1789 年主張教會財產國有化償還國債，開啟政教關係的根本重組。",
+ role:"學說／角色：財政國家的設計者之一。以資產抵債的方案，把革命從宣示推進到國家重建。",
+ quote:"教會財產屬於國民，應用來償還國民的債務。（意譯）"}
 ];
 var TIMELINE=[
- ["1883","潘德頓文官法","美國用考試取代分贓任命，改革浪潮起"],
- ["1887","行政學誕生","Wilson 發表〈行政的研究〉"],
- ["1916","Fayol 五功能","法國總經理的管理五要素 POCCC"],
- ["1926","White 第一本教科書","主張從管理而非法律出發研究行政"],
- ["1935","張金鑑 15M","我國第一本行政學教科書（另有 1934 說）"],
- ["1937","Gulick POSDCORB","首長七項工作，行政管理學派高峰"],
- ["1947","Simon《行政行為》","決策與有限理性，三核心的效率角"],
- ["1968","新公共行政運動","明諾布魯克會議，公共性成為主流"]
+{date:"1781",title:"內克爾公開《財政報告》",text:"王室帳目首次攤在公眾面前，財政透明成為政治議題。",ch:1,concept:"fiscal-legitimacy"},
+{date:"1789 年 1 月",title:"西耶斯《第三等級是什麼？》",text:"國民主權與制憲權的理論宣言，代表制之爭被點燃。",ch:2,concept:"representation"},
+{date:"1789 年 5 月",title:"三級會議重開",text:"1614 年以來首次召開，開幕即卡在按等級還是按人頭表決。",ch:2,concept:"representation"},
+{date:"1789 年 6 月 20 日",title:"網球場誓言",text:"第三等級自稱國民議會，宣示不制憲不解散。",ch:3,concept:"constituent-power"},
+{date:"1789 年 7 月 14 日",title:"巴士底陷落",text:"王權在巴黎的權威崩塌，市政與國民自衛軍即興誕生。",ch:4,concept:"admin-vacuum"},
+{date:"1789 年 8 月 4 日",title:"廢除封建特權之夜",text:"特權競相放棄，補償與執行的難題隨之而來。",ch:5,concept:"declaration-execution"},
+{date:"1789 年 8 月 26 日",title:"《人權與公民權利宣言》",text:"自由、財產、安全、反抗壓迫寫上紙面，執行問題開始。",ch:6,concept:"rights-sovereignty-property"},
+{date:"1789 年 10 月 5–6 日",title:"婦女進軍凡爾賽",text:"麵包危機改寫王權的地理：國王遷回巴黎。",ch:7,concept:"food-politics"},
+{date:"1789 年 11 月",title:"教會財產國有化與指券",text:"以資產抵債、紙幣周轉、省制辯論，財政國家重建啟動。",ch:8,concept:"fiscal-reconstruction"}
 ];
-var WILSON=[
- ["政治與行政切開","政治決定方向與任務，行政專心把事辦好；切開的是黨派分贓，不是民主監督。這是行政中立的源頭。","分：菜單歸政治，廚房歸行政"],
- ["行憲比制憲難","寫一部憲法是一次工程，讓政府每天照憲法運轉才是真正的難題——所以行政值得專門研究。","行：寫易行難"],
- ["重實務細節","與其追求放諸四海的政治格律，不如搞懂政府運作的細節技術。","實：細節勝大道理"],
- ["效率師法企業","政府可以向企業學效率：流程、成本、績效，都能借用。","效：向企業取經"],
- ["廢分贓、行功績","官位不該是選舉獎品；用競爭考試與功績選人，行政才有專業與中立。","功：考試取代酬庸"],
- ["借鏡他國、本土化","法國、德國的行政經驗值得學，但要改造成適合本國的版本——比較研究法的起點。","借：借來要改"],
- ["輿論監督有分寸","輿論該批評監督，但別綁住專業判斷，否則政府什麼都不敢做。","輿：監督不綁手"],
- ["權責一起給","權力不可怕，不負責任的權力才可怕。給裁量權，同時課責任，用選舉與輿論把關。","權：權責相稱"],
- ["當時受冷落","文章發表後沉寂半世紀，1941 年《政治學季刊》重刊，學界才驚覺這是開山之作。","冷：冷落後翻紅"]
+var DISCIPLINES=[
+{name:"行政學",desc:"看執行：機關怎麼運作、秩序怎麼維持。",ids:["constituent-power","admin-vacuum","food-politics","fiscal-reconstruction"]},
+{name:"行政法",desc:"看授權與程序：權力從哪來、界限在哪。",ids:["representation","declaration-execution","rights-sovereignty-property"]},
+{name:"政治學",desc:"看權力與正當性：誰有權統治、憑什麼。",ids:["fiscal-legitimacy","representation","constituent-power","rights-sovereignty-property"]},
+{name:"公共政策",desc:"看選擇與後果：政府決定做什麼、不做什麼。",ids:["fiscal-legitimacy","admin-vacuum","declaration-execution","food-politics","fiscal-reconstruction"]}
 ];
-var SCHOLARS=[
- ["W","威爾遜 Wilson","1887 · 行政學之父","切開黨派政治與行政、主張效率與功績制。畫面：餐廳菜單與廚房分工。"],
- ["懷","懷特 White","1926 · 第一本教科書","研究行政從管理出發、不要從法條出發。畫面：Wilson 開門，他蓋房子。"],
- ["S","賽蒙 Simon","1947 · 決策與效率","行政的核心是決策，人只能做到有限理性的滿意解。畫面：每天在選項裡做取捨的主管。"],
- ["歐","歐斯洞與丹哈特","1984 · 回應性","做得快不夠，還要聽人民要什麼。畫面：出菜快又聽客人說太鹹的餐廳。"],
- ["全","全鍾燮 Jun","1986 · 前瞻性","行政要主導變遷、設計未來，不只是接單執行。畫面：看天氣預報先備傘的人。"],
- ["奈","奈格羅父子 Nigro","範圍定義","行政橫跨三個部門、參與政治過程，是合作的公共團體。畫面：全政府的合作網絡。"],
- ["羅","羅聖朋 Rosenbloom","三副眼鏡","管理、政治、法律要同時看，彼此拉扯。畫面：同時戴三副眼鏡的人。"],
- ["張","張金鑑","1935 · 我國行政學之父","第一本中文行政學教科書，15M 十五要素。畫面：方向、資源、人心三組清單。"]
-];
-var POSD=[
- ["P","計畫","Planning","早上先想：今天要完成什麼、怎麼做。先有藍圖，才有行動。"],
- ["O","組織","Organizing","搭好架構：誰負責哪一塊、向誰報告。沒有架構，計畫落不了地。"],
- ["S","用人","Staffing","找對人、訓練人、照顧人：甄選、任用、訓練、待遇福利全包。"],
- ["D","領導","Directing","下決策、給方向：主管要敢拍板，也要讓部屬知道往哪走。"],
- ["CO","協調","Coordinating","讓各單位不打架：資訊互通、步調一致，避免各做各的。"],
- ["R","報告","Reporting","讓上級與公眾知道進度：記錄、查核、回報，接近「控制」功能。"],
- ["B","預算","Budgeting","管錢：編預算、用經費、會計審計。沒錢，再好的計畫都是空談。"]
-];
-var M15=["Aim 目標","Program 計畫","Command 領導","Communication 溝通","Harmony 協調","Men 人員","Money 金錢","Materials 物材","Machinery 組織","Method 方法","Time 時間","Room 空間","Motivation 激勵","Morale 士氣","Improvement 改善"];
 var FLASH=[
- ["Wilson 二分，切開的到底是什麼？","黨派分贓，不是民主監督","1887〈行政的研究〉，背景是 1883 潘德頓文官法"],
- ["White 1926 年的關鍵主張？","從管理出發研究行政，不要從法條出發","美國第一本公共行政教科書"],
- ["行政三核心與年代？","效率 1947、回應 1984、前瞻 1986","教科書歸納的三角形：快、聽、遠"],
- ["意涵四觀點順序？","政治→管理→公共政策→公共性","每副新眼鏡補上一副的盲點"],
- ["POSDCORB 是誰、何時、回答什麼問題？","古立克 1937：首長到底在忙什麼","計畫組織用人領導協調報告預算"],
- ["費堯與古立克的關係？","費堯五功能是源頭，古立克擴充為七項","政府版多了用人、報告、預算"],
- ["四界說的歸屬怎麼分？","羅聖朋三眼鏡＋夏福利茲與羅素加職業","米老鼠屬管理、國王恩典屬法律、文稿競賽屬職業"],
- ["理論三期一句話？","傳統看架構、修正看人心、整合看環境","1968 後再加價值轉向（NPA→NPM→NPS）"]
+{q:"財政危機為什麼會變成正當性危機？",a:"因為人民拒絕的不是稅額，而是課稅的資格——誰有權向誰收錢說不清，赤字就變成統治權問題。",ch:1,concept:"fiscal-legitimacy"},
+{q:"代表制之爭的真正焦點是什麼？",a:"計算單位：按等級表決特權以少勝多，按人頭表決第三等級才可能成為多數。",ch:2,concept:"representation"},
+{q:"制憲權與憲法權力有何不同？",a:"制憲權屬於先於憲法存在的人民；憲法機關只有被授予的權力，不能修改授權本身。",ch:3,concept:"constituent-power"},
+{q:"行政真空時，誰取得實際權力？",a:"立刻接手收稅、巡邏、供糧的人——日常行政一天都不能停。",ch:4,concept:"admin-vacuum"},
+{q:"「宣言易、執行難」的落差在哪？",a:"補償怎麼算、資格怎麼認定、誰來執行——宣示與落地之間隔著機關能力。",ch:5,concept:"declaration-execution"},
+{q:"權利清單必須回答哪三個問題？",a:"誰的權利、對抗誰、經何程序實現。",ch:6,concept:"rights-sovereignty-property"},
+{q:"為什麼說糧食政策即政治？",a:"麵包供應決定人民是否承認政府有權統治，人民先用肚子投票。",ch:7,concept:"food-politics"},
+{q:"財政國家重建的三面是什麼？",a:"國有資產抵債、紙幣（指券）周轉、重畫地方行政地圖（省制）。",ch:8,concept:"fiscal-reconstruction"}
 ];
 var QUIZ=[
- {q:"Wilson 主張政治行政二分，依學者重讀原文，他主要想切開的是？",o:["行政與民意的聯繫","黨派分贓與行政專業","中央與地方政府","行政與司法"],a:1,why:"他反對官位淪為選舉獎品，主張功績制；行政仍須對民意敏感。"},
- {q:"1926 年 White 第一本教科書的核心前提是？",o:["行政研究應從法律出發","行政研究應從管理出發","行政應服從政黨","行政不需研究"],a:1,why:"White 主張從管理而非法律的基礎出發研究行政。"},
- {q:"「行政三核心」的正確理解是？",o:["一位學者一次提出的理論","教科書把三個年代的追求歸納成三角形","三個政府部門","三種預算制度"],a:1,why:"效率（1947）、回應（1984）、前瞻（1986）是價值演化，後人歸納為三核心。"},
- {q:"意涵四觀點的演進順序是？",o:["管理→政治→公共性→政策","政治→管理→公共政策→公共性","公共性→政策→管理→政治","政治→政策→管理→公共性"],a:1,why:"政治、管理、公共政策、公共性，1968 NPA 後公共性成主流。"},
- {q:"POSDCORB 的提出者與年份？",o:["費堯 1916","古立克 1937","Wilson 1887","Simon 1947"],a:1,why:"古立克 1937 年在《行政科學論文集》提出，回答首長忙什麼。"},
- {q:"關於張金鑑 15M，下列何者正確？",o:["十五個詞全是 M 開頭","Aim、Harmony、Room 不是 M 開頭","15M 是美國學者提出的","與管理觀點無關"],a:1,why:"15M 是記憶包裝，實際有三個詞非 M 開頭。"},
- {q:"四界說中，「職業」眼鏡是誰加上的？",o:["羅聖朋","夏福利茲與羅素","古立克","戴伊"],a:1,why:"羅聖朋提出管理、政治、法律三途徑，夏福利茲與羅素再加職業。"},
- {q:"理論發展三期的主軸依序是？",o:["人心→架構→環境","架構→人心→環境","環境→架構→人心","價值→市場→服務"],a:1,why:"傳統看架構、修正看人心、整合看環境。"}
+{q:"內克爾公開《財政報告》的政治意義是什麼？",opts:["證明王室從未欠債","把帳目攤開，使財政透明成為正當性議題","廢除了特權階級的免稅","宣布法國改行共和"],ans:1,why:"公開帳目讓公眾成為監督者，財政問題從宮廷秘密變成公共議題。",ch:1,concept:"fiscal-legitimacy"},
+{q:"三級會議開幕僵局的核心是？",opts:["會議地點選在哪裡","按等級還是按人頭表決","國王是否親自出席","稅率調高多少"],ans:1,why:"計算單位決定多數是誰，程序之爭其實是主權之爭。",ch:2,concept:"representation"},
+{q:"西耶斯的制憲權主張是？",opts:["國王有權制定憲法","憲法機關可以修改授權來源","人民先於憲法存在，有權制定憲法","制憲必須經教會批准"],ans:2,why:"被授予的權力不能反過來限制制憲者。",ch:3,concept:"constituent-power"},
+{q:"巴士底陷落後巴黎秩序靠什麼維持？",opts:["王室軍隊全面接管","市政機關與國民自衛軍即興組建","外國軍隊進駐","議會宣布戒嚴令"],ans:1,why:"巴伊任市長、拉法葉指揮國民自衛軍，秩序被即興發明出來。",ch:4,concept:"admin-vacuum"},
+{q:"八月四日廢除特權後，最大的難題是？",opts:["貴族集體出國","哪些權利廢除、哪些贖回的認定與補償","國王拒絕簽字","教會宣布罷工"],ans:1,why:"宣言易、執行難：補償與認定決定改革能否落地。",ch:5,concept:"declaration-execution"},
+{q:"《人權宣言》第十七條談財產權時留了什麼但書？",opts:["財產永遠不可徵收","公共需要時得徵收，但須公正補償","財產只屬於貴族","財產由教會保管"],ans:1,why:"這條但書預告了教會土地國有化的戰場。",ch:6,concept:"rights-sovereignty-property"},
+{q:"婦女進軍凡爾賽直接造成什麼結果？",opts:["國王退位","國王被帶回巴黎，王權受制於首都","議會解散","糧價立刻腰斬"],ans:1,why:"糧食政策失敗，連王權的地理位置都被改寫。",ch:7,concept:"food-politics"},
+{q:"指券最初的設計是什麼？",opts:["無抵押的強制紙幣","以國有化教會土地為抵押的債券","外國銀行發行的匯票","貴族的私人借據"],ans:1,why:"指券原是土地抵押債券，後來演變為強制紙幣並因超發貶值。",ch:8,concept:"fiscal-reconstruction"}
 ];
-var SOURCES=[
- ["中研院歐美所 · 彭錦鵬〈政治行政之虛擬分際〉","Wilson 原文重讀、二分說的真意、潘德頓法背景","https://www.ea.sinica.edu.tw/file/Image/division(1).pdf"],
- ["國立空中大學行政學講義（POSDCORB／Fayol）","費堯五功能、古立克與尤偉克七字箴言","https://www2.nou.edu.tw/pa/Document/DownloadFile?id=20299"],
- ["國家教育研究院愛學網 · 張金鑑生平","15M 內容、著作與出版年（1934 說）","https://stv.naer.edu.tw/watch/288752/0"],
- ["Dartmouth Alumni Magazine 1927 書評","White 1926 年第一本教科書的當代評價","https://archive.dartmouthalumnimagazine.com/article/1927/12/1/introduction-to-the-study-of-public-administration"],
- ["國立空中大學講義（新公共行政與黑堡宣言）","1968 明諾布魯克會議、1983 黑堡宣言與第四權","https://www2.nou.edu.tw/pa/Document/DownloadFile?id=16146"],
- ["金融研訓院行政學講義（四界說整理）","政治／管理／法律／職業四界說與典故對照","http://service.tabf.org.tw/fbs/Doc/Preview/94403.pdf"],
- ["阿摩線上測驗 · 行政學理論發展分期","三期劃分、學科基礎與後續演進順序","https://yamol.tw/subject-%E9%AB%98%E6%99%AE%E8%80%83%E4%B8%89%E5%9B%9B%E7%AD%89%E9%AB%98%E5%93%A1%E7%B4%9A%E2%97%86%E8%A1%8C%E6%94%BF%E5%AD%B8%EF%BD%9C38%E7%AB%A0%E4%BE%9D%E8%80%83%E9%BB%9E%E7%B3%BB%E7%B5%B1%E6%95%B4%E7%90%86%EF%BC%8C%E5%96%AE%E5%85%83%E9%87%8D%E9%BB%9E%E6%90%AD%E9%85%8D%E5%B0%8D%E6%87%89%E8%A9%A6%E9%A1%8C%E8%A1%8C%E6%94%BF%E5%AD%B8%E7%90%86%E8%AB%96-30385.htm"],
- ["Rosenbloom 三途徑介紹（Wikiwand）","管理、政治、法律三副眼鏡的歸屬","https://www.wikiwand.com/en/David%20H.%20Rosenbloom"]
+/* ===== 進度（存裝置 localStorage） ===== */
+var KEY="admin-novel-absorption-v1";
+var state={read:{},concept:{},flash:{},quiz:{},reviewedWrong:{},activity:{}};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object"){for(var k in state)if(saved[k])state[k]=saved[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function touch(){var d=new Date();state.activity[d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()]=1;save();}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function conceptById(id){for(var i=0;i<CONCEPTS.length;i++)if(CONCEPTS[i].id===id)return CONCEPTS[i];return null;}
+function chapterConcept(n){return CONCEPTS[n-1];}
+function flashState(id){return state.flash[id]||null;}
+function isDue(id){var f=flashState(id);return !f||f.due<=Date.now();}
+function dueCards(){return FLASH.filter(function(f){return isDue(f.concept);});}
+function wrongList(){var out=[];QUIZ.forEach(function(q,i){var a=state.quiz[i];if(a&&!a.correct)out.push(i);});return out;}
+function stageDone(n){
+ var c=chapterConcept(n),f=flashState(c.id),qi=n-1,a=state.quiz[qi];
+ return [
+  !!state.read[n],
+  !!state.concept[c.id],
+  !!(f&&f.level>=1),
+  !!a,
+  !!(a&&(a.correct||state.reviewedWrong[qi]))
+ ];
+}
+function chapterPct(n){var s=stageDone(n),done=s.filter(Boolean).length;return Math.round(done/5*100);}
+function conceptMastery(c){
+ var n=c.chapters[0],f=flashState(c.id),a=state.quiz[n-1],score=0;
+ if(state.read[n])score+=20;
+ if(state.concept[c.id])score+=20;
+ if(f)score+=Math.min(f.level,3)/3*30;
+ if(a&&a.correct)score+=30;else if(a&&state.reviewedWrong[n-1])score+=15;
+ return Math.round(score);
+}
+function masteryClass(p){return p>=80?"yes":(p>0?"mid":"no");}
+function masteryLabel(p){return p>=80?"已掌握":(p>0?"學習中":"未掌握");}
+function overallPct(){var t=0;CHAPTERS.forEach(function(c){t+=chapterPct(c.n);});return Math.round(t/CHAPTERS.length);}
+function fmtDue(ts){
+ var now=new Date(),d=new Date(ts);
+ var start=function(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();};
+ var diff=Math.round((start(d)-start(now))/86400000);
+ if(diff<=0)return "今天到期";
+ if(diff===1)return "明天複習";
+ return (d.getMonth()+1)+" 月 "+d.getDate()+" 日複習";
+}
+function nextStep(){
+ var due=dueCards().filter(function(f){return flashState(f.concept);});
+ if(due.length)return{title:"先清掉到期的閃卡",desc:"有 "+due.length+" 張卡到了複習時間，趁記憶還熱把它們釘回去。",go:"#/flash",cta:"開始複習"};
+ var wrong=wrongList().filter(function(i){return !state.reviewedWrong[i];});
+ if(wrong.length)return{title:"複習錯題",desc:"有 "+wrong.length+" 題答錯還沒複習——錯題是吸收的缺口，先補它。",go:"#/wrong",cta:"去錯題複習"};
+ var labels=["讀章節","看概念單元","閃卡回想","測驗檢核","錯題複習"];
+ var gos=["#/path","#/concept/","#/flash","#/quiz","#/wrong"];
+ for(var i=0;i<CHAPTERS.length;i++){
+  var n=CHAPTERS[i].n,s=stageDone(n);
+  for(var j=0;j<5;j++)if(!s[j]){
+   var go=j===1?gos[j]+chapterConcept(n).id:gos[j];
+   return{title:"第 "+n+" 章〈"+CHAPTERS[i].title+"〉",desc:"下一步："+labels[j]+"。完成這一格，這一章就往「完全吸收」靠近一步。",go:go,cta:"去"+labels[j]};
+  }
+ }
+ return{title:"第一批全部走完了",desc:"八章五階段全數完成。之後靠到期閃卡維持記憶，等下一批章節上站。",go:"#/flash",cta:"看複習排程"};
+}
+/* ===== 導覽（分頁） ===== */
+var NAV=[
+ {route:"home",label:"首頁儀表",icon:'<circle cx="12" cy="12" r="8"/><path d="M12 12l4-4"/>'},
+ {route:"path",label:"學習路徑",icon:'<circle cx="5" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><path d="M6.5 17.5l4-4M13.5 10.5l4-4"/>'},
+ {route:"concepts",label:"概念單元",icon:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6"/>'},
+ {route:"people",label:"人物圖鑑",icon:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/>'},
+ {route:"timeline",label:"時間軸",icon:'<path d="M4 12h16"/><circle cx="7" cy="12" r="2"/><circle cx="15" cy="12" r="2"/>'},
+ {route:"disciplines",label:"四學科地圖",icon:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'},
+ {route:"flash",label:"閃卡回想",icon:'<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16"/>'},
+ {route:"quiz",label:"測驗檢核",icon:'<path d="M5 12l4 4L19 6"/>'},
+ {route:"wrong",label:"錯題複習",icon:'<path d="M12 5v9"/><circle cx="12" cy="18" r="1.4"/>'}
 ];
-</script>
-<script>
-function el(id){return document.getElementById(id)}
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-el("spines").innerHTML=CHAPTERS.map(function(c){
- return '<div class="spine '+c.state+'"><b>'+esc(c.name)+'</b><span>'+esc(c.label)+'</span></div>'}).join("");
-el("topics").innerHTML=TOPICS.map(function(t){
- return '<div class="topic"><i>'+esc(t[0])+'</i><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></div>'}).join("");
-el("timeline").innerHTML=TIMELINE.map(function(t){
- return '<div class="tl"><div class="yr">'+t[0]+'</div><b>'+esc(t[1])+'</b><p>'+esc(t[2])+'</p></div>'}).join("");
-el("wilson-grid").innerHTML=WILSON.map(function(w,i){
- return '<div class="card"><div class="big-no">'+(i+1)+'</div><h3>'+esc(w[0])+'</h3><p>'+esc(w[1])+'</p><div class="mem">'+esc(w[2])+'</div></div>'}).join("");
-el("scholar-grid").innerHTML=SCHOLARS.map(function(s){
- return '<div class="card scholar"><div class="avatar">'+esc(s[0])+'</div><div><div class="yr">'+esc(s[2])+'</div><h3>'+esc(s[1])+'</h3><p>'+esc(s[3])+'</p></div></div>'}).join("");
-el("posd-letters").innerHTML=POSD.map(function(p,i){
- return '<button type="button" data-i="'+i+'"'+(i===0?' class="on"':'')+'><b>'+p[0]+'</b><span>'+p[1]+'</span></button>'}).join("");
-function showPosd(i){var p=POSD[i];
- el("posd-detail").innerHTML='<h3>'+p[0]+' — '+p[2]+'（'+p[1]+'）</h3><p>'+esc(p[3])+'</p>';
- var btns=el("posd-letters").querySelectorAll("button");
- for(var j=0;j<btns.length;j++)btns[j].classList.toggle("on",j===i)}
-el("posd-letters").addEventListener("click",function(e){var b=e.target.closest("button");if(b)showPosd(+b.dataset.i)});
-showPosd(0);
-el("m15").innerHTML=M15.map(function(m){var parts=m.split(" ");
- return '<span class="chip"><b>'+parts[0]+'</b> '+parts[1]+'</span>'}).join("");
-el("flash-grid").innerHTML=FLASH.map(function(f,i){
- return '<button class="flash" type="button" aria-label="閃卡 '+(i+1)+'，點按翻面"><span class="flash-inner">'
- +'<span class="face front"><small>問題 '+(i+1)+' / '+FLASH.length+'</small><b>'+esc(f[0])+'</b><span class="tap">想好答案，點按翻面 →</span></span>'
- +'<span class="face back"><small>答案</small><b>'+esc(f[1])+'</b><p>'+esc(f[2])+'</p><span class="tap">點按翻回</span></span>'
- +'</span></button>'}).join("");
-el("flash-grid").addEventListener("click",function(e){var f=e.target.closest(".flash");if(f)f.classList.toggle("flipped")});
-el("source-list").innerHTML=SOURCES.map(function(s){
- return '<div class="source"><a href="'+s[2]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a><span>'+esc(s[1])+'</span></div>'}).join("");
-var LS_KEY="admin-map-progress-v1";
-function loadProgress(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"{}")}catch(e){return{}}}
-function saveProgress(p){try{localStorage.setItem(LS_KEY,JSON.stringify(p))}catch(e){}}
-var saved=loadProgress();
-if(saved.quizScore!=null)el("stat-score").textContent=saved.quizScore+" / "+QUIZ.length;
-var answered=0,correct=0;
-function renderQuiz(){answered=0;correct=0;el("score").textContent="尚未作答";
- el("quiz-box").innerHTML=QUIZ.map(function(item,qi){
-  return '<div class="q" data-q="'+qi+'"><b class="qtext">'+(qi+1)+'. '+esc(item.q)+'</b><div class="opts">'
-  +item.o.map(function(o,oi){return '<button type="button" data-q="'+qi+'" data-o="'+oi+'">'+esc(o)+'</button>'}).join("")
-  +'</div><div class="why">'+esc(item.why)+'</div></div>'}).join("")}
-el("quiz-box").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;
- var qi=+b.dataset.q,oi=+b.dataset.o,item=QUIZ[qi],box=b.closest(".q");
- var btns=box.querySelectorAll("button");
- for(var j=0;j<btns.length;j++){btns[j].disabled=true;if(j===item.a)btns[j].classList.add("right")}
- if(oi!==item.a)b.classList.add("wrong");else correct++;
- answered++;box.classList.add("answered");
- el("score").textContent="已答 "+answered+" / "+QUIZ.length+" 題 · 答對 "+correct+" 題";
- if(answered===QUIZ.length){
-  el("score").textContent="完成！答對 "+correct+" / "+QUIZ.length+" 題"+(correct===QUIZ.length?"，全對，這一章穩了。":correct>=6?"，接近全對，翻一下錯題的閃卡。":"，回去看老師解析再挑戰一次。");
-  var p=loadProgress();p.quizScore=correct;p.quizAt=new Date().toISOString();saveProgress(p);
-  el("stat-score").textContent=correct+" / "+QUIZ.length;
- }});
-el("quiz-reset").addEventListener("click",renderQuiz);
-renderQuiz();
-
+function renderNav(active){
+ var due=dueCards().filter(function(f){return flashState(f.concept);}).length;
+ var wrong=wrongList().filter(function(i){return !state.reviewedWrong[i];}).length;
+ document.getElementById("rail-nav").innerHTML=NAV.map(function(item){
+  var pill="";
+  if(item.route==="flash"&&due)pill='<span class="pill">'+due+' 到期</span>';
+  if(item.route==="wrong"&&wrong)pill='<span class="pill">'+wrong+'</span>';
+  return '<button type="button" data-go="#/'+item.route+'" class="'+(active===item.route?"on":"")+'">'+
+   '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+item.icon+'</svg>'+
+   item.label+pill+'</button>';
+ }).join("");
+}
+function footerHtml(){
+ return '<footer><span>本頁為原創整理與解析，依公開史料交叉核對後以自己的話寫成。進度只存在這台裝置。</span>'+
+ '<span><a href="https://sj1113qwe-art.github.io/interpreting-history/" target="_blank" rel="noopener">回小說站《行政歷史小說》</a>　'+
+ '<button type="button" class="btn ghost small" data-act="reset" id="reset-btn">清除學習進度</button></span></footer>';
+}
+function pageHead(eyebrow,title,lead){
+ return '<div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1><p class="lead">'+lead+'</p>';
+}
+/* ===== 首頁儀表 ===== */
+function viewHome(){
+ var pct=overallPct(),circ=2*Math.PI*74,off=circ*(1-pct/100);
+ var due=dueCards(),dueOld=due.filter(function(f){return flashState(f.concept);});
+ var wrong=wrongList().filter(function(i){return !state.reviewedWrong[i];});
+ var mastered=CONCEPTS.filter(function(c){return conceptMastery(c)>=80;}).length;
+ var days=Object.keys(state.activity).length;
+ var ns=nextStep();
+ var batchCh=CHAPTERS.map(function(c){
+  var s=stageDone(c.n);
+  return '<button type="button" class="bch" data-go="#/path"><b>第 '+c.n+' 章〈'+esc(c.title)+'〉</b>'+
+   '<span class="dots">'+s.map(function(d){return '<i class="'+(d?"on":"")+'"></i>';}).join("")+'</span>'+
+   '<span>'+esc(c.concept)+' · '+chapterPct(c.n)+'%</span></button>';
+ }).join("");
+ return pageHead("吸收儀表 · "+BATCH.name+"（"+BATCH.range+"）","今天，把讀過的變成記住的",
+  "學習站只做一件事：確保你完全吸收小說站的內容。每一章走完五格——讀章節、概念單元、閃卡回想、測驗檢核、錯題複習——才算真正讀完。")+
+ '<div class="dash">'+
+  '<div class="card gauge-card"><h3>本批吸收度</h3><p>'+BATCH.name+' · '+BATCH.range+'</p>'+
+   '<div class="ring"><svg width="168" height="168" viewBox="0 0 168 168"><circle cx="84" cy="84" r="74" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="84" cy="84" r="74" fill="none" stroke="var(--mint)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+off+'"/></svg>'+
+   '<div class="val"><b>'+pct+'%</b><span>五階段完成比例</span></div></div>'+
+   '<p>'+(pct===100?"本批全數吸收，靠間隔複習維持。":pct>0?"繼續走完剩下的格子。":"從第 1 章開始，一格一格來。")+'</p></div>'+
+  '<div class="card today"><h3>今天的吸收任務</h3><p class="sub">主動回想優先於被動閱讀：先清到期與錯題，再往前讀新章。</p><div class="queue">'+
+   '<div class="row"><span class="n'+(dueOld.length?"":" ok")+'">'+dueOld.length+'</span><div><b>到期閃卡</b><span>'+(dueOld.length?"到了間隔複習時間，現在回想效果最好":"目前沒有到期卡，新卡有 "+due.length+" 張可學")+'</span></div><button type="button" class="btn '+(dueOld.length?"primary":"ghost")+'" data-go="#/flash">閃卡回想</button></div>'+
+   '<div class="row"><span class="n'+(wrong.length?"":" ok")+'">'+wrong.length+'</span><div><b>待複習錯題</b><span>'+(wrong.length?"答錯的題目就是還沒吸收的地方":"沒有待複習的錯題")+'</span></div><button type="button" class="btn '+(wrong.length?"primary":"ghost")+'" data-go="#/wrong">錯題複習</button></div>'+
+   '<div class="row"><span class="n ok">'+mastered+'/'+CONCEPTS.length+'</span><div><b>已掌握概念</b><span>掌握度達 80% 以上的概念單元</span></div><button type="button" class="btn ghost" data-go="#/disciplines">學科地圖</button></div>'+
+  '</div><div class="next-step"><div><b>下一步：'+esc(ns.title)+'</b><span>'+esc(ns.desc)+'</span></div><button type="button" class="btn primary" data-go="'+ns.go+'">'+esc(ns.cta)+'</button></div></div>'+
+ '</div>'+
+ '<div class="stat-strip">'+
+  '<div class="card stat"><b>'+CHAPTERS.filter(function(c){return chapterPct(c.n)===100;}).length+'/'+CHAPTERS.length+'</b><span>完全吸收的章節</span></div>'+
+  '<div class="card stat"><b>'+Object.keys(state.flash).length+'/'+FLASH.length+'</b><span>已啟動間隔複習的閃卡</span></div>'+
+  '<div class="card stat"><b>'+QUIZ.filter(function(q,i){return state.quiz[i]&&state.quiz[i].correct;}).length+'/'+QUIZ.length+'</b><span>測驗答對題數</span></div>'+
+  '<div class="card stat"><b>'+days+'</b><span>累計學習天數（本裝置）</span></div>'+
+ '</div>'+
+ '<div class="card batch"><div class="batch-head"><h3>'+BATCH.name+'完成度儀表</h3><span class="pct">'+pct+'%</span></div>'+
+ '<div class="bar"><i style="width:'+pct+'%"></i></div><div class="batch-chapters">'+batchCh+'</div>'+
+ '<p style="color:var(--muted);font-size:13.5px;margin:14px 0 0">每格代表一個階段：讀章節、概念單元、閃卡回想、測驗檢核、錯題複習。下一批章節上站時，這張儀表會多一排。</p></div>'+
+ footerHtml();
+}
+/* ===== 學習路徑 ===== */
+function viewPath(){
+ var cards=CHAPTERS.map(function(c){
+  var s=stageDone(c.n),con=chapterConcept(c.n),f=flashState(con.id),a=state.quiz[c.n-1];
+  var nowIdx=s.indexOf(false);
+  var flashNote=!f?"尚未回想":(f.level>=1?("已記得 · "+fmtDue(f.due)):"還沒記牢，再回想一次");
+  var quizNote=!a?"尚未作答":(a.correct?"答對了":"答錯，待複習");
+  var wrongNote=!a?"先完成測驗":(a.correct?"無錯題":(state.reviewedWrong[c.n-1]?"已複習解析":"有錯題待複習"));
+  var steps=[
+   {label:"讀章節",note:state.read[c.n]?"已讀完":"去小說站讀這一章",acts:'<a class="btn small" href="'+NOVEL+c.n+'" target="_blank" rel="noopener">去讀 ↗</a><button type="button" class="btn small '+(state.read[c.n]?"done":"")+'" data-act="toggle-read" data-n="'+c.n+'">'+(state.read[c.n]?"已讀 ✓":"標記已讀")+'</button>'},
+   {label:"概念單元",note:state.concept[con.id]?"已理解":"先回想，再看解析",acts:'<button type="button" class="btn small" data-go="#/concept/'+con.id+'">打開單元</button>'},
+   {label:"閃卡回想",note:flashNote,acts:'<button type="button" class="btn small" data-act="flash-one" data-id="'+con.id+'">去回想</button>'},
+   {label:"測驗檢核",note:quizNote,acts:'<button type="button" class="btn small" data-go="#/quiz">去作答</button>'},
+   {label:"錯題複習",note:wrongNote,acts:'<button type="button" class="btn small" data-go="#/wrong">看錯題</button>'}
+  ];
+  return '<article class="card path-card"><div class="path-head"><span class="chno">'+c.n+'</span><div><h3>〈'+esc(c.title)+'〉</h3><p>概念：'+esc(c.concept)+'　·　<a href="'+NOVEL+c.n+'" target="_blank" rel="noopener" style="color:var(--coral);font-weight:900">小說第 '+c.n+' 章 ↗</a></p></div>'+
+   '<div class="pct"><b>'+chapterPct(c.n)+'%</b><span>'+s.filter(Boolean).length+' / 5 階段</span></div></div>'+
+   '<div class="steps">'+steps.map(function(st,i){
+     return '<div class="step '+(s[i]?"done":(i===nowIdx?"now":""))+'"><span class="dot">'+(s[i]?"✓":(i+1))+'</span><b>'+st.label+'</b><span>'+esc(st.note)+'</span><div class="acts">'+st.acts+'</div></div>';
+   }).join("")+'</div></article>';
+ }).join("");
+ return pageHead("學習路徑","一章五格，走完才算吸收",
+  "不要只讀完就翻頁：每一章依序完成讀章節、概念單元、閃卡回想、測驗檢核、錯題複習。橘色圈是這一章的下一步。")+cards+footerHtml();
+}
+/* ===== 概念單元：列表頁 + 詳情頁 ===== */
+var conceptFilter="全部";
+function viewConcepts(){
+ var filters=["全部","行政學","行政法","政治學","公共政策"];
+ var list=CONCEPTS.filter(function(c){return conceptFilter==="全部"||c.disc.indexOf(conceptFilter)>=0;});
+ return pageHead("概念單元","8 個概念，逐章對照",
+  "點任一概念進入它的專頁：先自己回想，再看定義、起源、發展、爭議與考試重點。掌握度會隨你的學習路徑自動更新。")+
+ '<div class="filters">'+filters.map(function(f){return '<button type="button" data-act="filter" data-f="'+f+'" class="'+(f===conceptFilter?"on":"")+'">'+f+'</button>';}).join("")+'</div><div class="concept-grid">'+
+ list.map(function(c){
+  var p=conceptMastery(c),idx=CONCEPTS.indexOf(c)+1;
+  return '<article class="card concept"><div class="concept-top"><div><h3>'+idx+'. '+esc(c.title)+'</h3>'+
+   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">'+c.disc.map(function(d){return '<span class="tag">'+d+'</span>';}).join("")+
+   c.chapters.map(function(n){return '<span class="tag gold">小說第 '+n+' 章</span>';}).join("")+'</div></div>'+
+   '<div class="meta"><span class="mastery '+masteryClass(p)+'">'+masteryLabel(p)+' · '+p+'%</span></div></div>'+
+   '<div class="bar"><i style="width:'+p+'%"></i></div>'+
+   '<p class="def" style="font-size:15.5px">'+c.def+'</p>'+
+   '<div class="concept-acts"><button type="button" class="btn primary small" data-go="#/concept/'+c.id+'">進入概念專頁</button>'+
+   '<button type="button" class="btn ghost small" data-act="flash-one" data-id="'+c.id+'">閃卡回想</button></div></article>';
+ }).join("")+'</div>'+footerHtml();
+}
+function viewConcept(id){
+ var c=conceptById(id);if(!c)return viewConcepts();
+ var p=conceptMastery(c),idx=CONCEPTS.indexOf(c)+1;
+ var flash=FLASH.filter(function(f){return f.concept===id;})[0];
+ var people=PEOPLE.map(function(person,i){return{person:person,i:i};}).filter(function(x){return x.person.concepts.indexOf(id)>=0;});
+ var events=TIMELINE.filter(function(t){return t.concept===id;});
+ var prev=CONCEPTS[idx-2],next=CONCEPTS[idx];
+ return '<button type="button" class="btn ghost small" data-go="#/concepts">← 回概念列表</button>'+
+ '<div style="height:18px"></div><div class="eyebrow">概念單元 '+idx+' / '+CONCEPTS.length+'</div><h1>'+esc(c.title)+'</h1>'+
+ '<div style="display:flex;gap:6px;flex-wrap:wrap">'+c.disc.map(function(d){return '<span class="tag">'+d+'</span>';}).join("")+
+ c.chapters.map(function(n){return '<span class="tag gold">小說第 '+n+' 章〈'+esc(CHAPTERS[n-1].title)+'〉</span>';}).join("")+
+ '<span class="tag '+(p>=80?"mint":"coral")+'">'+masteryLabel(p)+' · 掌握度 '+p+'%</span></div>'+
+ '<div class="bar" style="margin-top:16px"><i style="width:'+p+'%"></i></div>'+
+ (flash?'<div class="recall" id="recall-box"><span class="hint">先不要往下看——用自己的話回答，答不出來再揭曉：</span><b class="q">'+esc(flash.q)+'</b>'+
+  '<button type="button" class="btn small" data-act="reveal">揭曉答案</button><p class="ans">'+esc(flash.a)+'</p></div>':"")+
+ '<p class="def">'+c.def+'</p>'+
+ '<div class="detail"><div><h4>起源</h4><p>'+esc(c.origin)+'</p></div><div><h4>發展</h4><p>'+esc(c.develop)+'</p></div>'+
+ '<div><h4>爭議</h4><p>'+esc(c.dispute)+'</p></div><div><h4>考試重點</h4><p>'+esc(c.exam)+'</p></div></div>'+
+ '<div class="scene"><b>小說歷史現場 · </b>'+esc(c.scene)+'</div>'+
+ '<div class="xlinks">'+
+  (people.length?'<div class="row"><span class="lab">相關人物</span>'+people.map(function(x){return '<button type="button" class="chip" data-go="#/person/'+x.i+'">'+esc(x.person.name)+'</button>';}).join("")+'</div>':"")+
+  (events.length?'<div class="row"><span class="lab">時間軸</span>'+events.map(function(t){return '<button type="button" class="chip" data-go="#/timeline">'+esc(t.date)+' '+esc(t.title)+'</button>';}).join("")+'</div>':"")+
+  '<div class="row"><span class="lab">學科</span>'+c.disc.map(function(d){return '<button type="button" class="chip" data-go="#/disciplines">'+d+'地圖</button>';}).join("")+'</div>'+
+ '</div>'+
+ '<div class="concept-acts">'+
+  c.chapters.map(function(n){return '<a class="btn" href="'+NOVEL+n+'" target="_blank" rel="noopener">回小說讀第 '+n+' 章 ↗</a>';}).join("")+
+  '<button type="button" class="btn '+(state.concept[c.id]?"done":"primary")+'" data-act="toggle-concept" data-id="'+c.id+'">'+(state.concept[c.id]?"已理解 ✓（點按取消）":"我理解了，標記完成")+'</button>'+
+  '<button type="button" class="btn" data-act="flash-one" data-id="'+c.id+'">閃卡回想</button>'+
+  '<button type="button" class="btn ghost" data-go="#/quiz">測驗檢核</button></div>'+
+ '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px">'+
+  (prev?'<button type="button" class="btn ghost small" data-go="#/concept/'+prev.id+'">← 上一個：'+esc(prev.title)+'</button>':'<span></span>')+
+  (next?'<button type="button" class="btn ghost small" data-go="#/concept/'+next.id+'">下一個：'+esc(next.title)+' →</button>':'<span></span>')+
+ '</div>'+footerHtml();
+}
+/* ===== 人物圖鑑：列表頁 + 詳情頁 ===== */
+function viewPeople(){
+ return pageHead("人物圖鑑","本批人物：1789 年的台上人",
+  "點任一人物進入專頁：生平骨架、他在制度轉折裡的角色、關鍵話語，以及他牽動的概念與章節。")+
+ '<div class="people">'+PEOPLE.map(function(p,i){
+  return '<article class="card person"><div class="avatar">'+p.initial+'</div><div><h3>'+esc(p.name)+' <span style="font-size:13.5px;color:var(--muted)">'+esc(p.fr)+'</span></h3><div class="yr">'+esc(p.years)+'</div>'+
+  '<p>'+esc(p.role)+'</p><div class="concept-acts"><button type="button" class="btn primary small" data-go="#/person/'+i+'">人物專頁</button>'+
+  p.concepts.map(function(id){var c=conceptById(id);return '<button type="button" class="chip" data-go="#/concept/'+id+'">'+esc(c.title)+'</button>';}).join("")+'</div></div></article>';
+ }).join("")+'</div>'+footerHtml();
+}
+function viewPerson(i){
+ var p=PEOPLE[i];if(!p)return viewPeople();
+ var events=TIMELINE.filter(function(t){return p.chapters.indexOf(t.ch)>=0;});
+ return '<button type="button" class="btn ghost small" data-go="#/people">← 回人物圖鑑</button><div style="height:18px"></div>'+
+ '<div class="eyebrow">人物專頁</div><h1>'+esc(p.name)+'</h1>'+
+ '<p class="lead">'+esc(p.fr)+' · '+esc(p.years)+'</p>'+
+ '<article class="card person" style="margin-bottom:14px"><div class="avatar">'+p.initial+'</div><div>'+
+ '<p style="font-size:16px;color:var(--ink)">'+esc(p.bio)+'</p><p>'+esc(p.role)+'</p><blockquote>'+esc(p.quote)+'</blockquote></div></article>'+
+ '<h2 class="sec">他牽動的概念</h2><p class="sec-sub">點概念進入專頁，看這個人如何把制度往前推（或擋住）。</p>'+
+ p.concepts.map(function(id){var c=conceptById(id),mp=conceptMastery(c);
+  return '<article class="card concept"><div class="concept-top"><h3 style="font-size:19px">'+esc(c.title)+'</h3><div class="meta"><span class="mastery '+masteryClass(mp)+'">'+masteryLabel(mp)+' · '+mp+'%</span></div></div>'+
+  '<p class="def" style="font-size:15px">'+c.def+'</p><div class="concept-acts"><button type="button" class="btn primary small" data-go="#/concept/'+id+'">概念專頁</button></div></article>';
+ }).join("")+
+ '<h2 class="sec">關鍵章節</h2><p class="sec-sub">回小說重看他的出場，讀完記得回學習路徑打勾。</p>'+
+ '<div style="display:flex;gap:9px;flex-wrap:wrap">'+p.chapters.map(function(n){
+   return '<a class="btn" href="'+NOVEL+n+'" target="_blank" rel="noopener">第 '+n+' 章〈'+esc(CHAPTERS[n-1].title)+'〉↗</a>';
+ }).join("")+'</div>'+
+ (events.length?'<h2 class="sec">相關時間點</h2><div class="timeline">'+events.map(function(t){
+   return '<div class="tl"><span class="date">'+esc(t.date)+'</span><b>'+esc(t.title)+'</b><p>'+esc(t.text)+'</p>'+
+   '<div class="row"><button type="button" class="chip" data-go="#/concept/'+t.concept+'">概念：'+esc(conceptById(t.concept).title)+'</button>'+
+   '<a class="chip" href="'+NOVEL+t.ch+'" target="_blank" rel="noopener">小說第 '+t.ch+' 章 ↗</a></div></div>';
+ }).join("")+'</div>':"")+footerHtml();
+}
+/* ===== 時間軸 / 四學科地圖 ===== */
+function viewTimeline(){
+ return pageHead("學說時間軸","1789 年，跟小說同步推進",
+  "事件與思想同一條線：財政危機逼出代表制問題，代表制問題逼出制憲權，制憲權逼出執行問題。每個時間點都連回概念與章節。")+
+ '<div class="timeline">'+TIMELINE.map(function(t){
+  return '<div class="tl"><span class="date">'+esc(t.date)+'</span><b>'+esc(t.title)+'</b><p>'+esc(t.text)+'</p>'+
+  '<div class="row"><button type="button" class="chip" data-go="#/concept/'+t.concept+'">概念：'+esc(conceptById(t.concept).title)+'</button>'+
+  '<a class="chip" href="'+NOVEL+t.ch+'" target="_blank" rel="noopener">小說第 '+t.ch+' 章 ↗</a>'+
+  '<button type="button" class="chip" data-go="#/path">學習路徑</button></div></div>';
+ }).join("")+'</div>'+footerHtml();
+}
+function viewDisciplines(){
+ return pageHead("四學科地圖","同一個現場，四副眼鏡",
+  "行政學看執行、行政法看授權與程序、政治學看權力與正當性、公共政策看選擇與後果。節點顏色就是你的掌握狀態，點節點進概念專頁。")+
+ '<div class="legend"><span><i style="background:var(--mint)"></i>已掌握（≥80%）</span><span><i style="background:var(--gold)"></i>學習中</span><span><i style="background:var(--line)"></i>未掌握</span></div>'+
+ '<div class="discs">'+DISCIPLINES.map(function(d){
+  var pct=Math.round(d.ids.reduce(function(t,id){return t+conceptMastery(conceptById(id));},0)/d.ids.length);
+  var nodes=d.ids.map(function(id){var c=conceptById(id),p=conceptMastery(c);
+   return '<button type="button" class="node '+masteryClass(p)+'" data-go="#/concept/'+id+'"><i></i><b>'+esc(c.title)+'</b><span>'+masteryLabel(p)+' '+p+'%</span></button>';
+  }).join("");
+  return '<div class="card disc"><div class="disc-head"><h3>'+d.name+'</h3><span class="pct">'+pct+'%</span></div><p>'+esc(d.desc)+'</p><div class="bar" style="margin-bottom:14px"><i style="width:'+pct+'%"></i></div>'+nodes+'</div>';
+ }).join("")+'</div>'+footerHtml();
+}
+/* ===== 閃卡：間隔複習 ===== */
+var session=null;
+function buildSession(onlyId){
+ var idxs=[];
+ FLASH.forEach(function(f,i){if(onlyId?f.concept===onlyId:isDue(f.concept))idxs.push(i);});
+ idxs.sort(function(a,b){
+  var fa=flashState(FLASH[a].concept),fb=flashState(FLASH[b].concept);
+  return (fa?fa.due:0)-(fb?fb.due:0);
+ });
+ session={queue:idxs,pos:0,flipped:false,done:0,again:0};
+}
+function viewFlash(){
+ if(!session)buildSession(null);
+ var list=FLASH.map(function(f,i){
+  var st=flashState(f.concept);
+  var status=!st?'<span class="new">新卡 · 尚未回想</span>':(st.due<=Date.now()?'<span class="due">到期 · 現在複習</span>':'<span class="later">'+fmtDue(st.due)+' · 熟練度 '+st.level+'</span>');
+  return '<button type="button" class="fitem" data-act="flash-one" data-id="'+f.concept+'"><b>第 '+f.ch+' 章 · '+esc(f.q)+'</b>'+status+'</button>';
+ }).join("");
+ var body="";
+ if(session.pos>=session.queue.length){
+  var nextDue=null;
+  FLASH.forEach(function(f){var st=flashState(f.concept);if(st&&(!nextDue||st.due<nextDue))nextDue=st.due;});
+  body='<div class="empty"><b>'+(session.done?"這一輪回想完成":"目前沒有到期的閃卡")+'</b>'+
+   (session.done?("完成 "+session.done+" 張"+(session.again?"，其中 "+session.again+" 張還沒記牢，已排進近期複習。":"，全部記得。")):"")+
+   (nextDue?"<br>下一張卡："+fmtDue(nextDue)+"。":"")+
+   '<div style="margin-top:16px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn primary" data-act="flash-all">練習全部 8 張</button><button type="button" class="btn ghost" data-go="#/home">回首頁儀表</button></div></div>';
+ }else{
+  var f=FLASH[session.queue[session.pos]],st=flashState(f.concept);
+  body='<div class="session-head"><h3>回想練習</h3><span>第 '+(session.pos+1)+' / '+session.queue.length+' 張 · 小說第 '+f.ch+' 章'+(st?" · 熟練度 "+st.level:" · 新卡")+'</span></div>'+
+  '<button type="button" class="bigcard'+(session.flipped?" flipped":"")+'" data-act="flip" aria-label="閃卡，點按翻面"><span class="bigcard-inner">'+
+   '<span class="face front"><small>問題 · 先在心裡說出答案</small><b>'+esc(f.q)+'</b><span class="tap">想好了，點按翻面核對</span></span>'+
+   '<span class="face back"><small>答案</small><p>'+esc(f.a)+'</p><span class="tap">誠實評分：記得、模糊、還是忘了？</span></span></span></button>'+
+  '<div class="grades">'+
+   '<button type="button" class="forgot" data-act="grade" data-g="forgot" '+(session.flipped?"":"disabled")+'>忘了<span>10 分鐘後再來</span></button>'+
+   '<button type="button" class="fuzzy" data-act="grade" data-g="fuzzy" '+(session.flipped?"":"disabled")+'>模糊<span>明天再複習</span></button>'+
+   '<button type="button" class="know" data-act="grade" data-g="know" '+(session.flipped?"":"disabled")+'>記得<span>拉長間隔</span></button></div>'+
+  '<div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><button type="button" class="btn ghost small" data-go="#/concept/'+f.concept+'">看概念專頁</button>'+
+  '<a class="btn ghost small" href="'+NOVEL+f.ch+'" target="_blank" rel="noopener">回小說第 '+f.ch+' 章 ↗</a></div>';
+ }
+ return pageHead("閃卡回想","先想答案，再翻面",
+  "主動回想是吸收的核心：看問題、自己說出答案、翻面核對、誠實評分。系統依評分安排下次複習——記得就拉長間隔，忘了就很快再來。")+
+ '<div class="card session">'+body+'</div>'+
+ '<h2 class="sec">全部閃卡與排程</h2><p class="sec-sub">點任一張可單獨練習；到期狀態會同步顯示在首頁儀表與側邊導覽。</p>'+
+ '<div class="flash-list">'+list+'</div>'+
+ '<div class="card srs-note"><b>間隔複習規則：</b>「記得」依熟練度拉長間隔（1 天 → 3 天 → 7 天 → 16 天 → 35 天）；「模糊」明天再來；「忘了」10 分鐘後重現、熟練度歸零。排程與進度都存在這台裝置，打開學習站就會在首頁提醒到期卡。</div>'+
+ footerHtml();
+}
+function gradeCard(g){
+ var f=FLASH[session.queue[session.pos]];
+ var st=flashState(f.concept)||{level:0,due:0,lapses:0};
+ var now=Date.now(),day=86400000;
+ if(g==="forgot"){st.level=0;st.lapses=(st.lapses||0)+1;st.due=now+10*60000;session.again++;}
+ else if(g==="fuzzy"){st.level=Math.max(st.level,1);st.due=now+day;}
+ else{st.level=Math.min(st.level+1,5);var iv=[1,3,7,16,35];st.due=now+iv[st.level-1]*day;}
+ st.last=now;state.flash[f.concept]=st;touch();
+ session.done++;session.pos++;session.flipped=false;
+ render();
+}
+/* ===== 測驗 / 錯題複習（各自成頁） ===== */
+function viewQuiz(){
+ var answered=QUIZ.filter(function(q,i){return state.quiz[i];}).length;
+ var correct=QUIZ.filter(function(q,i){return state.quiz[i]&&state.quiz[i].correct;}).length;
+ return pageHead("測驗檢核","八題，檢查這一節記住沒",
+  "題目全部出自本批八章的概念單元。答錯的題目會自動進「錯題複習」頁，補完缺口才算吸收。")+
+ '<div class="card quiz-card"><div class="session-head"><h3>本批測驗</h3><span>已答 '+answered+' / '+QUIZ.length+' · 答對 '+correct+' 題</span></div>'+
+ QUIZ.map(function(q,qi){
+  var a=state.quiz[qi];
+  return '<div class="q'+(a?" answered":"")+'"><b class="qtext">'+(qi+1)+'. '+esc(q.q)+'</b><div class="opts">'+
+   q.opts.map(function(o,oi){
+    var cls=a?(oi===q.ans?"right":(oi===a.pick?"wrong":"")):"";
+    return '<button type="button" class="'+cls+'" data-act="answer" data-qi="'+qi+'" data-oi="'+oi+'" '+(a?"disabled":"")+'>'+esc(o)+'</button>';
+   }).join("")+'</div>'+
+   (a?'<div class="why">'+(a.correct?"答對了。":"答錯了。")+esc(q.why)+'</div>'+
+   '<div class="qacts"><button type="button" class="btn ghost small" data-go="#/concept/'+q.concept+'">概念專頁</button>'+
+   '<a class="btn ghost small" href="'+NOVEL+q.ch+'" target="_blank" rel="noopener">回小說第 '+q.ch+' 章 ↗</a>'+
+   (a.correct?"":'<button type="button" class="btn primary small" data-go="#/wrong">去錯題複習</button>')+'</div>':"")+
+  '</div>';
+ }).join("")+'</div>'+
+ '<div style="display:flex;gap:9px;flex-wrap:wrap"><button type="button" class="btn ghost" data-act="quiz-reset">全部重作</button>'+
+ '<button type="button" class="btn" data-go="#/wrong">錯題複習（'+wrongList().length+'）</button></div>'+footerHtml();
+}
+function viewWrong(){
+ var wrong=wrongList();
+ var body=wrong.length?wrong.map(function(qi){
+  var q=QUIZ[qi],a=state.quiz[qi],reviewed=!!state.reviewedWrong[qi];
+  return '<div class="witem"><b>第 '+(qi+1)+' 題（小說第 '+q.ch+' 章）'+esc(q.q)+'</b>'+
+   '<p>你選了「'+esc(q.opts[a.pick])+'」，正確答案是「'+esc(q.opts[q.ans])+'」。'+esc(q.why)+'</p>'+
+   '<div class="row"><button type="button" class="btn small '+(reviewed?"done":"primary")+'" data-act="review-wrong" data-qi="'+qi+'">'+(reviewed?"已複習解析 ✓":"標記已複習解析")+'</button>'+
+   '<button type="button" class="btn small" data-act="retry" data-qi="'+qi+'">重做這一題</button>'+
+   '<button type="button" class="btn ghost small" data-go="#/concept/'+q.concept+'">概念專頁</button>'+
+   '<button type="button" class="btn ghost small" data-act="flash-one" data-id="'+q.concept+'">閃卡回想</button>'+
+   '<a class="btn ghost small" href="'+NOVEL+q.ch+'" target="_blank" rel="noopener">回小說第 '+q.ch+' 章 ↗</a></div></div>';
+ }).join(""):
+ '<div class="empty"><b>錯題本是空的</b>目前沒有答錯的題目。去測驗檢核挑戰，或回學習路徑往下一章走。<div style="margin-top:16px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn primary" data-go="#/quiz">去測驗</button><button type="button" class="btn ghost" data-go="#/path">學習路徑</button></div></div>';
+ return pageHead("錯題複習","錯題就是還沒吸收的地方",
+  "答錯的題目自動收進這裡。先看解析、回概念與章節補洞，再重做一次；標記已複習後，該章學習路徑的第五格就會亮起。")+
+ '<div class="card wrongbook"><h3>錯題本（'+wrong.length+' 題）</h3><p class="sub">重做答對後，題目會自動離開錯題本。</p>'+body+'</div>'+footerHtml();
+}
+/* ===== 分頁路由（hash） ===== */
+function parseRoute(){
+ var h=location.hash.replace(/^#\/?/,"");
+ var parts=h.split("/").filter(Boolean);
+ if(!parts.length)return{page:"home"};
+ if(parts[0]==="concept"&&parts[1])return{page:"concept",arg:parts[1]};
+ if(parts[0]==="person"&&parts[1]!==undefined)return{page:"person",arg:+parts[1]};
+ var known=["home","path","concepts","people","timeline","disciplines","flash","quiz","wrong"];
+ return{page:known.indexOf(parts[0])>=0?parts[0]:"home"};
+}
+function render(){
+ var r=parseRoute();
+ var active=r.page==="concept"?"concepts":(r.page==="person"?"people":r.page);
+ renderNav(active);
+ var html="";
+ if(r.page==="home")html=viewHome();
+ else if(r.page==="path")html=viewPath();
+ else if(r.page==="concepts")html=viewConcepts();
+ else if(r.page==="concept")html=viewConcept(r.arg);
+ else if(r.page==="people")html=viewPeople();
+ else if(r.page==="person")html=viewPerson(r.arg);
+ else if(r.page==="timeline")html=viewTimeline();
+ else if(r.page==="disciplines")html=viewDisciplines();
+ else if(r.page==="flash")html=viewFlash();
+ else if(r.page==="quiz")html=viewQuiz();
+ else if(r.page==="wrong")html=viewWrong();
+ document.getElementById("main").innerHTML=html;
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",function(){
+ if(parseRoute().page==="flash"&&!session)buildSession(null);
+ render();
+});
+document.addEventListener("click",function(e){
+ var go=e.target.closest("[data-go]");
+ if(go){var target=go.getAttribute("data-go");
+  if(target==="#/flash")session=null;
+  if(location.hash===target)render();else location.hash=target;
+  return;}
+ var el=e.target.closest("[data-act]");if(!el)return;
+ var act=el.getAttribute("data-act");
+ if(act==="toggle-read"){var n=el.getAttribute("data-n");state.read[n]=!state.read[n];if(!state.read[n])delete state.read[n];touch();render();}
+ else if(act==="toggle-concept"){var id=el.getAttribute("data-id");state.concept[id]=!state.concept[id];if(!state.concept[id])delete state.concept[id];touch();render();}
+ else if(act==="filter"){conceptFilter=el.getAttribute("data-f");render();}
+ else if(act==="reveal"){var box=document.getElementById("recall-box");if(box)box.classList.add("show");el.style.display="none";}
+ else if(act==="flash-one"){buildSession(el.getAttribute("data-id"));
+  if(location.hash==="#/flash")render();else location.hash="#/flash";}
+ else if(act==="flash-all"){session={queue:FLASH.map(function(f,i){return i;}),pos:0,flipped:false,done:0,again:0};render();}
+ else if(act==="flip"){if(session){session.flipped=!session.flipped;render();}}
+ else if(act==="grade"){gradeCard(el.getAttribute("data-g"));}
+ else if(act==="answer"){
+  var qi=+el.getAttribute("data-qi"),oi=+el.getAttribute("data-oi");
+  if(state.quiz[qi])return;
+  state.quiz[qi]={pick:oi,correct:oi===QUIZ[qi].ans};
+  if(state.quiz[qi].correct)delete state.reviewedWrong[qi];
+  touch();render();}
+ else if(act==="retry"){var rqi=el.getAttribute("data-qi");delete state.quiz[rqi];delete state.reviewedWrong[rqi];save();
+  if(location.hash==="#/quiz")render();else location.hash="#/quiz";}
+ else if(act==="review-wrong"){state.reviewedWrong[el.getAttribute("data-qi")]=1;touch();render();}
+ else if(act==="quiz-reset"){state.quiz={};state.reviewedWrong={};save();render();}
+ else if(act==="reset"){
+  if(el.getAttribute("data-armed")==="1"){
+   state={read:{},concept:{},flash:{},quiz:{},reviewedWrong:{},activity:{}};session=null;save();render();
+  }else{el.setAttribute("data-armed","1");el.textContent="確定清除？再點一次";}}
+});
+render();
 </script>
 </body>
 </html>
