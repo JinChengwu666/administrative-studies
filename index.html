@@ -67,8 +67,8 @@ function home(tab){if(tab)curTab=tab;const b=best();const t=TYPES[curTab];
 const tabs=Object.entries(TYPES).map(([k,v])=>`<button class="tab ${k===curTab?'on':''}" onclick="home('${k}')">${v.label}</button>`).join('');
 const nvol=Math.floor(PUBLISHED/t.span)+1;let rows='';
 for(let v=1;v<=nvol;v++){const lo=(v-1)*t.span+1,hi=v*t.span,open=PUBLISHED>=hi,key=curTab+'-'+v;
-rows+=open?`<button class="vol" onclick="startExam('${curTab}',${v})"><b>${volName(v)}</b>${b[key]?`<span class="best">${Math.round(b[key].s/b[key].t*100)} 分</span>`:'<span class="sub">未作答</span>'}</button>`
-:`<button class="vol locked" disabled><b>${volName(v)}</b><span class="sub">🔒 ${lo}~${hi}章</span></button>`;}
+rows+=open?`<button class="vol" onclick="startExam('${curTab}',${v})"><b>${volName(v)} ${lo}~${hi}章</b>${b[key]?`<span class="best">${Math.round(b[key].s/b[key].t*100)} 分</span>`:'<span class="sub">未作答</span>'}</button>`
+:`<button class="vol locked" disabled><b>${volName(v)} ${lo}~${hi}章</b><span class="sub">🔒 未開放</span></button>`;}
 app.innerHTML=`<div class="tabs">${tabs}</div><div class="vols">${rows}</div><p class="muted">考卷形式：全部選擇題4選1，作答時間1小時倒數，時間到自動交卷批改；整張寫完按交卷才批改，作答中不顯示對錯。可標記檢查、未答會提醒。成績存在這台裝置。</p>`;}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function startExam(type,vol){const t=TYPES[type],lo=(vol-1)*t.span+1,hi=vol*t.span;let qs=[];
