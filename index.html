@@ -24,7 +24,7 @@ main{width:100%;max-width:none;padding:20px clamp(12px,3vw,40px) 48px}
 a{color:#0f766e;font-weight:800}.muted{color:#5b726c}
 @media(prefers-color-scheme:dark){body{background:#0b1f1c;color:#e6f4f0}.card,.panel{background:#12312c;border-color:#1f4a43;color:#e6f4f0}.opt{background:#0f2a26;color:#e6f4f0;border-color:#1f4a43}.why{background:#3a2f10}}
 </style></head><body>
-<header><div class="logo">學</div><div><h1>行政歷史小說｜測驗站</h1><p>讀完一章，馬上測驗。小考、段考、模擬考、資優考四種：每8章小考50題、每40章段考50題、每200章模擬考50題、每8章資優考進階50題。全部選擇題4選1，考卷形式整張寫完交卷批改。目前已刊 8 章。</p></div></header>
+<header><div class="logo">學</div><div><h1>行政歷史小說｜測驗站</h1><p>讀完一章，馬上測驗。小考、段考、模擬考、資優考四種：每8章小考50題、每40章段考60題、每200章模擬考70題、每500章資優考進階80題。全部選擇題4選1，考卷形式整張寫完交卷批改。目前已刊 8 章。</p></div></header>
 <main id="app"></main>
 <script>
 // 題庫三層架構：每8章小考50題、每40章段考50題、每200章模擬考50題。每週打包追加新章題目；章數達40/200時對應層級自動開放，段考/模擬考自累積題庫抽50題。
@@ -38,10 +38,10 @@ const best=()=>JSON.parse(localStorage.getItem('quiz-best')||'{}');
 function saveBest(k,s,t){const b=best();if(!b[k]||s>b[k].s){b[k]={s,t};localStorage.setItem('quiz-best',JSON.stringify(b));}}
 function home(){const b=best();app.innerHTML=`<div class="grid">
 <button class="card mix" onclick="start('mix')"><span class="tag">小考（每8章50題）</span><b>第 1–8 章小考全部 50 題</b><span>考卷形式 · 整張寫完才批改</span>${b.mix?`<div class="best">最佳 ${b.mix.s}/${b.mix.t}</div>`:''}</button>
-<button class="card" style="background:#3b0764;color:#f5e8ff;border-color:#3b0764" onclick="start('adv')"><span class="tag" style="color:#f59e0b">資優考（進階）</span><b>卷一 資優考 考試範圍（1~8章）題數：50</b><span>跨章整合 · 學說比較 · 情境應用 · 倒數1小時</span>${b.adv?`<div class="best">最佳 ${b.adv.s}/${b.adv.t}</div>`:''}</button>
+<button class="card" disabled style="opacity:.55;cursor:not-allowed;background:#3b0764;color:#f5e8ff"><span class="tag" style="color:#f59e0b">資優考（每500章80題 · 進階）</span><b>卷一 資優考 考試範圍（1~500章）題數：80</b><span>已刊 8 / 500 章，寫滿500章自動開放；進階題庫累積中</span></button>
 ${CHAPTERS.map(c=>`<button class="card" onclick="start(${c.n})"><span class="tag">第 ${c.n} 章練習卷</span><b>${c.title}</b><span>${c.qs.length} 題 · 考卷形式</span>${b[c.n]?`<div class="best">最佳 ${b[c.n].s}/${b[c.n].t}</div>`:''}</button>`).join('')}
-<button class="card" disabled style="opacity:.55;cursor:not-allowed"><span class="tag">段考（每40章50題）</span><b>第 1–40 章段考</b><span>已刊 8 / 40 章，寫滿40章自動開放</span></button>
-<button class="card" disabled style="opacity:.55;cursor:not-allowed"><span class="tag">模擬考（每200章50題）</span><b>第 1–200 章大範圍模擬考</b><span>已刊 8 / 200 章，寫滿200章自動開放</span></button>
+<button class="card" disabled style="opacity:.55;cursor:not-allowed"><span class="tag">段考（每40章60題）</span><b>第 1–40 章段考</b><span>已刊 8 / 40 章，寫滿40章自動開放</span></button>
+<button class="card" disabled style="opacity:.55;cursor:not-allowed"><span class="tag">模擬考（每200章70題）</span><b>第 1–200 章大範圍模擬考</b><span>已刊 8 / 200 章，寫滿200章自動開放</span></button>
 </div><p class="muted">考卷形式：整張寫完按交卷才批改，作答中不顯示對錯。可標記檢查、未答會提醒。成績存在這台裝置。</p>`;}
 function start(k){let qs=[],name='',range='';
 if(k==='adv'){qs=ADV.map(q=>({...q,title:CHAPTERS[q.ch-1].title}));qs.sort(()=>Math.random()-.5);name='卷一 資優考';range='考試範圍（1~8章）';}
