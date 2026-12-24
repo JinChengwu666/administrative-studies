@@ -85,7 +85,7 @@ ${q.opts.map((o,j)=>`<div class="opt ${j===q.a?'right':(j===answers[i]?'wrong':'
 <div class="submitbar">${wrong.length?`<button class="btn big" onclick="retry()">錯題重練卷（${wrong.length} 題）</button>`:''}
 <button class="btn alt" onclick="startExam('${quiz.type}',${quiz.vol})">再考一次</button><button class="btn alt" onclick="home()">回考卷列表</button></div></div>`;
 window.scrollTo(0,0);quiz.wrong=wrong;}
-function retry(){quiz={k:quiz.k,qs:quiz.wrong,name:quiz.name+' · 錯題重練卷',range:quiz.range};answers={};flags=new Set();submitWarned=false;timeUp=false;paper();window.scrollTo(0,0);startTimer();}
+function retry(){quiz={k:quiz.k,type:quiz.type,vol:quiz.vol,qs:quiz.wrong,name:quiz.name+' · 錯題重練卷',range:quiz.range};answers={};flags=new Set();submitWarned=false;timeUp=false;paper();window.scrollTo(0,0);startTimer();}
 let timerId=null,remain=3600,warned={};
 function startTimer(){clearInterval(timerId);remain=3600;warned={};tick();timerId=setInterval(tick,1000);}
 function tick(){const el=document.getElementById('timer');if(!el){clearInterval(timerId);return;}
