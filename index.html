@@ -37,11 +37,11 @@ let quiz=null,answers={},flags=new Set();
 const best=()=>JSON.parse(localStorage.getItem('quiz-best')||'{}');
 function saveBest(k,s,t){const b=best();if(!b[k]||s>b[k].s){b[k]={s,t};localStorage.setItem('quiz-best',JSON.stringify(b));}}
 function home(){const b=best();app.innerHTML=`<div class="grid">
-<button class="card mix" onclick="start('mix')"><span class="tag">小考（每8章50題）</span><b>第 1–8 章小考全部 50 題</b><span>考卷形式 · 整張寫完才批改</span>${b.mix?`<div class="best">最佳 ${b.mix.s}/${b.mix.t}</div>`:''}</button>
-<button class="card" disabled style="opacity:.55;cursor:not-allowed;background:#3b0764;color:#f5e8ff"><span class="tag" style="color:#f59e0b">資優考（每500章80題 · 進階）</span><b>卷一 資優考 考試範圍（1~500章）題數：80</b><span>已刊 8 / 500 章，寫滿500章自動開放；進階題庫累積中</span></button>
+<button class="card mix" onclick="start('mix')"><span class="tag">小考（每8章50題）</span><b>第 1–8 章小考全部 50 題</b><span>中等難度 · 不出送分題 · 整張寫完才批改</span>${b.mix?`<div class="best">最佳 ${b.mix.s}/${b.mix.t}</div>`:''}</button>
+<button class="card" disabled style="opacity:.55;cursor:not-allowed;background:#3b0764;color:#f5e8ff"><span class="tag" style="color:#f59e0b">資優考（每500章80題 · 進階）</span><b>卷一 資優考 考試範圍（1~500章）題數：80</b><span>最難最刁鑽：跨學說比較、陷阱選項、例外爭議、原文細節 · 已刊 8 / 500 章，寫滿500章自動開放</span></button>
 ${CHAPTERS.map(c=>`<button class="card" onclick="start(${c.n})"><span class="tag">第 ${c.n} 章練習卷</span><b>${c.title}</b><span>${c.qs.length} 題 · 考卷形式</span>${b[c.n]?`<div class="best">最佳 ${b[c.n].s}/${b[c.n].t}</div>`:''}</button>`).join('')}
-<button class="card" disabled style="opacity:.55;cursor:not-allowed"><span class="tag">段考（每40章60題）</span><b>第 1–40 章段考</b><span>已刊 8 / 40 章，寫滿40章自動開放</span></button>
-<button class="card" disabled style="opacity:.55;cursor:not-allowed"><span class="tag">模擬考（每200章70題）</span><b>第 1–200 章大範圍模擬考</b><span>已刊 8 / 200 章，寫滿200章自動開放</span></button>
+<button class="card" disabled style="opacity:.55;cursor:not-allowed"><span class="tag">段考（每40章60題）</span><b>第 1–40 章段考</b><span>中等難度（與小考同級）· 已刊 8 / 40 章，寫滿40章自動開放</span></button>
+<button class="card" disabled style="opacity:.55;cursor:not-allowed"><span class="tag">模擬考（每200章70題）</span><b>第 1–200 章大範圍模擬考</b><span>很難：大範圍細節辨析、易混淆選項 · 已刊 8 / 200 章，寫滿200章自動開放</span></button>
 </div><p class="muted">考卷形式：整張寫完按交卷才批改，作答中不顯示對錯。可標記檢查、未答會提醒。成績存在這台裝置。</p>`;}
 function start(k){let qs=[],name='',range='';
 if(k==='adv'){qs=ADV.map(q=>({...q,title:CHAPTERS[q.ch-1].title}));qs.sort(()=>Math.random()-.5);name='卷一 資優考';range='考試範圍（1~8章）';}
