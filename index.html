@@ -23,6 +23,28 @@ main{width:100%;max-width:none;padding:20px clamp(12px,3vw,40px) 48px}
 .btn.alt{background:#e2efea;color:#12312c}.score{font-size:56px;font-weight:900;color:#0f766e}
 a{color:#0f766e;font-weight:800}.muted{color:#5b726c}
 @media(prefers-color-scheme:dark){body{background:#0b1f1c;color:#e6f4f0}.tab,.vol{background:#12312c;color:#e6f4f0}.card,.panel{background:#12312c;border-color:#1f4a43;color:#e6f4f0}.opt{background:#0f2a26;color:#e6f4f0;border-color:#1f4a43}.why{background:#3a2f10}}
+
+.panel.paper{background:#fff;color:#000;font-family:"DFKai-SB","標楷體",KaiTi,"Noto Serif TC",serif;max-width:920px;margin:0 auto;border:1px solid #999;border-radius:0;padding:clamp(20px,5vw,56px);line-height:1.9}
+.paper .ptitle{text-align:center;font-size:clamp(20px,3.6vw,30px);font-weight:900;margin:0}
+.paper .pageno{text-align:right;font-size:14px}
+.paper table.info{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:17px}
+.paper table.info td{border:1.5px solid #000;padding:6px 12px}
+.paper .notes{font-size:16px;margin:8px 0 18px}
+.paper .sec{font-size:20px;font-weight:900;margin:22px 0 10px}
+.paper .pq{border:0;padding:10px 0;font-size:18px}
+.paper .q{display:inline;font-size:18px;font-weight:400}
+.paper .qno{color:#000;font-weight:700}
+.paper .opt{display:inline;width:auto;font-size:18px;padding:2px 8px;margin:0 2px;border:1.5px solid transparent;border-radius:6px;background:none;color:#000}
+.paper .opt:hover{border-color:#000}
+.paper .opt.sel{background:#000;color:#fff;border-color:#000;font-weight:700}
+.paper .opt.right{background:#fff;border:2px solid #0d7a5f;color:#0d7a5f;font-weight:900}
+.paper .opt.wrong{background:#fff;border:2px solid #c23a22;color:#c23a22;text-decoration:line-through}
+.paper .flag{font-size:13px}
+.paper .submitbar{background:#fff;border-top:2px solid #000}
+.paper .timer{color:#000}.paper .score{color:#000}
+.paper .why{background:#f7f7f7;border-left:4px solid #000}
+@media(max-width:640px){.paper .opt{display:block;margin:4px 0 4px 2em}}
+@media(prefers-color-scheme:dark){.panel.paper{background:#fff;color:#000}.paper .opt{color:#000}.paper .opt.sel{color:#fff}}
 </style></head><body>
 <header><div class="logo">學</div><div><h1>行政歷史小說｜測驗站</h1><p>讀完一章，馬上測驗。小考、段考、模擬考、資優考四種：每8章小考50題、每40章段考60題、每200章模擬考70題、每500章資優考進階80題。全部選擇題4選1，作答時間1小時倒數、時間到自動交卷，考卷形式整張寫完交卷批改。目前已刊 8 章。</p></div></header>
 <main id="app"></main>
@@ -57,15 +79,20 @@ qs=qs.map(q=>{const order=shuffle(q.opts.map((o,j)=>({o,ok:j===q.a})));return{..
 quiz={k:type+'-'+vol,type,vol,qs,name:`${volName(vol)} ${t.label}`,range:`考試範圍（${lo}~${hi}章）`};
 answers={};flags=new Set();submitWarned=false;timeUp=false;paper();startTimer();window.scrollTo(0,0);}
 
-function paper(){const today=new Date().toLocaleDateString('zh-TW');
+
+function paper(){const today=new Date().toLocaleDateString('zh-TW');const pts=Math.round(100/quiz.qs.length*10)/10;
 app.innerHTML=`<div class="panel paper">
-<div class="paperhead"><div class="school">行政歷史小說測驗站</div><h2>${quiz.name}</h2>
-<div class="meta"><span>${quiz.range}</span><span>題數：${quiz.qs.length}</span><span>作答時間：1 小時</span><span id="timer" class="timer">⏱ 60:00</span><span>每題 ${Math.round(100/quiz.qs.length*10)/10} 分</span></div>
-<div class="meta"><span>姓名：＿＿＿＿＿＿</span><span>日期：${today}</span><span id="prog"></span></div></div>
-${quiz.qs.map((q,i)=>`<div class="pq" id="pq${i}"><div class="q"><span class="qno">${i+1}.</span> ${q.q} <button class="flag" onclick="flag(${i},this)">${flags.has(i)?'★ 已標記':'☆ 標記檢查'}</button></div>
-${q.opts.map((o,j)=>`<button class="opt ${answers[i]===j?'sel':''}" onclick="pick(${i},${j})">${'ABCD'[j]}. ${o}</button>`).join('')}</div>`).join('')}
+<h2 class="ptitle">《行政歷史小說》${quiz.name} 試題卷</h2><div class="pageno">第 1 頁，共 1 頁</div>
+<table class="info"><tr><td>${quiz.range}</td><td>題數：${quiz.qs.length} 題</td><td>作答時間：1 小時</td></tr>
+<tr><td>姓名：＿＿＿＿＿＿</td><td>日期：${today}</td><td>剩餘時間：<span id="timer" class="timer">60:00</span></td></tr></table>
+<div class="notes">※注意事項：1. 本卷全部為選擇題（四選一），請點選作答，整張寫完按「交卷」才批改。<br>　2. 作答時間 1 小時，時間到自動交卷；未答題目交卷前會提醒。</div>
+<div id="prog" style="text-align:right"></div>
+<div class="sec">一、選擇題（每題 ${pts} 分，共 ${quiz.qs.length} 題，合計 100 分）</div>
+${quiz.qs.map((q,i)=>`<div class="pq" id="pq${i}"><span class="q"><span class="qno">${i+1}.</span> ${q.q}</span> <button class="flag" onclick="flag(${i},this)">${flags.has(i)?'★ 已標記':'☆ 標記檢查'}</button><br>
+${q.opts.map((o,j)=>`<button class="opt ${answers[i]===j?'sel':''}" onclick="pick(${i},${j})">（${'ABCD'[j]}）${o}</button>`).join('')}</div>`).join('')}
 <div class="submitbar"><span id="unans"></span><button class="btn big" onclick="submitPaper()">交卷</button><button class="btn alt" onclick="home()">放棄回列表</button></div></div>`;
 upd();}
+
 function upd(){const done=Object.keys(answers).length;const p=document.getElementById('prog'),u=document.getElementById('unans');
 if(p)p.textContent=`已作答 ${done} / ${quiz.qs.length} 題`;if(u)u.textContent=done<quiz.qs.length?`尚有 ${quiz.qs.length-done} 題未答`:'全部作答完成';}
 function pick(i,j){answers[i]=j;const box=document.getElementById('pq'+i);box.querySelectorAll('.opt').forEach((b,k)=>b.classList.toggle('sel',k===j));upd();}
@@ -77,10 +104,10 @@ grade();}
 function grade(){clearInterval(timerId);let score=0;const wrong=[];
 quiz.qs.forEach((q,i)=>{if(answers[i]===q.a)score++;else wrong.push(q);});
 saveBest(quiz.k,score,quiz.qs.length);const pts=Math.round(score/quiz.qs.length*100);
-app.innerHTML=`<div class="panel paper"><div class="paperhead"><div class="school">行政歷史小說測驗站 · 批改完成</div><h2>${quiz.name}</h2>
+app.innerHTML=`<div class="panel paper"><h2 class="ptitle">《行政歷史小說》${quiz.name} 試題卷（批改完成）</h2><div class="pageno">第 1 頁，共 1 頁</div>
 ${timeUp?'<p class="no"><b>時間到，已自動交卷批改。</b></p>':''}<div class="score">${pts} 分</div><p>答對 ${score} / ${quiz.qs.length} 題${wrong.length?`，錯 ${wrong.length} 題`:''}</p></div>
 ${quiz.qs.map((q,i)=>{const ok=answers[i]===q.a;return `<div class="pq"><div class="q"><span class="qno">${i+1}.</span> ${q.q} <span class="${ok?'ok':'no'}">${ok?'✓ 答對':'✗ 答錯'}</span></div>
-${q.opts.map((o,j)=>`<div class="opt ${j===q.a?'right':(j===answers[i]?'wrong':'')}" style="cursor:default">${'ABCD'[j]}. ${o}${j===q.a?' ← 正確解答':(j===answers[i]?' ← 你的答案':'')}</div>`).join('')}
+${q.opts.map((o,j)=>`<div class="opt ${j===q.a?'right':(j===answers[i]?'wrong':'')}" style="cursor:default">（${'ABCD'[j]}）${o}${j===q.a?' ← 正確解答':(j===answers[i]?' ← 你的答案':'')}</div>`).join('')}
 <div class="why">${q.why}<br><a href="${NOVEL}${q.ch}" target="_blank" rel="noopener">回小說站讀第 ${q.ch} 章〈${q.title}〉</a></div></div>`;}).join('')}
 <div class="submitbar">${wrong.length?`<button class="btn big" onclick="retry()">錯題重練卷（${wrong.length} 題）</button>`:''}
 <button class="btn alt" onclick="startExam('${quiz.type}',${quiz.vol})">再考一次</button><button class="btn alt" onclick="home()">回考卷列表</button></div></div>`;
